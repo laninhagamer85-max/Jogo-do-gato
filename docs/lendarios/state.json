@@ -421,5 +421,14 @@
     "rollback_site_version": 157,
     "publication_id": "appgdep_6b0ae70d484481918a075cac90d0bfa1",
     "production_smoke": "Chrome home:Ver.1.0.155 and tide moose news;no production gameplay"
+  },
+  "last_documentation_review": {
+    "date": "2026-11-29",
+    "status": "publication_consistent_identity_checklist_added",
+    "run": "runs/2026-11-29-art-identity-review.md",
+    "source_commit": "438d15afe090df7e42dde1f0c0e68eea0c2c24a5",
+    "runtime_changed": false,
+    "published_this_cycle": false,
+    "tests_rerun": false
   }
 }
