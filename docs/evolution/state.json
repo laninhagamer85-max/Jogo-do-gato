@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Meu Pet Virtual",
-  "updated_date": "2026-11-28",
+  "updated_date": "2026-11-29",
   "timezone": "America/Sao_Paulo",
   "status": "published_1.52.3",
   "active_run": "2026-10-29",
@@ -366,5 +366,14 @@
       "observed_on": "2026-11-28"
     },
     "report": "https://github.com/laninhagamer85-max/Jogo-do-gato/blob/3365d40484b8f11a32abf2b9dd264ca3c3cb3f8a/docs/lendarios/runs/2026-11-28-tide-moose-loading.md"
+  },
+  "last_documentation_review": {
+    "date": "2026-11-29",
+    "target_project": "Lendários do Rei",
+    "status": "identity_checklist_saved",
+    "canonical_docs_commit": "0940a92b2947459b76187d7cfb4ba4822fee568f",
+    "runtime_changed": false,
+    "published_this_cycle": false,
+    "tests_rerun": false
   }
 }
