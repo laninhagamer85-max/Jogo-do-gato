@@ -382,5 +382,18 @@
     "tests": 50,
     "runtime_changed": false,
     "published_this_cycle": false
+  },
+  "last_regression_review": {
+    "date": "2026-12-01",
+    "status": "tests_validated_saved_for_integration",
+    "source_commit": "b715fbd09c06a3e20444af4c9a77ecb2948f43ba",
+    "product_version": "1.0.158",
+    "site_version": 161,
+    "tests": 52,
+    "new_cases": 2,
+    "mutation_rejected": true,
+    "runtime_changed": false,
+    "published_this_cycle": false,
+    "patch": "docs/lendarios/reviews/2026-12-01/stale-biome-tests.patch"
   }
 }
