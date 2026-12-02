@@ -1,0 +1,24 @@
+diff --git a/client/src/lib/preparedLoadingScenes.test.ts b/client/src/lib/preparedLoadingScenes.test.ts
+index d316228..33d33bb 100644
+--- a/client/src/lib/preparedLoadingScenes.test.ts
++++ b/client/src/lib/preparedLoadingScenes.test.ts
+@@ -83,3 +83,19 @@ it.each([9,20])('does not prepare the tide moose outside Marés at destination i
+  manager.select(`room:${index}`);await flush();await flush();
+  expect(prepared[1].id).not.toBe('tide-moose');
+ });
++
++it.each(['resolve','reject'] as const)('discards a stale Marés preparation on rapid biome changes even when it will %s',async(outcome)=>{
++ const {jobs,manager}=fixture();
++ manager.select('room:10');jobs[0].resolve([]);await flush();
++ expect(jobs[1].scene.id).toBe('tide-moose');
++ manager.select('room:40');manager.select('room:11');manager.select('room:49');
++ expect(jobs).toHaveLength(2);
++ if(outcome==='resolve')jobs[1].resolve(['stale river pair']);else jobs[1].reject();
++ await flush();
++ expect(jobs).toHaveLength(3);
++ expect(jobs[2].scene.id).toBe('snow-moose');
++ expect(manager.select('room:49').id).toBe('rest');
++ jobs[2].resolve(['winter pair']);await flush();
++ expect(manager.select('room:48').id).toBe('snow-moose');
++ expect(jobs).toHaveLength(4);
++});
