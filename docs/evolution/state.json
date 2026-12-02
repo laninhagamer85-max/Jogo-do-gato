@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Meu Pet Virtual",
-  "updated_date": "2026-11-30",
+  "updated_date": "2026-12-02",
   "timezone": "America/Sao_Paulo",
   "status": "published_1.52.3",
   "active_run": "2026-10-29",
@@ -350,19 +350,19 @@
     "project_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7",
     "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
     "branch": "feat/lendarios-do-rei-site-20261028",
-    "current_release": "1.0.157",
-    "site_version": 160,
-    "source_commit": "8b18ee126a0fa7ed9f6c411e6b8b16aa8d5a3af6",
+    "current_release": "1.0.160",
+    "site_version": 163,
+    "source_commit": "e4f872a0133a0ca57f0a48ec8b3b2daae376193e",
     "publication": {
-      "product_version": "1.0.157",
-      "site_version": 160,
-      "source_commit": "8b18ee126a0fa7ed9f6c411e6b8b16aa8d5a3af6",
-      "id": "appgdep_6b0c850a325c819181d2a2470c6d585c",
-      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_bbe8ae174cc88191b4d98cd4985703ab",
+      "product_version": "1.0.160",
+      "site_version": 163,
+      "source_commit": "e4f872a0133a0ca57f0a48ec8b3b2daae376193e",
+      "id": "appgdep_6b0f8dcb3ec88191bcb5f1cd55e266d9",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_95ff9e298ab0819196456e402b5a6d7a",
       "status": "succeeded",
       "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
-      "confirmed_at": "2026-11-29T20:03:41.215023+00:00",
-      "observed_on": "2026-11-30"
+      "confirmed_at": "2026-12-02T03:17:50.947875+00:00",
+      "observed_on": "2026-12-02"
     },
     "report": "https://github.com/laninhagamer85-max/Jogo-do-gato/blob/3365d40484b8f11a32abf2b9dd264ca3c3cb3f8a/docs/lendarios/runs/2026-11-28-tide-moose-loading.md"
   },
@@ -384,16 +384,13 @@
     "published_this_cycle": false
   },
   "last_regression_review": {
-    "date": "2026-12-01",
-    "status": "tests_validated_saved_for_integration",
-    "source_commit": "b715fbd09c06a3e20444af4c9a77ecb2948f43ba",
-    "product_version": "1.0.158",
-    "site_version": 161,
+    "date": "2026-12-02",
+    "status": "rebased_validated_not_integrated",
+    "source_commit": "e4f872a0133a0ca57f0a48ec8b3b2daae376193e",
+    "product_version": "1.0.160",
     "tests": 52,
-    "new_cases": 2,
-    "mutation_rejected": true,
     "runtime_changed": false,
     "published_this_cycle": false,
-    "patch": "docs/lendarios/reviews/2026-12-01/stale-biome-tests.patch"
+    "patch": "docs/lendarios/reviews/2026-12-02/stale-biome-tests.patch"
   }
 }
