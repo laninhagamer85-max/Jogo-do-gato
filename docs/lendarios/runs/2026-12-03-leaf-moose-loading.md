@@ -24,8 +24,8 @@ Retenção do gerenciador continua limitada à cena atual/seguinte, com prepara�
 
 ## Publicação e continuidade
 
-Revisão de produto1.0.163 validada para uma publicação pelo fluxo oficial; IDs finais e commit registrados no relatório de colaboração após o resultado nativo. Rollback: Sites166 / fonte256be39049fad937e4a9595992b868a22e96ad1d. Não restaurar sobre uma publicação concorrente posterior.
+Publicado produto1.0.163 / Sites167, deploymentappgdep_6b1156bd96e08191b8b38a2aa30daf81, status succeeded, concluído2026-12-03T11:47:30.583080+00:00. Fonte32c90bc198a67e57951d44fa37b04f717b159bea; versão salvaappgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_299c2d3e095081918252cd9c635be279. Pacote655arquivos/265492480bytes. Uma única publicação neste ciclo. Chrome confirmou Ver.1.0.163 e notícia do Alce das Folhas na home pública. URL:https://lendarios-do-rei.aquimeusite.chatgpt.site. Código/patch/artes também salvos no GitHub no commit2a786cd05a84a019b7377951217edac0501a6360. Rollback: Sites166 / fonte256be39049fad937e4a9595992b868a22e96ad1d. Não restaurar sobre uma publicação concorrente posterior.
 
 Próxima ação: conferir a revisão publicada e seguir outra melhoria delimitada a partir da fonte corrente, variando personagens/cenas sem repetir as já produzidas. Manter eventual validação em aparelho físico separada da inspeção de componente.
 
-Fonte nativa enviada:32c90bc198a67e57951d44fa37b04f717b159bea. Publicação ainda pendente neste checkpoint.
+Conferência adicional do catálogo gerado pela fonte atual: explorationBestiary() retornou Alce das Folhas nos índices20–29, faunaArt4 e filtro acobreado esperado.
