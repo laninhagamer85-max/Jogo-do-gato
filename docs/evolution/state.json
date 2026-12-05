@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Meu Pet Virtual",
-  "updated_date": "2026-12-04",
+  "updated_date": "2026-12-05",
   "timezone": "America/Sao_Paulo",
   "status": "published_1.52.3",
   "active_run": "2026-10-29",
@@ -373,12 +373,11 @@
     "tests_rerun": false
   },
   "last_verification": {
-    "date": "2026-12-04",
-    "status": "publication_confirmed_local_checkout_stale",
+    "date": "2026-12-05",
+    "status": "current_source_recovered_clean",
     "source_commit": "32c90bc198a67e57951d44fa37b04f717b159bea",
     "product_version": "1.0.163",
     "site_version": 167,
-    "local_source": "e4f872a0133a0ca57f0a48ec8b3b2daae376193e",
     "runtime_changed": false,
     "published_this_cycle": false,
     "tests_rerun": false
