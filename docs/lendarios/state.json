@@ -2,7 +2,7 @@
   "project": "Lendários do Rei",
   "date": "2026-12-03",
   "status": "published_regional_loading_scene",
-  "release": "1.0.163",
+  "release": "1.0.194",
   "run": "runs/2026-12-03-leaf-moose-loading.md",
   "site_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7",
   "rollback_version": 166,
@@ -30,15 +30,14 @@
     "sharedNpcs": "pending-authoritative-room-simulation"
   },
   "publication": {
-    "product_version": "1.0.163",
-    "site_version": 167,
-    "source_commit": "32c90bc198a67e57951d44fa37b04f717b159bea",
-    "id": "appgdep_6b1156bd96e08191b8b38a2aa30daf81",
-    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_299c2d3e095081918252cd9c635be279",
+    "product_version": "1.0.194",
+    "site_version": 198,
+    "source_commit": "495ec6ab9aafeddc667544bbcb92dd8d81ec5535",
+    "id": "appgdep_6b1696d64f0c8191a3a2e7d2750d3e23",
+    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_3e7133563a0881918032134ddaa750a0",
     "status": "succeeded",
     "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
-    "confirmed_at": "2026-12-03T11:47:30.583080+00:00",
-    "observed_on": "2026-12-03"
+    "confirmed_at": "2026-12-07T11:22:10.281977+00:00"
   },
   "contract_review": {
     "date": "2026-11-04",
@@ -488,5 +487,24 @@
     "rollback_site_version": 166,
     "publication_id": "appgdep_6b1156bd96e08191b8b38a2aa30daf81",
     "production_smoke": "Chrome production home:Ver.1.0.163 and new Folhas release news;no production gameplay"
+  },
+  "loading_art_preflight": {
+    "date": "2026-12-07",
+    "status": "integrated_source_validated",
+    "source_commit": "32578d129da66a030bbe556c2e03974b0deb7a4e",
+    "base_source": "9c42e4ecd03727377c350c1ffdcdd351085d7bef",
+    "product_version": "1.0.194",
+    "runtime_changed": false,
+    "published_this_cycle": false,
+    "art_original": false,
+    "new_art": false,
+    "preflight_files": 33,
+    "node_tests": 5,
+    "loading_tests": 64,
+    "typecheck": "game+host passed",
+    "build": "passed;680 retained assets verified",
+    "browser": false,
+    "stage_playtest": false,
+    "report": "runs/2026-12-07-loading-art-preflight.md"
   }
 }

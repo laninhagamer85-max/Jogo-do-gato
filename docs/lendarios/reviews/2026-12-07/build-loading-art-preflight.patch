@@ -1,0 +1,12 @@
+diff --git a/scripts/build-lendarios-sites.mjs b/scripts/build-lendarios-sites.mjs
+index 38957e0..f17abdf 100644
+--- a/scripts/build-lendarios-sites.mjs
++++ b/scripts/build-lendarios-sites.mjs
+@@ -11,6 +11,7 @@ function run(args, cwd = root) {
+   });
+   if (p.status !== 0) throw Error("Build stage failed");
+ }
++run(["scripts/verify-loading-art.mjs"]);
+ run([
+   "node_modules/vite/bin/vite.js",
+   "build",
