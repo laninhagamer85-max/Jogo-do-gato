@@ -1,0 +1,58 @@
+diff --git a/client/src/lib/lendariosNews.ts b/client/src/lib/lendariosNews.ts
+index 7b3c0f6..1a38793 100644
+--- a/client/src/lib/lendariosNews.ts
++++ b/client/src/lib/lendariosNews.ts
+@@ -1,5 +1,6 @@
+ /** Public player-facing release notes. Add verified published changes here. */
+ export const LENDARIOS_NEWS=[
++ {id:'corvo-geada-carregamento',version:'1.0.207',date:'2026-12-08',category:'Experiência',title:'O Corvo da Geada descansa no Vale do Gelo',summary:'Uma cena original do Corvo da Geada participa da alternância de carregamento das salas 41 a 50, com composições próprias para retrato e paisagem.',details:['A próxima imagem continua sendo preparada antes da troca. Se ela falhar, a cena atual permanece.'],link:'/jogar/',linkLabel:'Entrar no reino'},
+  {id:'voo-e-mergulho-das-aves',version:'1.0.206',date:'2026-12-08',category:'Exploração',title:'Aves ganham transições de voo e mergulho',summary:'As aves alternam batidas de asa e planeio. No combate, o aviso antecede a descida, o contato e a retomada do voo.',details:['Na Arena PvE, a orientação acompanha a aproximação e o retorno. Companheiros executam o golpe em voo.'],link:'/jogar/',linkLabel:'Entrar no jogo'},
+  {id:'movimento-hostis-terrestres',version:'1.0.205',date:'2026-12-07',category:'Exploração',title:'Inimigos terrestres ganham novas transições de combate',summary:'As passadas acompanham a distância percorrida. Na Arena PvE, os inimigos viram ao voltar ao ponto de patrulha e mantêm o rumo do golpe até a recuperação.',details:['Besouros e cogumelos usam quadros com contornos corrigidos. O Mestre das Marés e inimigos do Vale do Gelo distinguem preparação, contato e recuperação.'],link:'/jogar/',linkLabel:'Entrar no jogo'},
+  {id:'experiencia-do-lendario',version:'1.0.204',date:'2026-12-07',category:'Exploração',title:'Nível e experiência abaixo da barra de vida',summary:'O nível 100 é alcançado com 100.000 XP. A recompensa de XP da Arena acompanha o nível da sala.',details:['Os personagens mantêm o nível alcançado quando o progresso passa para a nova escala.'],link:'/jogar/',linkLabel:'Entrar no jogo'},
+diff --git a/client/src/lib/loadingScenes.ts b/client/src/lib/loadingScenes.ts
+index 409432b..3db4bef 100644
+--- a/client/src/lib/loadingScenes.ts
++++ b/client/src/lib/loadingScenes.ts
+@@ -22,6 +22,7 @@ export const WINTER_LOADING_SCENES=[
+  {id:'snow-moose',landscape:'/lendarios/loading/snow-moose-landscape-v1.webp',portrait:'/lendarios/loading/snow-moose-portrait-v1.webp'},
+  {id:'geada-portal',landscape:'/lendarios/loading/geada-portal-landscape-v2.webp',portrait:'/lendarios/loading/geada-portal-portrait-v2.webp'},
+  {id:'geada-mestre',landscape:'/lendarios/loading/geada-mestre-landscape-v2.webp',portrait:'/lendarios/loading/geada-mestre-portrait-v2.webp'},
++ {id:'frost-raven',landscape:'/lendarios/loading/frost-raven-landscape-v1.webp',portrait:'/lendarios/loading/frost-raven-portrait-v1.webp'},
+ ] as const;
+ export const TIDE_LOADING_SCENES=[
+  {id:'tide-moose',landscape:'/lendarios/loading/tide-moose-landscape-v1.webp',portrait:'/lendarios/loading/tide-moose-portrait-v1.webp'},
+diff --git a/client/src/lib/preparedLoadingScenes.test.ts b/client/src/lib/preparedLoadingScenes.test.ts
+index 1f5edba..b3ff5c6 100644
+--- a/client/src/lib/preparedLoadingScenes.test.ts
++++ b/client/src/lib/preparedLoadingScenes.test.ts
+@@ -114,3 +114,18 @@ it.each([19,30])('does not prepare the leaf moose outside Folhas at destination
+  manager.select(`room:${index}`);await flush();await flush();
+  expect(prepared[1].id).not.toBe('leaf-moose');
+ });
++
++it.each(Array.from({length:10},(_,i)=>i+40))('offers frost raven in winter destination %i after preparation',async(index)=>{
++ const prepared:LoadingScene[]=[];
++ const manager=createPreparedLoadingScenes(async scene=>{prepared.push(scene);return [];},()=>.9999);
++ manager.select(`room:${index}`);await flush();await flush();
++ expect(prepared[1].id).toBe('frost-raven');
++ expect(manager.select(`room:${index}`).id).toBe('rest');
++ expect(manager.select(`room:${index===49?48:index+1}`).id).toBe('frost-raven');
++});
++it.each([39,50])('excludes frost raven outside winter destination %i',async(index)=>{
++ const prepared:LoadingScene[]=[];
++ const manager=createPreparedLoadingScenes(async scene=>{prepared.push(scene);return [];},()=>.9999);
++ manager.select(`room:${index}`);await flush();await flush();
++ expect(prepared[1].id).not.toBe('frost-raven');
++});
+diff --git a/package.json b/package.json
+index 8a25d40..10bc05a 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "lendarios-do-rei",
+-  "version": "1.0.206",
++  "version": "1.0.207",
+   "type": "module",
+   "license": "MIT",
+   "scripts": {
