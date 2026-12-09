@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Meu Pet Virtual",
-  "updated_date": "2026-12-08",
+  "updated_date": "2026-12-09",
   "timezone": "America/Sao_Paulo",
   "status": "published_1.52.3",
   "active_run": "2026-10-29",
@@ -66,7 +66,7 @@
     "source_commit": "9773136628a96bc8409c29b71e59b4e5971fbac8",
     "instructions": "Only if no newer publication;preserve saves."
   },
-  "latest_report": "docs/evolution/runs/2026-12-08.md",
+  "latest_report": "docs/evolution/runs/2026-12-09.md",
   "source_reconciliation": {
     "status": "implemented_pending_browser_and_isolated_auth_validation",
     "account_dialog": "restored_in_source",
@@ -232,14 +232,14 @@
     "report": "docs/evolution/runs/2026-10-19.md"
   },
   "latest_cycle_coordination": {
-    "date": "2026-12-08",
-    "id": "frost-raven",
+    "date": "2026-12-09",
+    "id": "snow-fox",
     "status": "published",
-    "product_version": "1.0.207",
-    "site_version": 212,
-    "source_commit": "8d0b737fe0e5d502908e617c53e6ce320612fdd4",
-    "base_source": "3b4813949aed26a16f2f6f35d895de2753377215",
-    "base_product": "1.0.206",
+    "product_version": "1.0.209",
+    "site_version": 214,
+    "source_commit": "337afa73ebf9a51411f3bb2a94f8ad71b1ff18a5",
+    "base_source": "a28fa7e306a0a9a5dcd4df89021352e6ba731c6b",
+    "base_product": "1.0.208",
     "rooms": [
       41,
       42,
@@ -252,40 +252,59 @@
       49,
       50
     ],
-    "art_original": true,
-    "compressed_bytes": 333374,
-    "assets": [
-      "frost-raven-landscape-v1.webp",
-      "frost-raven-portrait-v1.webp"
+    "hostile_rooms": [
+      42,
+      43,
+      44,
+      45
     ],
-    "focused_tests": 76,
+    "peaceful_rooms": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "art_original": true,
+    "compressed_bytes": 460342,
+    "assets": [
+      "snow-fox-landscape-v1.webp",
+      "snow-fox-portrait-v1.webp"
+    ],
+    "focused_tests": 88,
     "new_boundary_tests": 12,
     "guard_tests": 5,
     "typecheck": "game+host passed",
-    "build": "Worker;730 retained assets byte-verified",
-    "browser": "Chrome real component/manager;5 sizes;rotation;20–100% progress stable;4 induced errors and recovery",
+    "build": "Worker;732 retained assets byte-verified",
+    "browser": "Chrome real component/manager;5 sizes;orientation;20→30% progress stable;4 induced errors and recovery;candidate home and Multiplayer icon rendered",
     "browser_heap_measured": false,
     "physical_phone": false,
     "stage_playtest": false,
     "published_this_cycle": true,
-    "review_commit": "119160030ae9e861ba9c6ea7536cb5904718aeaf",
-    "rollback_site_version": 211,
+    "review_commit": "4b72c76b58090da61cfc03de01c00638f8817009",
+    "rollback_site_version": 213,
     "meupet_runtime_modified": false,
-    "production_smoke": "Chrome public home Ver.1.0.207 and raven news heading confirmed",
-    "target_project": "Lendários do Rei",
-    "report": "docs/evolution/runs/2026-12-08.md",
-    "canonical_docs_commit": "cd778eb8357c039b7cfa232de28b7d27ebc3a69e",
+    "production_smoke": "Chrome public home Ver.1.0.209, new fox heading and previous Multiplayer card confirmed after one normal reload",
     "publication": {
-      "product_version": "1.0.207",
-      "site_version": 212,
-      "source_commit": "8d0b737fe0e5d502908e617c53e6ce320612fdd4",
-      "id": "appgdep_6b17ef9f80c881919fcf6c884508e2b3",
-      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_c0f6e541fab08191a8f69d045a48983f",
+      "product_version": "1.0.209",
+      "site_version": 214,
+      "source_commit": "337afa73ebf9a51411f3bb2a94f8ad71b1ff18a5",
+      "id": "appgdep_6b1940a401e88191b18d65be5b92bc1a",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_2ed2af5824088191bef4635e9bf5d63f",
       "status": "succeeded",
       "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
-      "confirmed_at": "2026-12-08T11:53:15.227575+00:00",
-      "observed_on": "2026-12-08"
-    }
+      "confirmed_at": "2026-12-09T11:51:12.646605+00:00",
+      "observed_on": "2026-12-09"
+    },
+    "upgrade_transition_issue": "First update from already-open 1.0.208 tab: TypeError reading default, loading fallback remained; one normal reload recovered full 1.0.209 home. Cache/version transition cause not established; investigate next cycle.",
+    "target_project": "Lendários do Rei",
+    "report": "docs/evolution/runs/2026-12-09.md",
+    "canonical_docs_commit": "ef3b09dbc32a607a848a648e07f792ab63f21564"
   },
   "independent_review": {
     "date": "2026-10-26",
@@ -346,21 +365,21 @@
     "project_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7",
     "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
     "branch": "feat/lendarios-do-rei-site-20261028",
-    "current_release": "1.0.207",
-    "site_version": 212,
-    "source_commit": "8d0b737fe0e5d502908e617c53e6ce320612fdd4",
+    "current_release": "1.0.209",
+    "site_version": 214,
+    "source_commit": "337afa73ebf9a51411f3bb2a94f8ad71b1ff18a5",
     "publication": {
-      "product_version": "1.0.207",
-      "site_version": 212,
-      "source_commit": "8d0b737fe0e5d502908e617c53e6ce320612fdd4",
-      "id": "appgdep_6b17ef9f80c881919fcf6c884508e2b3",
-      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_c0f6e541fab08191a8f69d045a48983f",
+      "product_version": "1.0.209",
+      "site_version": 214,
+      "source_commit": "337afa73ebf9a51411f3bb2a94f8ad71b1ff18a5",
+      "id": "appgdep_6b1940a401e88191b18d65be5b92bc1a",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_2ed2af5824088191bef4635e9bf5d63f",
       "status": "succeeded",
       "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
-      "confirmed_at": "2026-12-08T11:53:15.227575+00:00",
-      "observed_on": "2026-12-08"
+      "confirmed_at": "2026-12-09T11:51:12.646605+00:00",
+      "observed_on": "2026-12-09"
     },
-    "report": "https://github.com/laninhagamer85-max/Jogo-do-gato/blob/cd778eb8357c039b7cfa232de28b7d27ebc3a69e/docs/lendarios/runs/2026-12-08-frost-raven-loading.md"
+    "report": "https://github.com/laninhagamer85-max/Jogo-do-gato/blob/ef3b09dbc32a607a848a648e07f792ab63f21564/docs/lendarios/runs/2026-12-09-snow-fox-loading.md"
   },
   "last_documentation_review": {
     "date": "2026-11-29",
