@@ -22,3 +22,9 @@ Candidata produto 1.0.209. Rollback: Sites 213 / fonte a28fa7e306a0a9a5dcd4df890
 Build final aprovado: 732 arquivos de arte existentes preservados byte a byte; Worker e migrações D1 isoladas preparados. TypeScript do jogo e host passaram; diff --check passou. Nenhum harness QA no dist.
 
 Home candidata inspecionada em Chrome após build: Ver. 1.0.209, novo destaque e cartão Multiplayer 1.0.208 com ícone Users renderizados sem quebra.
+
+Publicação real: produto 1.0.209 / Sites 214, status succeeded em 2026-12-09T11:51:12.646605+00:00 (08:51 de 09/12/2026 em São Paulo). Fonte 337afa73ebf9a51411f3bb2a94f8ad71b1ff18a5; version_id appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_2ed2af5824088191bef4635e9bf5d63f; deployment appgdep_6b1940a401e88191b18d65be5b92bc1a; URL https://lendarios-do-rei.aquimeusite.chatgpt.site. Uma única revisão publicada neste ciclo. Revisão GitHub com patch e artes: 4b72c76b58090da61cfc03de01c00638f8817009. Público preservado; manifest do mesmo projeto, D1 DB e r2 null intactos.
+
+Smoke público Chrome: após atualizar a aba já aberta na 1.0.208, houve TypeError lendo default e fallback “Carregando página…”; uma recarga normal recuperou completamente a home 1.0.209 com a nova notícia e o cartão Multiplayer anterior. Causa de cache/troca de versão não estabelecida; não foi reproduzido no preview final. Registrar para investigar transição entre versões no próximo ciclo. Não alegar ausência absoluta de erros. Sem novo deploy ou limpeza dos dados do usuário.
+
+Próxima ação prioritária adicional: reproduzir isoladamente atualização de uma aba antiga/PWA para versão nova e investigar importações/cache; preservar progresso. Arte e carregamento regional estão publicados, sem alegação de gameplay das 100 fases.
