@@ -1,0 +1,73 @@
+diff --git a/client/src/LendariosNews.tsx b/client/src/LendariosNews.tsx
+index 4292bf7..af89706 100644
+--- a/client/src/LendariosNews.tsx
++++ b/client/src/LendariosNews.tsx
+@@ -1,8 +1,8 @@
+ import {useEffect, useState} from 'react';
+-import {ArrowLeft,ArrowRight,ArrowUpRight,Check,Compass,BookOpen,ScrollText,Swords,Coins,Sprout,Waves,Image as ImageIcon} from 'lucide-react';
++import {ArrowLeft,ArrowRight,ArrowUpRight,Check,Compass,BookOpen,ScrollText,Swords,Coins,Sprout,Waves,Users,Image as ImageIcon} from 'lucide-react';
+ import {LENDARIOS_NEWS} from './lib/lendariosNews';
+ import './lendarios-news.css';
+-const icons={Bestiário:BookOpen,Exploração:Compass,Cenários:Waves,Experiência:ImageIcon,'Arena PvE':Swords,Coleta:Sprout,Economia:Coins};
++const icons={Bestiário:BookOpen,Exploração:Compass,Cenários:Waves,Experiência:ImageIcon,Multiplayer:Users,'Arena PvE':Swords,Coleta:Sprout,Economia:Coins};
+ const dateLabel=(date:string)=>new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
+ export function NewsBoard(){const [latest,...remaining]=LENDARIOS_NEWS;const briefs=remaining.slice(0,3);return <section className="lr-news-board lr-section" id="novidades" aria-labelledby="news-board-title"><div className="lr-news-board-heading"><div><span className="lr-eyebrow">ATUALIZAÇÕES E NOVIDADES</span><h2 id="news-board-title">Novos caminhos.<br/><em>Novas histórias.</em></h2></div><a className="lr-text-link" href="/novidades/">Todas as atualizações <ArrowUpRight size={17}/></a></div><div className="lr-news-board-body"><article className="lr-news-spotlight"><div className="lr-news-meta"><span className="lr-news-live"><Check size={13}/> Já no jogo</span><span>v{latest.version}</span></div><span className="lr-news-kicker">{latest.category.toLocaleUpperCase('pt-BR')}</span><h3>{latest.title}</h3><p>{latest.summary}</p><a href={'/novidades/#'+latest.id}>Ver no histórico <ArrowRight size={17}/></a></article><div className="lr-news-briefs">{briefs.map(n=>{const Icon=icons[n.category];return <a className="lr-news-brief" href={'/novidades/#'+n.id} key={n.id}><span className="lr-news-brief-icon"><Icon size={21}/></span><div><span className="lr-news-category">{n.category} · v{n.version}</span><h3>{n.title}</h3><p>{n.summary}</p></div><ArrowUpRight size={18}/></a>;})}</div></div><div className="lr-news-board-foot"><span><ScrollText size={16}/> Mudanças publicadas. Seu próximo motivo para voltar ao reino.</span><a href="/novidades/#emporio">Conheça também o Empório Real <ArrowRight size={15}/></a></div></section>;}
+ 
+diff --git a/client/src/lib/lendariosNews.ts b/client/src/lib/lendariosNews.ts
+index 68eb8a7..7bdf75f 100644
+--- a/client/src/lib/lendariosNews.ts
++++ b/client/src/lib/lendariosNews.ts
+@@ -1,5 +1,6 @@
+ /** Public player-facing release notes. Add verified published changes here. */
+ export const LENDARIOS_NEWS=[
++ {id:'raposa-branca-carregamento',version:'1.0.209',date:'2026-12-09',category:'Experiência',title:'A Raposa Branca repousa na clareira nevada',summary:'O Vale do Gelo ganha uma cena original da Raposa Branca, com versões para retrato e paisagem na alternância de carregamento das salas 41 a 50.',details:['A imagem atual permanece enquanto a próxima é preparada ou se houver falha no download.'],link:'/jogar/',linkLabel:'Entrar no reino'},
+  {id:'campanha-em-grupo',version:'1.0.208',date:'2026-12-08',category:'Multiplayer',title:'Campanha em grupo nas salas de exploração',summary:'Ativem Jogar em grupo na mesma sala para enfrentar hostis compartilhados. Os outros jogadores veem suas armas, golpes, poderes e a pose sentada.',details:['As bancas podem ser republicadas após uma sessão anterior terminar. As ofertas aparecem ao passar pela região.','A conexão reduz as atualizações quando os aventureiros estão parados e retoma a presença ao voltar para o jogo.'],link:'/multiplayer/',linkLabel:'Conhecer o multiplayer'},
+  {id:'corvo-geada-carregamento',version:'1.0.207',date:'2026-12-08',category:'Experiência',title:'O Corvo da Geada descansa no Vale do Gelo',summary:'Uma cena original do Corvo da Geada participa da alternância de carregamento das salas 41 a 50, com composições próprias para retrato e paisagem.',details:['A próxima imagem continua sendo preparada antes da troca. Se ela falhar, a cena atual permanece.'],link:'/jogar/',linkLabel:'Entrar no reino'},
+  {id:'voo-e-mergulho-das-aves',version:'1.0.206',date:'2026-12-08',category:'Exploração',title:'Aves ganham transições de voo e mergulho',summary:'As aves alternam batidas de asa e planeio. No combate, o aviso antecede a descida, o contato e a retomada do voo.',details:['Na Arena PvE, a orientação acompanha a aproximação e o retorno. Companheiros executam o golpe em voo.'],link:'/jogar/',linkLabel:'Entrar no jogo'},
+diff --git a/client/src/lib/loadingScenes.ts b/client/src/lib/loadingScenes.ts
+index 3db4bef..3ae9d29 100644
+--- a/client/src/lib/loadingScenes.ts
++++ b/client/src/lib/loadingScenes.ts
+@@ -22,6 +22,7 @@ export const WINTER_LOADING_SCENES=[
+  {id:'snow-moose',landscape:'/lendarios/loading/snow-moose-landscape-v1.webp',portrait:'/lendarios/loading/snow-moose-portrait-v1.webp'},
+  {id:'geada-portal',landscape:'/lendarios/loading/geada-portal-landscape-v2.webp',portrait:'/lendarios/loading/geada-portal-portrait-v2.webp'},
+  {id:'geada-mestre',landscape:'/lendarios/loading/geada-mestre-landscape-v2.webp',portrait:'/lendarios/loading/geada-mestre-portrait-v2.webp'},
++ {id:'snow-fox',landscape:'/lendarios/loading/snow-fox-landscape-v1.webp',portrait:'/lendarios/loading/snow-fox-portrait-v1.webp'},
+  {id:'frost-raven',landscape:'/lendarios/loading/frost-raven-landscape-v1.webp',portrait:'/lendarios/loading/frost-raven-portrait-v1.webp'},
+ ] as const;
+ export const TIDE_LOADING_SCENES=[
+diff --git a/client/src/lib/preparedLoadingScenes.test.ts b/client/src/lib/preparedLoadingScenes.test.ts
+index b3ff5c6..b3b023a 100644
+--- a/client/src/lib/preparedLoadingScenes.test.ts
++++ b/client/src/lib/preparedLoadingScenes.test.ts
+@@ -129,3 +129,18 @@ it.each([39,50])('excludes frost raven outside winter destination %i',async(inde
+  manager.select(`room:${index}`);await flush();await flush();
+  expect(prepared[1].id).not.toBe('frost-raven');
+ });
++
++it.each(Array.from({length:10},(_,i)=>i+40))('offers the white fox only after preparation in winter destination %i',async(index)=>{
++ const prepared:LoadingScene[]=[];
++ const manager=createPreparedLoadingScenes(async scene=>{prepared.push(scene);return [];},()=>.7);
++ manager.select(`room:${index}`);await flush();await flush();
++ expect(prepared[1].id).toBe('snow-fox');
++ expect(manager.select(`room:${index}`).id).toBe('rest');
++ expect(manager.select(`room:${index===49?48:index+1}`).id).toBe('snow-fox');
++});
++it.each([39,50])('does not prepare white fox outside winter destination %i',async(index)=>{
++ const prepared:LoadingScene[]=[];
++ const manager=createPreparedLoadingScenes(async scene=>{prepared.push(scene);return [];},()=>.7);
++ manager.select(`room:${index}`);await flush();await flush();
++ expect(prepared[1].id).not.toBe('snow-fox');
++});
+diff --git a/package.json b/package.json
+index 8ff774b..1db4d58 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "lendarios-do-rei",
+-  "version": "1.0.208",
++  "version": "1.0.209",
+   "type": "module",
+   "license": "MIT",
+   "scripts": {

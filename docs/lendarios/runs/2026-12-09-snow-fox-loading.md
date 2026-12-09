@@ -1,0 +1,24 @@
+# 09/12/2026 — Raposa Branca no carregamento
+
+Ciclo em America/Sao_Paulo, destino exclusivo Lendários do Rei. Base pública confirmada: produto 1.0.208 / Sites 213, fonte a28fa7e306a0a9a5dcd4df89021352e6ba731c6b; checkout oficial abriu exatamente essa revisão. AGENTS, README, estado, retomada e relatório anterior consultados. A campanha em grupo da 1.0.208 foi preservada. GitHub é documentação/revisão; seu runtime antigo não substitui a fonte do próprio Site. Meu Pet Virtual não foi alterado.
+
+Entrega delimitada: cena original snow-fox adicionada ao pool de inverno, antes de frost-raven para preservar a posição relativa dos candidatos existentes. Elegível na alternância das salas visíveis 41–50 (índices 40–49); nunca forçada em toda entrada. Identidade conferida no bestiário: Raposa Branca, winter-fox, artIndex 0; retrato chapter5/winter-hostile-0.webp, atlas lateral fauna/fox-motion-v2.webp e direcional chapter5/winter-directions-0-v1.webp. Pelagem branca/prateada, sombras azul-acinzentadas, olhos ciano, nariz grafite e cauda branca volumosa. A variante hostil ocorre nas salas 42–45; a pacífica, com a mesma arte, ocorre nas 41–50. Não confundir isso com presença hostil em todas as dez salas. As cenas dos alces existentes foram preservadas; não foi inventado alce de troncos.
+
+Ilustração original gerada por imagegen a partir da identidade local e estilo das telas atuais: raposa sozinha sentada calmamente em grama nevada, árvores curvas nas bordas, rochas baixas e céu matinal; sem relógio/texto/UI pintados. Paisagem recomposta com personagem menor para espaço inferior; retrato próprio sem esticar/cortar. Revisão do especialista de arte confirmou identidade e apoio. É uma nova ilustração de repouso, não animação de caminhada. Nenhuma arte externa nem sprite com marca-d'água incorporados. WebP RGB opaco, qualidade 86/method 6, redimensionamento proporcional: paisagem 1439×810, 213982 bytes; retrato 810×1439, 246360 bytes; total 460342 bytes. Estimativa bruta RGBA do par: 8,89 MiB; não equivale a heap medido.
+
+Pesquisa técnica consultada em 09/12/2026:
+- https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/decode — aguardar download e decodificação antes de usar a imagem.
+- https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture — fontes alternativas conforme orientação.
+O gerenciador existente, pausa da simulação, intervalo mínimo e retenção atual+seguinte não foram modificados. Nenhum novo sistema de física, save ou conta.
+
+Testes: 88/88 casos Vitest em cinco arquivos de carregamento, incluindo 12 novos limites da raposa; 5/5 do verificador estrutural de arte. Dimensões e opacidade verificadas. TypeScript jogo e host aprovados após corrigir a categoria Multiplayer ausente no mapa de ícones das novidades herdadas da 1.0.208 (Users). Essa falha foi encontrada pelo check; a nova atualização deslocaria a notícia anterior para a lista de resumos. Build final e inspeção da home registrados abaixo quando concluídos.
+
+Inspeção real em Chrome pelo preview oficial, com GameLoadingScreen e gerenciador reais em harness isolado sem conta: 375×667, 375×812, 390×844, 844×390 e 1366×768. Personagem completo, sem distorção e separado da marca/barra nas cinco medidas; currentSrc e dimensões naturais confirmados para as duas imagens. Preparou na 41, selecionou raposa na 42, alternou para mestre na 43 e retornou à raposa na 50. Progresso 20→30% manteve cena e contadores 8/8. Duas falhas induzidas no preparo da próxima imagem geraram quatro erros, preservando rest sem fundo verde; recuperação preparou na 43 e selecionou a raposa na 44. Retorno com recursos já carregados observado; bytes de cache HTTP não medidos. Harness temporário excluído do pacote pelo build final.
+
+Limites: não houve playtest de gameplay, combate ou das 100 fases; tentativas, mortes, tempo e dificuldade por fase não medidos. Pausa da simulação coberta pelos testes existentes, não reobservada em partida. Sem aparelho físico, heap/GC/FPS ou benchmark de rede real. Fixture e screenshots de carregamento não são partida jogada.
+
+Candidata produto 1.0.209. Rollback: Sites 213 / fonte a28fa7e306a0a9a5dcd4df89021352e6ba731c6b. Publicação pendente até build/home finais e retorno oficial. Código e artes de revisão serão preservados no ramo canônico, sem force-push nem merge. Próximo ciclo: conferir fonte corrente e seguir outro personagem existente sem repetir cena; validar em aparelho físico quando disponível.
+
+Build final aprovado: 732 arquivos de arte existentes preservados byte a byte; Worker e migrações D1 isoladas preparados. TypeScript do jogo e host passaram; diff --check passou. Nenhum harness QA no dist.
+
+Home candidata inspecionada em Chrome após build: Ver. 1.0.209, novo destaque e cartão Multiplayer 1.0.208 com ícone Users renderizados sem quebra.
