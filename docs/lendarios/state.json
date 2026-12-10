@@ -1,9 +1,9 @@
 {
   "project": "Lendários do Rei",
-  "date": "2026-12-09",
-  "status": "published_regional_loading_scene",
-  "release": "1.0.209",
-  "run": "runs/2026-12-09-snow-fox-loading.md",
+  "date": "2026-12-10",
+  "status": "saved_deployment_failed",
+  "release": "1.0.222",
+  "run": "runs/2026-12-10-chunk-recovery.md",
   "site_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7",
   "rollback_version": 213,
   "canonical_exploration": {
@@ -34,15 +34,14 @@
     "sharedNpcs": "pending-authoritative-room-simulation"
   },
   "publication": {
-    "product_version": "1.0.209",
-    "site_version": 214,
-    "source_commit": "337afa73ebf9a51411f3bb2a94f8ad71b1ff18a5",
-    "id": "appgdep_6b1940a401e88191b18d65be5b92bc1a",
-    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_2ed2af5824088191bef4635e9bf5d63f",
+    "product_version": "1.0.222",
+    "site_version": 227,
+    "source_commit": "b089386e795f54800b15a7f6513f674f3de103ae",
+    "id": "appgdep_6b1a4c378f908191995f8e9f89482f5b",
+    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_5d382918d0a08191adcc8adc60d86ae4",
     "status": "succeeded",
     "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
-    "confirmed_at": "2026-12-09T11:51:12.646605+00:00",
-    "observed_on": "2026-12-09"
+    "observed_on": "2026-12-10"
   },
   "contract_review": {
     "date": "2026-11-04",
@@ -171,7 +170,7 @@
     "meupet_runtime_modified": false,
     "production_smoke": "Chrome public home Ver.1.0.207 and raven news heading confirmed"
   },
-  "last_product_run": "runs/2026-12-09-snow-fox-loading.md",
+  "last_product_run": "runs/2026-12-10-chunk-recovery.md",
   "loading_lifecycle_validation": {
     "date": "2026-11-18",
     "status": "integrated",
@@ -624,5 +623,47 @@
       "observed_on": "2026-12-09"
     },
     "upgrade_transition_issue": "First update from already-open 1.0.208 tab: TypeError reading default, loading fallback remained; one normal reload recovered full 1.0.209 home. Cache/version transition cause not established; investigate next cycle."
+  },
+  "chunk_recovery_review": {
+    "date": "2026-12-10",
+    "id": "chunk-recovery",
+    "status": "saved_deployment_failed",
+    "product_version": "1.0.223",
+    "base_product": "1.0.222",
+    "base_source": "b089386e795f54800b15a7f6513f674f3de103ae",
+    "source_commit": "b0eccf96e4f0873c0eaea66174d827c0c2afbf25",
+    "review_commit": "9477008d8c1ea4037c317e43322e16ac7f4e0f1f",
+    "rollback_sites_version": 227,
+    "tests": 82,
+    "new_tests": 8,
+    "typecheck": "game+host passed",
+    "build": "Worker;738 retained assets byte-verified",
+    "browser": "Chrome real Vite failed import; first reload; no loop; offline simulation; next version guard; candidate home",
+    "production_version_transition": false,
+    "physical_phone": false,
+    "stage_playtest": false,
+    "player_data_modified": false,
+    "meupet_modified": false,
+    "new_art": false,
+    "report": "runs/2026-12-10-chunk-recovery.md",
+    "site_version": 228,
+    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_5cc04dff468c8191a9c133016c99a0b1",
+    "published_this_cycle": false,
+    "deployment": {
+      "id": "appgdep_6b1a8a7d855081918ab322481b85aa8f",
+      "project_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7",
+      "title": "Lendários do Rei",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_5cc04dff468c8191a9c133016c99a0b1",
+      "type": "publish",
+      "status": "failed",
+      "url": null,
+      "has_mcp": false,
+      "screenshot_asset_pointer": null,
+      "provider_deployment_id": "site---6ae2a66e7f4c8191860c2d39db928ac7",
+      "failure_message": "Error: Script startup exceeded CPU time limit.\n",
+      "env_set_revision": 2,
+      "updated_at": "2026-12-10T11:18:32.191496+00:00"
+    },
+    "production_smoke": "Existing public 1.0.222 home and NPC news confirmed after failed deploy"
   }
 }
