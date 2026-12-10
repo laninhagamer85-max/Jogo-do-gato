@@ -1,0 +1,52 @@
+diff --git a/client/src/lendariosMain.tsx b/client/src/lendariosMain.tsx
+index 0823ab7..9bc3a06 100644
+--- a/client/src/lendariosMain.tsx
++++ b/client/src/lendariosMain.tsx
+@@ -9,19 +9,16 @@ import { getSecurityHeaders } from "./lib/authApi";
+ import { trpc } from "./lib/trpc";
+ import "./index.css";
+ import "./components/HomeRoomNavigation.css";
++import {installChunkRecovery} from './lib/chunkRecovery';
++import {LENDARIOS_VERSION} from './lib/lendariosRelease';
+ 
+ captureGameInstall();
+ if(['/jogar','/game'].includes(location.pathname.replace(/\/$/,'')))preloadNextLoadingScene();
+ // A tab left open during a release may reference a retired lazy chunk.
+ // Retry once with fresh HTML, without touching authentication or local saves.
+-window.addEventListener('vite:preloadError',event=>{
+- const key='lendarios:chunk-retry:'+location.pathname;
+- try{
+-  if(navigator.onLine&&sessionStorage.getItem(key)!=='1'){
+-   sessionStorage.setItem(key,'1');event.preventDefault();location.reload();
+-  }
+- }catch{/* Storage unavailable: retain the normal error/reload screen. */}
+-});
++// Do not preventDefault: Vite would resolve a failed lazy import as undefined.
++installChunkRecovery(window,()=>({online:navigator.onLine,pathname:location.pathname,
++ version:LENDARIOS_VERSION,storage:sessionStorage,reload:()=>location.reload()}));
+ 
+ const queryClient = new QueryClient({
+   defaultOptions: {
+diff --git a/client/src/lib/lendariosNews.ts b/client/src/lib/lendariosNews.ts
+index 43cce26..a8b4740 100644
+--- a/client/src/lib/lendariosNews.ts
++++ b/client/src/lib/lendariosNews.ts
+@@ -1,5 +1,6 @@
+ /** Public player-facing release notes. Add verified published changes here. */
+ export const LENDARIOS_NEWS=[
++ {id:'recuperacao-modulos',version:'1.0.223',date:'2026-12-10',category:'Experiência',title:'Recuperação de carregamento após atualizações',summary:'Se uma aba antiga tentar abrir um módulo retirado após uma atualização, o jogo tenta recarregar uma vez por versão e caminho. A falha original continua disponível se a recuperação não concluir.',link:'/jogar/',linkLabel:'Entrar no reino'},
+  {id:'balao-aventureiro-npc',version:'1.0.222',date:'2026-12-10',category:'Exploração',title:'Converse com os aventureiros no mapa',summary:'Toque no aventureiro NPC para abrir um balão junto ao personagem. Veja a ficha e escolha uma pergunta para ler a resposta. Toque no anúncio da banca para ver a oferta e comprar.',link:'/jogar/',linkLabel:'Entrar no reino'},
+  {id:'revisao-arena-fichas-e-geada',version:'1.0.221',date:'2026-12-10',category:'Exploração',title:'Correções na Arena e na jornada dos aventureiros',summary:'A Arena em grupo toca o som ao encerrar a batalha e libera a volta à vila se a sessão expirar. A ficha dos aventureiros acompanha a atividade e o encerramento da banca.',details:['Grupos podem completar a equipe com auxiliares da Arena. Nas partidas de NPCs, os aventureiros são escolhidos entre os que estão na sala.','A conclusão da Sala 50 mostra o nome correto do Vale do Gelo e do capítulo.'],link:'/jogar/',linkLabel:'Entrar no reino'},
+  {id:'portais-por-progresso',version:'1.0.220',date:'2026-12-10',category:'Exploração',title:'Aventureiros liberam os próprios portais',summary:'Cada aventureiro NPC precisa cumprir os desafios da sala para avançar. O retorno usa as passagens já liberadas por aquele aventureiro.',details:['Coletas, combates, placas, chaves, pontes, consumíveis e marcos contam conforme a missão de cada sala. Abra Jornada do aventureiro para consultar o objetivo atual.'],link:'/jogar/',linkLabel:'Entrar no reino'},
+diff --git a/package.json b/package.json
+index ac9f05e..446f1bb 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "lendarios-do-rei",
+-  "version": "1.0.222",
++  "version": "1.0.223",
+   "type": "module",
+   "license": "MIT",
+   "scripts": {
