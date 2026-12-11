@@ -1,15 +1,15 @@
 {
   "project": "Lendários do Rei",
-  "date": "2026-12-10",
-  "status": "saved_deployment_failed",
-  "release": "1.0.222",
-  "run": "runs/2026-12-10-chunk-recovery.md",
+  "date": "2026-12-11",
+  "status": "published",
+  "release": "1.0.224",
+  "run": "runs/2026-12-11-worker-startup.md",
   "site_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7",
   "rollback_version": 213,
   "canonical_exploration": {
-    "current_release": "1.0.209",
-    "site_version": 214,
-    "source_commit": "337afa73ebf9a51411f3bb2a94f8ad71b1ff18a5"
+    "current_release": "1.0.224",
+    "site_version": 229,
+    "source_commit": "05ed3a3e44f78df09dca1661075cbdaa040b9e3c"
   },
   "inherited_engine": "1.52.3",
   "retained_identical_assets": 189,
@@ -34,14 +34,15 @@
     "sharedNpcs": "pending-authoritative-room-simulation"
   },
   "publication": {
-    "product_version": "1.0.222",
-    "site_version": 227,
-    "source_commit": "b089386e795f54800b15a7f6513f674f3de103ae",
-    "id": "appgdep_6b1a4c378f908191995f8e9f89482f5b",
-    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_5d382918d0a08191adcc8adc60d86ae4",
+    "product_version": "1.0.224",
+    "site_version": 229,
+    "source_commit": "05ed3a3e44f78df09dca1661075cbdaa040b9e3c",
+    "id": "appgdep_6b1bde0294f88191a51a2fcf600ba4e8",
+    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_fa5f4edfb7308191bf5cacdce7ef87d3",
     "status": "succeeded",
     "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
-    "observed_on": "2026-12-10"
+    "confirmed_at": "2026-12-11T11:27:16.241317+00:00",
+    "observed_on": "2026-12-11"
   },
   "contract_review": {
     "date": "2026-11-04",
@@ -170,7 +171,7 @@
     "meupet_runtime_modified": false,
     "production_smoke": "Chrome public home Ver.1.0.207 and raven news heading confirmed"
   },
-  "last_product_run": "runs/2026-12-10-chunk-recovery.md",
+  "last_product_run": "runs/2026-12-11-worker-startup.md",
   "loading_lifecycle_validation": {
     "date": "2026-11-18",
     "status": "integrated",
@@ -627,7 +628,7 @@
   "chunk_recovery_review": {
     "date": "2026-12-10",
     "id": "chunk-recovery",
-    "status": "saved_deployment_failed",
+    "status": "published_in_1.0.224",
     "product_version": "1.0.223",
     "base_product": "1.0.222",
     "base_source": "b089386e795f54800b15a7f6513f674f3de103ae",
@@ -648,7 +649,7 @@
     "report": "runs/2026-12-10-chunk-recovery.md",
     "site_version": 228,
     "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_5cc04dff468c8191a9c133016c99a0b1",
-    "published_this_cycle": false,
+    "published_this_cycle": true,
     "deployment": {
       "id": "appgdep_6b1a8a7d855081918ab322481b85aa8f",
       "project_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7",
@@ -664,6 +665,68 @@
       "env_set_revision": 2,
       "updated_at": "2026-12-10T11:18:32.191496+00:00"
     },
-    "production_smoke": "Existing public 1.0.222 home and NPC news confirmed after failed deploy"
+    "production_smoke": "Existing public 1.0.222 home and NPC news confirmed after failed deploy",
+    "resolved_by": {
+      "product_version": "1.0.224",
+      "site_version": 229,
+      "source_commit": "05ed3a3e44f78df09dca1661075cbdaa040b9e3c",
+      "id": "appgdep_6b1bde0294f88191a51a2fcf600ba4e8",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_fa5f4edfb7308191bf5cacdce7ef87d3",
+      "status": "succeeded",
+      "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
+      "confirmed_at": "2026-12-11T11:27:16.241317+00:00",
+      "observed_on": "2026-12-11"
+    }
+  },
+  "worker_startup_review": {
+    "date": "2026-12-11",
+    "id": "worker-startup",
+    "base_product": "1.0.222",
+    "base_source": "b089386e795f54800b15a7f6513f674f3de103ae",
+    "product_version": "1.0.224",
+    "source_commit": "05ed3a3e44f78df09dca1661075cbdaa040b9e3c",
+    "site_version": 229,
+    "review_commit": "598a9cfa9f3deb6c6af458b0239d4d4efd9997e2",
+    "rollback_sites_version": 227,
+    "tests": 86,
+    "new_tests": 3,
+    "typecheck": "game+host passed",
+    "build": "738 retained assets byte-verified;Worker entry782bytes",
+    "local_node_cpu_before_ms": [
+      531.362,
+      560.474,
+      471.223,
+      472.981,
+      486.009
+    ],
+    "local_node_cpu_after_ms": [
+      1.099,
+      1.546,
+      1.273,
+      1.132,
+      1.392
+    ],
+    "cloudflare_startup_measured": false,
+    "authenticated_preview": false,
+    "physical_phone": false,
+    "stage_playtest": false,
+    "new_art": false,
+    "player_data_modified": false,
+    "meupet_modified": false,
+    "report": "runs/2026-12-11-worker-startup.md",
+    "status": "published",
+    "published_this_cycle": true,
+    "production_smoke": "Chrome home Ver.1.0.224 and news heading confirmed;public multiplayer/status database ready,D1,presence/marketplace/sharedCampaign/pve true,pvp false",
+    "publication": {
+      "product_version": "1.0.224",
+      "site_version": 229,
+      "source_commit": "05ed3a3e44f78df09dca1661075cbdaa040b9e3c",
+      "id": "appgdep_6b1bde0294f88191a51a2fcf600ba4e8",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_fa5f4edfb7308191bf5cacdce7ef87d3",
+      "status": "succeeded",
+      "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
+      "confirmed_at": "2026-12-11T11:27:16.241317+00:00",
+      "observed_on": "2026-12-11"
+    }
   }
 }
