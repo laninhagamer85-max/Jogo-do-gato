@@ -1,15 +1,15 @@
 {
   "project": "Lendários do Rei",
-  "date": "2026-12-11",
-  "status": "published",
-  "release": "1.0.224",
-  "run": "runs/2026-12-11-worker-startup.md",
+  "date": "2026-12-12",
+  "status": "published_regional_loading_scene",
+  "release": "1.0.225",
+  "run": "runs/2026-12-12-ice-beetle-loading.md",
   "site_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7",
-  "rollback_version": 213,
+  "rollback_version": 229,
   "canonical_exploration": {
-    "current_release": "1.0.224",
-    "site_version": 229,
-    "source_commit": "05ed3a3e44f78df09dca1661075cbdaa040b9e3c"
+    "current_release": "1.0.225",
+    "site_version": 230,
+    "source_commit": "1d528265f1b234d0d052d358fea3cce620305d3e"
   },
   "inherited_engine": "1.52.3",
   "retained_identical_assets": 189,
@@ -34,15 +34,15 @@
     "sharedNpcs": "pending-authoritative-room-simulation"
   },
   "publication": {
-    "product_version": "1.0.224",
-    "site_version": 229,
-    "source_commit": "05ed3a3e44f78df09dca1661075cbdaa040b9e3c",
-    "id": "appgdep_6b1bde0294f88191a51a2fcf600ba4e8",
-    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_fa5f4edfb7308191bf5cacdce7ef87d3",
+    "product_version": "1.0.225",
+    "site_version": 230,
+    "source_commit": "1d528265f1b234d0d052d358fea3cce620305d3e",
+    "id": "appgdep_6b1d327b6cc0819181559a4592c36d9e",
+    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_eae5dcd955348191abd18d7fe1579de1",
     "status": "succeeded",
     "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
-    "confirmed_at": "2026-12-11T11:27:16.241317+00:00",
-    "observed_on": "2026-12-11"
+    "confirmed_at": "2026-12-12T11:39:47.384028+00:00",
+    "observed_on": "2026-12-12"
   },
   "contract_review": {
     "date": "2026-11-04",
@@ -171,7 +171,7 @@
     "meupet_runtime_modified": false,
     "production_smoke": "Chrome public home Ver.1.0.207 and raven news heading confirmed"
   },
-  "last_product_run": "runs/2026-12-11-worker-startup.md",
+  "last_product_run": "runs/2026-12-12-ice-beetle-loading.md",
   "loading_lifecycle_validation": {
     "date": "2026-11-18",
     "status": "integrated",
@@ -727,6 +727,70 @@
       "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
       "confirmed_at": "2026-12-11T11:27:16.241317+00:00",
       "observed_on": "2026-12-11"
+    }
+  },
+  "ice_beetle_loading_scene_review": {
+    "date": "2026-12-12",
+    "id": "ice-beetle",
+    "base_product": "1.0.224",
+    "base_source": "05ed3a3e44f78df09dca1661075cbdaa040b9e3c",
+    "product_version": "1.0.225",
+    "source_commit": "1d528265f1b234d0d052d358fea3cce620305d3e",
+    "review_commit": "99220df0149e66f1fba38660223101a9369f1c6f",
+    "rollback_sites_version": 229,
+    "tests": 100,
+    "new_tests": 12,
+    "guard_tests": 5,
+    "typecheck": "game+host passed",
+    "build": "Worker;740 copied files byte-verified;2 new artworks",
+    "browser": "Chrome real component+manager;5 sizes;orientation;20–100% stable8/8;4 induced image errors;rest retained;recovery;regional return",
+    "compressed_bytes": 359992,
+    "loading_rooms": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "npc_rooms": [
+      41,
+      43,
+      44,
+      46,
+      49
+    ],
+    "new_art": true,
+    "assets": [
+      "ice-beetle-landscape-v1.webp",
+      "ice-beetle-portrait-v1.webp"
+    ],
+    "art_type": "original generated static loading illustration;not animation",
+    "heap_measured": false,
+    "http_cache_bytes_measured": false,
+    "physical_phone": false,
+    "stage_playtest": false,
+    "player_data_modified": false,
+    "meupet_modified": false,
+    "report": "runs/2026-12-12-ice-beetle-loading.md",
+    "status": "published",
+    "site_version": 230,
+    "published_this_cycle": true,
+    "production_smoke": "Chrome public home Ver.1.0.225 and ice beetle news heading confirmed",
+    "publication": {
+      "product_version": "1.0.225",
+      "site_version": 230,
+      "source_commit": "1d528265f1b234d0d052d358fea3cce620305d3e",
+      "id": "appgdep_6b1d327b6cc0819181559a4592c36d9e",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_eae5dcd955348191abd18d7fe1579de1",
+      "status": "succeeded",
+      "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
+      "confirmed_at": "2026-12-12T11:39:47.384028+00:00",
+      "observed_on": "2026-12-12"
     }
   }
 }
