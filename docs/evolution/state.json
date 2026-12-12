@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Meu Pet Virtual",
-  "updated_date": "2026-12-11",
+  "updated_date": "2026-12-12",
   "timezone": "America/Sao_Paulo",
   "status": "published_1.52.3",
   "active_run": "2026-10-29",
@@ -66,7 +66,7 @@
     "source_commit": "9773136628a96bc8409c29b71e59b4e5971fbac8",
     "instructions": "Only if no newer publication;preserve saves."
   },
-  "latest_report": "docs/evolution/runs/2026-12-11.md",
+  "latest_report": "docs/evolution/runs/2026-12-12.md",
   "source_reconciliation": {
     "status": "implemented_pending_browser_and_isolated_auth_validation",
     "account_dialog": "restored_in_source",
@@ -232,57 +232,70 @@
     "report": "docs/evolution/runs/2026-10-19.md"
   },
   "latest_cycle_coordination": {
-    "date": "2026-12-11",
-    "id": "worker-startup",
-    "base_product": "1.0.222",
-    "base_source": "b089386e795f54800b15a7f6513f674f3de103ae",
-    "product_version": "1.0.224",
-    "source_commit": "05ed3a3e44f78df09dca1661075cbdaa040b9e3c",
-    "site_version": 229,
-    "review_commit": "598a9cfa9f3deb6c6af458b0239d4d4efd9997e2",
-    "rollback_sites_version": 227,
-    "tests": 86,
-    "new_tests": 3,
+    "date": "2026-12-12",
+    "id": "ice-beetle",
+    "base_product": "1.0.224",
+    "base_source": "05ed3a3e44f78df09dca1661075cbdaa040b9e3c",
+    "product_version": "1.0.225",
+    "source_commit": "1d528265f1b234d0d052d358fea3cce620305d3e",
+    "review_commit": "99220df0149e66f1fba38660223101a9369f1c6f",
+    "rollback_sites_version": 229,
+    "tests": 100,
+    "new_tests": 12,
+    "guard_tests": 5,
     "typecheck": "game+host passed",
-    "build": "738 retained assets byte-verified;Worker entry782bytes",
-    "local_node_cpu_before_ms": [
-      531.362,
-      560.474,
-      471.223,
-      472.981,
-      486.009
+    "build": "Worker;740 copied files byte-verified;2 new artworks",
+    "browser": "Chrome real component+manager;5 sizes;orientation;20–100% stable8/8;4 induced image errors;rest retained;recovery;regional return",
+    "compressed_bytes": 359992,
+    "loading_rooms": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
     ],
-    "local_node_cpu_after_ms": [
-      1.099,
-      1.546,
-      1.273,
-      1.132,
-      1.392
+    "npc_rooms": [
+      41,
+      43,
+      44,
+      46,
+      49
     ],
-    "cloudflare_startup_measured": false,
-    "authenticated_preview": false,
+    "new_art": true,
+    "assets": [
+      "ice-beetle-landscape-v1.webp",
+      "ice-beetle-portrait-v1.webp"
+    ],
+    "art_type": "original generated static loading illustration;not animation",
+    "heap_measured": false,
+    "http_cache_bytes_measured": false,
     "physical_phone": false,
     "stage_playtest": false,
-    "new_art": false,
     "player_data_modified": false,
     "meupet_modified": false,
-    "report": "docs/evolution/runs/2026-12-11.md",
+    "report": "docs/evolution/runs/2026-12-12.md",
     "status": "published",
+    "site_version": 230,
     "published_this_cycle": true,
-    "production_smoke": "Chrome home Ver.1.0.224 and news heading confirmed;public multiplayer/status database ready,D1,presence/marketplace/sharedCampaign/pve true,pvp false",
+    "production_smoke": "Chrome public home Ver.1.0.225 and ice beetle news heading confirmed",
     "publication": {
-      "product_version": "1.0.224",
-      "site_version": 229,
-      "source_commit": "05ed3a3e44f78df09dca1661075cbdaa040b9e3c",
-      "id": "appgdep_6b1bde0294f88191a51a2fcf600ba4e8",
-      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_fa5f4edfb7308191bf5cacdce7ef87d3",
+      "product_version": "1.0.225",
+      "site_version": 230,
+      "source_commit": "1d528265f1b234d0d052d358fea3cce620305d3e",
+      "id": "appgdep_6b1d327b6cc0819181559a4592c36d9e",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_eae5dcd955348191abd18d7fe1579de1",
       "status": "succeeded",
       "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
-      "confirmed_at": "2026-12-11T11:27:16.241317+00:00",
-      "observed_on": "2026-12-11"
+      "confirmed_at": "2026-12-12T11:39:47.384028+00:00",
+      "observed_on": "2026-12-12"
     },
     "target_project": "Lendários do Rei",
-    "canonical_docs_commit": "587c14118ff27fdcc65324167bc3ace074037d5c"
+    "canonical_docs_commit": "67ce1d23bf816d90a2fa3f47713999c2c918ffe7"
   },
   "independent_review": {
     "date": "2026-10-26",
@@ -343,21 +356,21 @@
     "project_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7",
     "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
     "branch": "feat/lendarios-do-rei-site-20261028",
-    "current_release": "1.0.224",
-    "site_version": 229,
-    "source_commit": "05ed3a3e44f78df09dca1661075cbdaa040b9e3c",
+    "current_release": "1.0.225",
+    "site_version": 230,
+    "source_commit": "1d528265f1b234d0d052d358fea3cce620305d3e",
     "publication": {
-      "product_version": "1.0.224",
-      "site_version": 229,
-      "source_commit": "05ed3a3e44f78df09dca1661075cbdaa040b9e3c",
-      "id": "appgdep_6b1bde0294f88191a51a2fcf600ba4e8",
-      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_fa5f4edfb7308191bf5cacdce7ef87d3",
+      "product_version": "1.0.225",
+      "site_version": 230,
+      "source_commit": "1d528265f1b234d0d052d358fea3cce620305d3e",
+      "id": "appgdep_6b1d327b6cc0819181559a4592c36d9e",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_eae5dcd955348191abd18d7fe1579de1",
       "status": "succeeded",
       "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
-      "confirmed_at": "2026-12-11T11:27:16.241317+00:00",
-      "observed_on": "2026-12-11"
+      "confirmed_at": "2026-12-12T11:39:47.384028+00:00",
+      "observed_on": "2026-12-12"
     },
-    "report": "https://github.com/laninhagamer85-max/Jogo-do-gato/blob/587c14118ff27fdcc65324167bc3ace074037d5c/docs/lendarios/runs/2026-12-11-worker-startup.md"
+    "report": "https://github.com/laninhagamer85-max/Jogo-do-gato/blob/67ce1d23bf816d90a2fa3f47713999c2c918ffe7/docs/lendarios/runs/2026-12-12-ice-beetle-loading.md"
   },
   "last_documentation_review": {
     "date": "2026-11-29",
