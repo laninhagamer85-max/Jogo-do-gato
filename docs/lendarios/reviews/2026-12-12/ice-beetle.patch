@@ -1,0 +1,58 @@
+diff --git a/client/src/lib/lendariosNews.ts b/client/src/lib/lendariosNews.ts
+index 43e358f..9f49f05 100644
+--- a/client/src/lib/lendariosNews.ts
++++ b/client/src/lib/lendariosNews.ts
+@@ -1,5 +1,6 @@
+ /** Public player-facing release notes. Add verified published changes here. */
+ export const LENDARIOS_NEWS=[
++ {id:'besouro-gelo-carregamento',version:'1.0.225',date:'2026-12-12',category:'Experiência',title:'O Besouro de Gelo descansa ao amanhecer',summary:'Uma cena original do Besouro de Gelo participa da alternância de carregamento do Vale do Gelo, com composições próprias para retrato e paisagem.',details:['A imagem atual permanece enquanto a próxima é preparada ou se houver falha.'],link:'/jogar/',linkLabel:'Entrar no reino'},
+  {id:'inicializacao-rotas',version:'1.0.224',date:'2026-12-11',category:'Experiência',title:'Inicialização separada das APIs do jogo',summary:'A página inicial não precisa inicializar as APIs de jornada e multiplayer. Elas são carregadas quando suas rotas são acessadas, mantendo as verificações de acesso e progresso.',link:'/jogar/',linkLabel:'Entrar no reino'},
+  {id:'recuperacao-modulos',version:'1.0.224',date:'2026-12-11',category:'Experiência',title:'Recuperação de carregamento após atualizações',summary:'Se uma aba antiga tentar abrir um módulo retirado após uma atualização, o jogo tenta recarregar uma vez por versão e caminho. A falha original continua disponível se a recuperação não concluir.',link:'/jogar/',linkLabel:'Entrar no reino'},
+  {id:'balao-aventureiro-npc',version:'1.0.222',date:'2026-12-10',category:'Exploração',title:'Converse com os aventureiros no mapa',summary:'Toque no aventureiro NPC para abrir um balão junto ao personagem. Veja a ficha e escolha uma pergunta para ler a resposta. Toque no anúncio da banca para ver a oferta e comprar.',link:'/jogar/',linkLabel:'Entrar no reino'},
+diff --git a/client/src/lib/loadingScenes.ts b/client/src/lib/loadingScenes.ts
+index 3ae9d29..7bb05cc 100644
+--- a/client/src/lib/loadingScenes.ts
++++ b/client/src/lib/loadingScenes.ts
+@@ -22,6 +22,7 @@ export const WINTER_LOADING_SCENES=[
+  {id:'snow-moose',landscape:'/lendarios/loading/snow-moose-landscape-v1.webp',portrait:'/lendarios/loading/snow-moose-portrait-v1.webp'},
+  {id:'geada-portal',landscape:'/lendarios/loading/geada-portal-landscape-v2.webp',portrait:'/lendarios/loading/geada-portal-portrait-v2.webp'},
+  {id:'geada-mestre',landscape:'/lendarios/loading/geada-mestre-landscape-v2.webp',portrait:'/lendarios/loading/geada-mestre-portrait-v2.webp'},
++ {id:'ice-beetle',landscape:'/lendarios/loading/ice-beetle-landscape-v1.webp',portrait:'/lendarios/loading/ice-beetle-portrait-v1.webp'},
+  {id:'snow-fox',landscape:'/lendarios/loading/snow-fox-landscape-v1.webp',portrait:'/lendarios/loading/snow-fox-portrait-v1.webp'},
+  {id:'frost-raven',landscape:'/lendarios/loading/frost-raven-landscape-v1.webp',portrait:'/lendarios/loading/frost-raven-portrait-v1.webp'},
+ ] as const;
+diff --git a/client/src/lib/preparedLoadingScenes.test.ts b/client/src/lib/preparedLoadingScenes.test.ts
+index b3b023a..aa58e2e 100644
+--- a/client/src/lib/preparedLoadingScenes.test.ts
++++ b/client/src/lib/preparedLoadingScenes.test.ts
+@@ -144,3 +144,18 @@ it.each([39,50])('does not prepare white fox outside winter destination %i',asyn
+  manager.select(`room:${index}`);await flush();await flush();
+  expect(prepared[1].id).not.toBe('snow-fox');
+ });
++
++it.each(Array.from({length:10},(_,i)=>i+40))('prepares ice beetle only after decoding in winter destination %i',async(index)=>{
++ const prepared:LoadingScene[]=[];
++ const manager=createPreparedLoadingScenes(async scene=>{prepared.push(scene);return ['decoded pair'];},()=>.55);
++ manager.select(`room:${index}`);await flush();await flush();
++ expect(prepared[1].id).toBe('ice-beetle');
++ expect(manager.select(`room:${index}`).id).toBe('rest');
++ expect(manager.select(`room:${index===49?48:index+1}`).id).toBe('ice-beetle');
++});
++it.each([39,50])('excludes ice beetle outside winter destination %i',async(index)=>{
++ const prepared:LoadingScene[]=[];
++ const manager=createPreparedLoadingScenes(async scene=>{prepared.push(scene);return [];},()=>.55);
++ manager.select(`room:${index}`);await flush();await flush();
++ expect(prepared[1].id).not.toBe('ice-beetle');
++});
+diff --git a/package.json b/package.json
+index ac3d83e..f1fabc7 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "lendarios-do-rei",
+-  "version": "1.0.224",
++  "version": "1.0.225",
+   "type": "module",
+   "license": "MIT",
+   "scripts": {

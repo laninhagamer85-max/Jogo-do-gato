@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-12",
+  "generator": "built-in imagegen",
+  "provenance": "Original generated illustration from own-game identity reference winter-hostile-2.webp and loading art style reference; no external incorporated assets.",
+  "identity": "winter-beetle;Besouro de Gelo;artIndex2;no coat",
+  "scene": "calm beetle beside curved frozen stream and birch grove at dawn",
+  "sources": {
+    "landscape": "exec-07e15c7b-ce81-4a3d-8f03-2485ef4f0c39.png",
+    "portrait": "exec-c76feadc-22c1-4afb-a605-91f5ddb0a82f.png"
+  },
+  "assets": [
+    {
+      "path": "client/public/lendarios/loading/ice-beetle-landscape-v1.webp",
+      "width": 1439,
+      "height": 810,
+      "bytes": 170400,
+      "source": "original generated artwork",
+      "license": "Project original generated content; no external asset license required",
+      "technical_checks_passed": true
+    },
+    {
+      "path": "client/public/lendarios/loading/ice-beetle-portrait-v1.webp",
+      "width": 810,
+      "height": 1439,
+      "bytes": 189592,
+      "source": "original generated artwork",
+      "license": "Project original generated content; no external asset license required",
+      "technical_checks_passed": true
+    }
+  ],
+  "generation_brief": "Preserve crystalline cyan split carapace, frosted white veins, crystal ridges, slate legs and mandibles. Single beetle calm on snowy grass; frozen stream left, white birches and rock right, pale winter dawn. No text/UI/logo/clock/watermark. Separate16:9 and9:16 compositions. Landscape camera pulled back; lower third free for actual progress.",
+  "type": "static loading illustration;not animation",
+  "compressed_bytes": 359992
+}
