@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-13",
+  "product_version": "1.0.226",
+  "scene": "ice-sentinel",
+  "npc": "winter-sentinel",
+  "artIndex": 4,
+  "npc_rooms": [
+    48,
+    50
+  ],
+  "loading_scene_eligible_rooms": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+  ],
+  "original_generated_content": true,
+  "source": {
+    "kind": "pre-generated",
+    "tool": "image_gen built-in",
+    "identity_reference": "client/public/forest-adventure/chapter5/winter-hostile-4.webp",
+    "style_reference": "client/public/lendarios/loading/geada-portal-landscape-v2.webp",
+    "landscape_source": "exec-ba9dcead-36e9-409d-9053-c26e469eeb75.png",
+    "portrait_source": "exec-67bc9dfa-73db-4979-b185-1df5e36040ea.png"
+  },
+  "license": "Original project-generated illustration; no external artwork incorporated.",
+  "technical_checks_passed": true,
+  "art_review_passed": true,
+  "browser_sizes": [
+    [
+      375,
+      667
+    ],
+    [
+      375,
+      812
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      1366,
+      768
+    ]
+  ],
+  "assets": [
+    {
+      "path": "client/public/lendarios/loading/ice-sentinel-landscape-v1.webp",
+      "width": 1439,
+      "height": 810,
+      "bytes": 140786,
+      "opaque": true
+    },
+    {
+      "path": "client/public/lendarios/loading/ice-sentinel-portrait-v1.webp",
+      "width": 810,
+      "height": 1439,
+      "bytes": 167020,
+      "opaque": true
+    }
+  ],
+  "limits": "Static illustration; not animation or gameplay test. RGBA pair estimate 8.89MiB; actual heap/FPS/HTTP cache bytes not measured."
+}
