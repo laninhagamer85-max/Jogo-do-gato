@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Meu Pet Virtual",
-  "updated_date": "2026-12-13",
+  "updated_date": "2026-12-14",
   "timezone": "America/Sao_Paulo",
   "status": "published_1.52.3",
   "active_run": "2026-10-29",
@@ -66,7 +66,7 @@
     "source_commit": "9773136628a96bc8409c29b71e59b4e5971fbac8",
     "instructions": "Only if no newer publication;preserve saves."
   },
-  "latest_report": "docs/evolution/runs/2026-12-13.md",
+  "latest_report": "docs/evolution/runs/2026-12-14.md",
   "source_reconciliation": {
     "status": "implemented_pending_browser_and_isolated_auth_validation",
     "account_dialog": "restored_in_source",
@@ -232,21 +232,21 @@
     "report": "docs/evolution/runs/2026-10-19.md"
   },
   "latest_cycle_coordination": {
-    "date": "2026-12-13",
-    "id": "ice-sentinel",
-    "base_product": "1.0.225",
-    "base_source": "1d528265f1b234d0d052d358fea3cce620305d3e",
-    "product_version": "1.0.226",
-    "source_commit": "729dd914dca29abccff3e76ebc5b31c766b5d848",
-    "review_commit": "ee41fd9d053db27d4e636866d107224d2d72a5f7",
-    "rollback_sites_version": 230,
-    "tests": 112,
+    "date": "2026-12-14",
+    "id": "frost-wolf",
+    "base_product": "1.0.226",
+    "base_source": "729dd914dca29abccff3e76ebc5b31c766b5d848",
+    "product_version": "1.0.227",
+    "source_commit": "31955f0b8984526509ba1444b5c548bc97743a8c",
+    "review_commit": "7e37cfeba0d7fb9cc0a25ce248963cbc00fe3074",
+    "rollback_sites_version": 231,
+    "tests": 124,
     "new_tests": 12,
     "guard_tests": 5,
     "typecheck": "game+host passed",
-    "build": "Worker;742 copied files byte-verified;2 new artworks",
-    "browser": "Chrome real component+manager;5 sizes;orientation;20–100% stable8/8;4 induced image errors;rest retained;recovery;regional return",
-    "compressed_bytes": 307806,
+    "build": "Worker;744 copied files byte-verified;2 new artworks",
+    "browser": "Chrome component+manager;5 sizes;orientation;20–100% stable7/7;4 induced image errors;rest retained;recovery;regional return",
+    "compressed_bytes": 329276,
     "loading_rooms": [
       41,
       42,
@@ -259,15 +259,15 @@
       49,
       50
     ],
-    "npc_rooms": [
+    "npc_variant_rooms": [
+      47
+    ],
+    "npc_name_rooms": [
+      47,
       48,
       50
     ],
     "new_art": true,
-    "assets": [
-      "ice-sentinel-landscape-v1.webp",
-      "ice-sentinel-portrait-v1.webp"
-    ],
     "art_type": "original generated static loading illustration;not animation",
     "heap_measured": false,
     "http_cache_bytes_measured": false,
@@ -275,24 +275,24 @@
     "stage_playtest": false,
     "player_data_modified": false,
     "meupet_modified": false,
-    "report": "docs/evolution/runs/2026-12-13.md",
-    "status": "published",
-    "site_version": 231,
-    "published_this_cycle": true,
-    "production_smoke": "Chrome public home Ver.1.0.226 and sentinel news heading confirmed",
+    "report": "docs/evolution/runs/2026-12-14.md",
+    "target_project": "Lendários do Rei",
     "publication": {
-      "product_version": "1.0.226",
-      "site_version": 231,
-      "source_commit": "729dd914dca29abccff3e76ebc5b31c766b5d848",
-      "id": "appgdep_6b1e8aa481208191a63b08b3d48485ee",
-      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_dd1aa71daf908191a70943a75ca57818",
+      "product_version": "1.0.227",
+      "site_version": 232,
+      "source_commit": "31955f0b8984526509ba1444b5c548bc97743a8c",
+      "id": "appgdep_6b1fd2fb22cc8191867d8331f5726ff8",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_7d296ff3b93c8191aace0a17d155da8a",
       "status": "succeeded",
       "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
-      "confirmed_at": "2026-12-13T12:08:13.902823+00:00",
-      "observed_on": "2026-12-13"
+      "confirmed_at": "2026-12-14T11:30:44.570806+00:00",
+      "observed_on": "2026-12-14"
     },
-    "target_project": "Lendários do Rei",
-    "canonical_docs_commit": "8b422588ca11d3a3decba8734018710aff5e5085"
+    "status": "published",
+    "published_this_cycle": true,
+    "site_version": 232,
+    "production_smoke": "Chrome public home Ver.1.0.227 and frost wolf news heading confirmed",
+    "canonical_docs_commit": "1cf268313e29c002fdd54c681c80ac81ff8a07a7"
   },
   "independent_review": {
     "date": "2026-10-26",
@@ -353,21 +353,21 @@
     "project_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7",
     "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
     "branch": "feat/lendarios-do-rei-site-20261028",
-    "current_release": "1.0.226",
-    "site_version": 231,
-    "source_commit": "729dd914dca29abccff3e76ebc5b31c766b5d848",
+    "current_release": "1.0.227",
+    "site_version": 232,
+    "source_commit": "31955f0b8984526509ba1444b5c548bc97743a8c",
     "publication": {
-      "product_version": "1.0.226",
-      "site_version": 231,
-      "source_commit": "729dd914dca29abccff3e76ebc5b31c766b5d848",
-      "id": "appgdep_6b1e8aa481208191a63b08b3d48485ee",
-      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_dd1aa71daf908191a70943a75ca57818",
+      "product_version": "1.0.227",
+      "site_version": 232,
+      "source_commit": "31955f0b8984526509ba1444b5c548bc97743a8c",
+      "id": "appgdep_6b1fd2fb22cc8191867d8331f5726ff8",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_7d296ff3b93c8191aace0a17d155da8a",
       "status": "succeeded",
       "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
-      "confirmed_at": "2026-12-13T12:08:13.902823+00:00",
-      "observed_on": "2026-12-13"
+      "confirmed_at": "2026-12-14T11:30:44.570806+00:00",
+      "observed_on": "2026-12-14"
     },
-    "report": "https://github.com/laninhagamer85-max/Jogo-do-gato/blob/8b422588ca11d3a3decba8734018710aff5e5085/docs/lendarios/runs/2026-12-13-ice-sentinel-loading.md"
+    "report": "https://github.com/laninhagamer85-max/Jogo-do-gato/blob/1cf268313e29c002fdd54c681c80ac81ff8a07a7/docs/lendarios/runs/2026-12-14-frost-wolf-loading.md"
   },
   "last_documentation_review": {
     "date": "2026-11-29",
