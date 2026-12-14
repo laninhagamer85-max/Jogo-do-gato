@@ -1,0 +1,64 @@
+{
+  "assets": [
+    {
+      "id": "frost-wolf-landscape",
+      "path": "client/public/lendarios/loading/frost-wolf-landscape-v1.webp",
+      "size": [
+        1439,
+        810
+      ],
+      "bytes": 175684,
+      "sha256": "b8d9b069ca84680509f7c8352098ebbc0f77f10824e9f9ebb359af6ece091847",
+      "alpha": "opaque RGB required",
+      "source": {
+        "kind": "ai-generated",
+        "tool": "builtin image_gen",
+        "date": "2026-12-14",
+        "identity": "winter-wolf-west / winter-hostile-3.webp, no coat filter",
+        "style_reference": "ice-sentinel-landscape-v1.webp",
+        "license_note": "Original generated composition; existing project character/style references; no external asset incorporated"
+      },
+      "technical_checks_passed": true,
+      "runtime_browser_validation": "passed: Chrome five sizes; real component+manager; progress/failure/recovery",
+      "collision_role": "none;loading illustration",
+      "pose": "calm standing illustration;not animation"
+    },
+    {
+      "id": "frost-wolf-portrait",
+      "path": "client/public/lendarios/loading/frost-wolf-portrait-v1.webp",
+      "size": [
+        810,
+        1439
+      ],
+      "bytes": 153592,
+      "sha256": "e16609d33379fc32ceabb461c0ada4f22d9a87e14f25d034e776080e6a9604ef",
+      "alpha": "opaque RGB required",
+      "source": {
+        "kind": "ai-generated",
+        "tool": "builtin image_gen",
+        "date": "2026-12-14",
+        "identity": "winter-wolf-west / winter-hostile-3.webp, no coat filter",
+        "style_reference": "ice-sentinel-landscape-v1.webp",
+        "license_note": "Original generated composition; existing project character/style references; no external asset incorporated"
+      },
+      "technical_checks_passed": true,
+      "runtime_browser_validation": "passed: Chrome five sizes; real component+manager; progress/failure/recovery",
+      "collision_role": "none;loading illustration",
+      "pose": "calm standing illustration;not animation"
+    }
+  ],
+  "prompt_file": "/tmp/dec14-art-qa/prompts.txt",
+  "contact_sheet": "/tmp/dec14-art-qa/contact-sheet.png",
+  "notes": [
+    "Generated landscape corrected once to move full wolf above bottom reserved area.",
+    "Portrait recomposed via image_gen, no source crop or stretch.",
+    "Pillow thumbnail LANCZOS then WebP quality86/method6; both exact sizes achieved proportionally.",
+    "Dimensions/opaque RGB/color-count measured; no maximum-color restriction for painterly loading art.",
+    "No source code, state, Git or deployment changes performed by art agent."
+  ]
+}
+Use case: illustration-story. Asset type: original 16:9 landscape loading illustration for the children's fantasy game Lendários do Rei. Reference1 is EXACT character identity: the ordinary Lobo da Geada (winter-wolf-west), NOT the giant wolf master. Reference2 shows its consistent body proportions from several directions. Reference3 supplies soft polished painterly game illustration style ONLY, NOT its open-field setting or stone character. Create ONE solitary calm ordinary gray silver wolf standing naturally at rest on a small patch of short grass dusted with snow, a quiet small grove of snow-dusted pine trees farther behind, pale calm blue sky visible above trees. Wolf identity: natural quadruped wolf anatomy, medium lean sturdy body, silver-gray fur, darker charcoal-gray back and mane mottled with small white frost markings, pale muzzle/chest/lower legs, triangular gray ears, icy pale blue eyes, black nose, thick GRAY tail; no giant white mane, no ice spikes, no glowing crystals, no armor, no collar. Mouth closed, ears relaxed-alert, four paws planted, gentle three-quarter profile facing slightly left. Whole animal SMALL and centered in middle distance: ears at about34% height, all paws end at59% height, including full tail and all paws inside frame. Bottom38% quiet uninterrupted lightly snowy grass reserved for real progress UI added later. Top center clear calm sky for real logo added later. Composition must be a distinct pine grove, not the reference's open rolling field. No river, lake, portal, castle, paths, buildings, people, other animals, clocks, text, logos, painted interface, progress bars, watermarks or borders. Child-friendly painterly fantasy, volume and soft fur, not photographic.
+
+Edit this generated landscape image with ONE precise composition correction: make the wolf about20% SMALLER and move it a little upward/farther back in the clearing so its complete ears begin at about32% of the total image height and every paw ends at57–58% total image height. Its entire body, four paws and tail remain visible. Keep the exact same wolf identity, gray tail, dark frost-speckled gray back, icy blue eyes, natural wolf face, calm closed mouth, original painterly style and pine grove background. Repaint the small ground patch coherently. Bottom40% must be quiet snowy grass with no character overlapping it. Keep the 16:9 landscape composition. No added characters, UI, words or ornaments.
+
+Use case: illustration-story, identity-preserving recompose. Create a dedicated9:16 VERTICAL portrait version of this final loading illustration. Preserve EXACT same ordinary gray Lobo da Geada wolf: natural gray silver fur, charcoal-gray frost-speckled back, pale chest/muzzle/lowerlegs, icy pale blue eyes, black nose, gray triangular ears, thick GRAY tail; not a giant white wolf master and no crystals/armor/collar. Same calm closed-mouth standing pose, all four paws planted on short grass dusted with snow, alone in the quiet small snowy PINE grove. Repaint portrait composition rather than cropping/stretching source. Whole wolf SMALL at center with all ears/tail/paws visible: ears at about36% height, every paw ends at59% height, full body within central30–72%width. Keep TOP30% soft sky clear for real logo, BOTTOM38% calm snowy grass completely character-free for real progress UI. Snowy pine trees at side/back, soft polished painterly children's fantasy style, quiet cold daylight. No river, lake, portal, buildings, paths, people, other animals, text, clocks, logos, interface, painted progress bar, watermark or border.
