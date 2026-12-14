@@ -1,15 +1,15 @@
 {
   "project": "Lendários do Rei",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "status": "published",
-  "release": "1.0.226",
-  "run": "runs/2026-12-13-ice-sentinel-loading.md",
+  "release": "1.0.227",
+  "run": "runs/2026-12-14-frost-wolf-loading.md",
   "site_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7",
-  "rollback_version": 230,
+  "rollback_version": 231,
   "canonical_exploration": {
-    "current_release": "1.0.225",
-    "site_version": 230,
-    "source_commit": "1d528265f1b234d0d052d358fea3cce620305d3e"
+    "current_release": "1.0.227",
+    "site_version": 232,
+    "source_commit": "31955f0b8984526509ba1444b5c548bc97743a8c"
   },
   "inherited_engine": "1.52.3",
   "retained_identical_assets": 189,
@@ -34,15 +34,15 @@
     "sharedNpcs": "pending-authoritative-room-simulation"
   },
   "publication": {
-    "product_version": "1.0.226",
-    "site_version": 231,
-    "source_commit": "729dd914dca29abccff3e76ebc5b31c766b5d848",
-    "id": "appgdep_6b1e8aa481208191a63b08b3d48485ee",
-    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_dd1aa71daf908191a70943a75ca57818",
+    "product_version": "1.0.227",
+    "site_version": 232,
+    "source_commit": "31955f0b8984526509ba1444b5c548bc97743a8c",
+    "id": "appgdep_6b1fd2fb22cc8191867d8331f5726ff8",
+    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_7d296ff3b93c8191aace0a17d155da8a",
     "status": "succeeded",
     "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
-    "confirmed_at": "2026-12-13T12:08:13.902823+00:00",
-    "observed_on": "2026-12-13"
+    "confirmed_at": "2026-12-14T11:30:44.570806+00:00",
+    "observed_on": "2026-12-14"
   },
   "contract_review": {
     "date": "2026-11-04",
@@ -124,14 +124,14 @@
     "reload": "Encerra a tentativa sem prêmios, não há estado importável de arena"
   },
   "release_validation": {
-    "release": "1.0.226",
+    "release": "1.0.227",
     "scoped_tests": 200,
     "typecheck": "game+host passed",
     "browser": "5 sizes;real loading component+manager;network failure/recovery;progress stability",
-    "date": "2026-12-13",
-    "tests": 112,
+    "date": "2026-12-14",
+    "tests": 124,
     "guard_tests": 5,
-    "build": "passed;742 copied files byte-verified",
+    "build": "passed;744 copied files byte-verified",
     "gameplay": false
   },
   "loading_scene_review": {
@@ -176,7 +176,7 @@
     "meupet_runtime_modified": false,
     "production_smoke": "Chrome public home Ver.1.0.207 and raven news heading confirmed"
   },
-  "last_product_run": "runs/2026-12-13-ice-sentinel-loading.md",
+  "last_product_run": "runs/2026-12-14-frost-wolf-loading.md",
   "loading_lifecycle_validation": {
     "date": "2026-11-18",
     "status": "integrated",
@@ -428,9 +428,9 @@
     "production_smoke": "Chrome home:Ver.1.0.155 and tide moose news;no production gameplay"
   },
   "last_documentation_review": {
-    "date": "2026-12-13",
-    "run": "runs/2026-12-13-ice-sentinel-loading.md",
-    "review_commit": "ee41fd9d053db27d4e636866d107224d2d72a5f7"
+    "date": "2026-12-14",
+    "run": "runs/2026-12-14-frost-wolf-loading.md",
+    "review_commit": "7e37cfeba0d7fb9cc0a25ce248963cbc00fe3074"
   },
   "last_verification": {
     "date": "2026-11-30",
@@ -855,5 +855,67 @@
       "observed_on": "2026-12-13"
     },
     "target_project": "Lendários do Rei"
+  },
+  "frost_wolf_loading_scene_review": {
+    "date": "2026-12-14",
+    "id": "frost-wolf",
+    "base_product": "1.0.226",
+    "base_source": "729dd914dca29abccff3e76ebc5b31c766b5d848",
+    "product_version": "1.0.227",
+    "source_commit": "31955f0b8984526509ba1444b5c548bc97743a8c",
+    "review_commit": "7e37cfeba0d7fb9cc0a25ce248963cbc00fe3074",
+    "rollback_sites_version": 231,
+    "tests": 124,
+    "new_tests": 12,
+    "guard_tests": 5,
+    "typecheck": "game+host passed",
+    "build": "Worker;744 copied files byte-verified;2 new artworks",
+    "browser": "Chrome component+manager;5 sizes;orientation;20–100% stable7/7;4 induced image errors;rest retained;recovery;regional return",
+    "compressed_bytes": 329276,
+    "loading_rooms": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "npc_variant_rooms": [
+      47
+    ],
+    "npc_name_rooms": [
+      47,
+      48,
+      50
+    ],
+    "new_art": true,
+    "art_type": "original generated static loading illustration;not animation",
+    "heap_measured": false,
+    "http_cache_bytes_measured": false,
+    "physical_phone": false,
+    "stage_playtest": false,
+    "player_data_modified": false,
+    "meupet_modified": false,
+    "report": "docs/evolution/runs/2026-12-14.md",
+    "target_project": "Lendários do Rei",
+    "publication": {
+      "product_version": "1.0.227",
+      "site_version": 232,
+      "source_commit": "31955f0b8984526509ba1444b5c548bc97743a8c",
+      "id": "appgdep_6b1fd2fb22cc8191867d8331f5726ff8",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_7d296ff3b93c8191aace0a17d155da8a",
+      "status": "succeeded",
+      "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
+      "confirmed_at": "2026-12-14T11:30:44.570806+00:00",
+      "observed_on": "2026-12-14"
+    },
+    "status": "published",
+    "published_this_cycle": true,
+    "site_version": 232,
+    "production_smoke": "Chrome public home Ver.1.0.227 and frost wolf news heading confirmed"
   }
 }
