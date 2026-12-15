@@ -1,0 +1,91 @@
+{
+  "assets": [
+    {
+      "id": "moss-lumidrop-landscape",
+      "path": "client/public/lendarios/loading/moss-lumidrop-landscape-v1.webp",
+      "size": [
+        1439,
+        810
+      ],
+      "bytes": 140162,
+      "sha256": "3d1e1f13e375f36cc2bf5e655bc26b0c667f4b6bba7fc725ea4459cddcbcbca4",
+      "alpha": "opaque RGB required",
+      "source": {
+        "kind": "ai-generated",
+        "tool": "builtin image_gen",
+        "date": "2026-12-15",
+        "identity": "Lumigota do Musgo base, hopperStyle0; lumigotas-v2.webp rect0,0,128,128",
+        "style_reference": "beetle-v1.webp painterly style only",
+        "rights_note": "Original generated composition from existing project references; no external art incorporated"
+      },
+      "technical_checks_passed": true,
+      "runtime_browser_validation": "passed Chrome: seven sizes, orientation, progress, failure/recovery",
+      "collision_role": "none;loading illustration",
+      "pose": "resting illustration;not animation"
+    },
+    {
+      "id": "moss-lumidrop-portrait",
+      "path": "client/public/lendarios/loading/moss-lumidrop-portrait-v1.webp",
+      "size": [
+        810,
+        1439
+      ],
+      "bytes": 135840,
+      "sha256": "5da836d28498a2879b1289a421cf4c306ee4b3dda76ca20fff19167262c4eb2d",
+      "alpha": "opaque RGB required",
+      "source": {
+        "kind": "ai-generated",
+        "tool": "builtin image_gen",
+        "date": "2026-12-15",
+        "identity": "Lumigota do Musgo base, hopperStyle0; lumigotas-v2.webp rect0,0,128,128",
+        "style_reference": "beetle-v1.webp painterly style only",
+        "rights_note": "Original generated composition from existing project references; no external art incorporated"
+      },
+      "technical_checks_passed": true,
+      "runtime_browser_validation": "passed Chrome: seven sizes, orientation, progress, failure/recovery",
+      "collision_role": "none;loading illustration",
+      "pose": "resting illustration;not animation"
+    }
+  ],
+  "prompts": "/tmp/dec15-art-qa/prompts.txt",
+  "sheet": "/tmp/dec15-art-qa/contact-sheet.png",
+  "catalog": {
+    "base_rooms": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "master_rooms": [
+      6
+    ],
+    "master_distinction": "Canvas adds three diamond crest and larger scale; omitted in illustration"
+  },
+  "notes": [
+    "One framing correction reduced/receded the landscape creature.",
+    "Portrait recomposed via image_gen, not cropped/stretched.",
+    "Pillow proportional LANCZOS/WebPquality86method6.",
+    "RGBopaque; no max-color restriction appropriate to painterly art.",
+    "No code/state/Git/deployment changes."
+  ],
+  "visual_review": {
+    "identity": "accepted: olive translucent gel, one almond eye, golden kernel, moss leaves, no master crest or limbs",
+    "framing": "whole creature; ground support; clear lower third; 30–60% interpreted as vertical position per parent clarification",
+    "runtime_browser_validation": "parent owns validation; not claimed by artwork review"
+  },
+  "discarded_candidate": {
+    "path": "/workspace/scratch/8ce9b45c3855/generated_images/exec-fecc89a3-b660-40b9-a88b-2c7f15c1c0ba.png",
+    "reason": "unneeded enlargement after layout requirement clarification; NEVER copied into project"
+  }
+}
+Use case: illustration-story. Asset type: NEW original 16:9 landscape loading illustration for children's fantasy game Lendários do Rei. Input1 is EXACT character identity extracted from the existing game atlas: ordinary Lumigota do Musgo, NOT master variant. Input2 is reference for the polished painterly fantasy game illustration style ONLY, never its beetle character. Create ONE solitary calm Lumigota do Musgo resting directly on short green grass in a simple quiet mossy forest clearing, small moss-covered smooth stones and a few tiny pale wildflowers at edges, softly distant green trees and calm pale blue sky above. Preserve exact creature identity: a small squishy asymmetrical TEARDROP of translucent pale olive/green-gold jelly; gently pointed upper-back leaning to the right; one small dark almond-shaped eye visible on its front-left face; a warm glowing GOLDEN kernel INSIDE its transparent body; broad soft rounded gel base touching ground; tuft of several green mossy LEAVES growing over top-back. No legs, no paws, no arms, no ears, no mouth, no hard shell, no armor, no jewel crown, no master crest, no extra eyes, no flowers growing on its head, no variant water tendrils/fire/purple petals/ice crystals. It is the first green-gold moss variant from the atlas. Whole creature SMALL centered in middle distance, leaf tips begin at35% image height, base ends at58% height, entire silhouette comfortably inside frame. Bottom40% quiet low grass completely free of characters, reserved for REAL progress interface later; top center calm sky for REAL logo later. A distinct mossy green clearing, not the previous rolling hills composition. Soft child-friendly detailed painterly fantasy with luminous translucent jelly, gentle natural daylight, no photorealism. No people, other creatures, portal, river, snow, structures, clocks, letters, text, logo, painted interface, painted progress bar, watermark or border.
+
+Edit this original loading illustration with ONE framing correction only: shrink the Lumigota creature by20% and move it a little upward/farther back, keeping its center around44% of image height. The entire upper point/leaf crest should start about32–34%height, and the entire gel base should end at57–58%height. Whole creature remains centered, every leaf tip inside frame. Keep exactly the same translucent pale olive/green-gold jelly, single dark almond eye, golden internal kernel and tuft of green mossy leaves, same calm pose and painterly materials. Keep same mossy clearing, trees, small flowers, sky and light. Bottom40% should contain only quiet short grass. No text/UI or new objects/characters, preserve16:9 landscape.
+
+Use case: illustration-story, identity-preserving recompose. Create a dedicated9:16 VERTICAL portrait version of this corrected original loading illustration. Preserve EXACT same ordinary Lumigota do Musgo creature, a translucent pale olive/green-gold asymmetrical jelly teardrop, single dark almond eye on front-left, golden luminous kernel INSIDE, soft rounded gel base on ground, green mossy LEAF tuft over top/back. NO crown/mastercrest, no additional face features, no paws/legs/arms, no flowers attached to creature, no water tendrils/fire/ice/purple petals, no hard shell. Creature alone calm on short grass in SAME simple mossy forest clearing, tiny pale flowers and mossy rocks at edges, green trees softly behind, clear pale sky above. Repaint coherent portrait composition, never crop or stretch. Whole creature SMALL in central middle distance: top tip/leafcrest at about37% of total image height, entire base ending at58%; all leaves and base visible, body within middle28–72%width. TOP30% clear soft sky for real logo and BOTTOM40% quiet short grass for real progress UI. Soft detailed painterly children's fantasy, gentle daylight. No people, other creatures, river, snow, structures, portal, clocks, text, logo, painted interface/progress, watermark, border.

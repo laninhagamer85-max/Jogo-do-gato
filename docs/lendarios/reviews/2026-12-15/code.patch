@@ -1,0 +1,145 @@
+diff --git a/client/src/lib/lendariosNews.ts b/client/src/lib/lendariosNews.ts
+index 72afb6a..a670dd7 100644
+--- a/client/src/lib/lendariosNews.ts
++++ b/client/src/lib/lendariosNews.ts
+@@ -1,5 +1,6 @@
+ /** Public player-facing release notes. Add verified published changes here. */
+ export const LENDARIOS_NEWS=[
++ {id:'lumigota-musgo-carregamento',version:'1.0.247',date:'2026-12-15',category:'Experiência',title:'Uma clareira para a Lumigota do Musgo',summary:'Uma nova cena original da Lumigota do Musgo participa da alternância de carregamento das salas 1 a 10.',details:['Retrato e paisagem têm composições próprias, com espaço para o progresso real.','A imagem atual permanece enquanto a próxima é preparada ou se a conexão falhar.'],link:'/jogar/',linkLabel:'Entrar no reino'},
+  {id:'detalhes-conjuracao',version:'1.0.246',date:'2026-12-15',category:'Exploração',title:'Mais espaço para jogar e consultar poderes',summary:'Com o celular deitado, toque em + para consultar os objetivos ao lado da vida e da energia. Use as setas para mudar de página.',details:['Na mochila, escolha uma magia para conferir o custo, a recarga e o alcance. Voltar aos poderes retoma a lista no mesmo ponto.','Ao trocar uma magia, o botão mostra a recarga que ainda falta.','O ataque básico do cajado faz uma curva. As cinco magias mantêm seus efeitos próprios sem um disparo extra.'],link:'/jogar/',linkLabel:'Entrar no jogo'},
+  {id:'magias-direcionadas',version:'1.0.245',date:'2026-12-15',category:'Exploração',title:'Magia à distância, proteção e cura',summary:'Eldrin, Ember e Drake podem equipar novas magias com seus cajados exclusivos. Mire no chão, lance o Orbe Ancestral ou a Maré Celeste e proteja-se com o Escudo Arcano.',details:['Na Arena PvE e na exploração individual, toque no poder e escolha um ponto dentro da região iluminada. O dano depende da distância do impacto; o alvo pode esquivar antes da chegada.','A Fonte de Vida pulsa cinco vezes e a Erupção Solar é desbloqueada com a progressão. Consulte Poderes na mochila para ver os requisitos.','Os efeitos de proteção e cura, sons de magia e o lançamento das poções de captura foram renovados. As magias direcionadas ainda não estão disponíveis no interior do castelo, na exploração compartilhada ou no PvP.'],link:'/jogar/',linkLabel:'Entrar no reino'},
+  {id:'centros-neutros',version:'1.0.244',date:'2026-12-15',category:'Exploração',title:'Praças tranquilas e novos efeitos de combate',summary:'Ao entrar no centro de uma vila ou cidade, o ataque e os poderes ficam desativados. Você pode conversar, negociar e coletar normalmente.',details:['Os controles continuam no mesmo lugar. Ao sair da área neutra, toque de novo para atacar ou usar um poder.','Na Exploração e na Arena PvE, acompanhe o rastro das flechas de Lyra e Soren, o arco das espadas de Kael e Ayla e o clarão do disparo de Orion. O alcance depende do equipamento.'],link:'/jogar/',linkLabel:'Entrar no reino'},
+diff --git a/client/src/lib/loadingSceneLifecycle.test.ts b/client/src/lib/loadingSceneLifecycle.test.ts
+index 9abb392..19c877b 100644
+--- a/client/src/lib/loadingSceneLifecycle.test.ts
++++ b/client/src/lib/loadingSceneLifecycle.test.ts
+@@ -33,43 +33,44 @@ async function boot(){
+  expect(ControlledImage.instances).toHaveLength(4);
+  return module;
+ }
++// Generic decode lifecycle uses chapter4; forest has its own regional handoff tests.
+ it('does not hand off artwork until both actual image decode promises finish',async()=>{
+  const m=await boot(),pair=ControlledImage.instances.slice(2);
+  for(const img of pair)img.load();
+  pair[0].ready();await flush();
+- expect(m.loadingSceneFor('room:1').id).toBe('rest');
++ expect(m.loadingSceneFor('room:31').id).toBe('rest');
+  expect(ControlledImage.instances).toHaveLength(4);
+  pair[1].ready();await flush();
+  // A progress update / retry for this destination cannot switch art midway.
+- expect(m.loadingSceneFor('room:1').id).toBe('rest');
+- expect(m.loadingSceneFor('room:2').id).toBe('tide-master');
++ expect(m.loadingSceneFor('room:31').id).toBe('rest');
++ expect(m.loadingSceneFor('room:32').id).toBe('tide-master');
+  expect(ControlledImage.instances).toHaveLength(6);
+ });
+ it('waits for the other orientation after a network error and retries only on another destination',async()=>{
+  const m=await boot(),pair=ControlledImage.instances.slice(2);
+  pair[0].broken();pair[1].load();
+  await flush();
+- for(let i=0;i<50;i++)expect(m.loadingSceneFor('room:3').id).toBe('rest');
++ for(let i=0;i<50;i++)expect(m.loadingSceneFor('room:33').id).toBe('rest');
+  expect(ControlledImage.instances).toHaveLength(4);
+  pair[1].ready();await flush();
+  expect(pair.every(img=>img.onload===null&&img.onerror===null)).toBe(true);
+  expect(vi.getTimerCount()).toBe(0);
+- expect(m.loadingSceneFor('room:3').id).toBe('rest');
++ expect(m.loadingSceneFor('room:33').id).toBe('rest');
+  expect(ControlledImage.instances).toHaveLength(4);
+- expect(m.loadingSceneFor('room:4').id).toBe('rest');
++ expect(m.loadingSceneFor('room:34').id).toBe('rest');
+  expect(ControlledImage.instances).toHaveLength(6);
+ });
+ it('retains the current artwork through a decode rejection and a stalled orientation timeout',async()=>{
+  const m=await boot(),pair=ControlledImage.instances.slice(2);
+  pair[0].load();pair[0].badDecode();await flush();
+- expect(m.loadingSceneFor('room:5').id).toBe('rest');
++ expect(m.loadingSceneFor('room:35').id).toBe('rest');
+  await vi.advanceTimersByTimeAsync(11999);
+  expect(ControlledImage.instances).toHaveLength(4);
+  await vi.advanceTimersByTimeAsync(1);await flush();
+  expect(vi.getTimerCount()).toBe(0);
+  expect(pair.every(img=>img.onload===null&&img.onerror===null)).toBe(true);
+- expect(m.loadingSceneFor('room:5').id).toBe('rest');
+- expect(m.loadingSceneFor('room:6').id).toBe('rest');
++ expect(m.loadingSceneFor('room:35').id).toBe('rest');
++ expect(m.loadingSceneFor('room:36').id).toBe('rest');
+  expect(ControlledImage.instances).toHaveLength(6);
+ });
+ it('serializes 300 biome handoffs without accumulating downloads or selecting an undecoded scene',async()=>{
+@@ -88,7 +89,7 @@ it('serializes 300 biome handoffs without accumulating downloads or selecting an
+  manager.start();pending!.resolve();await flush();
+  for(let i=0;i<300;i++){
+   // Change biomes while a request is in flight, then alternate error/success.
+-  const key=i%2?'room:41':'room:1';
++  const key=['room:0','room:10','room:20','room:30','room:40'][i%5];
+   const before=manager.select(key);
+   expect(decoded.has(before.id)).toBe(true);
+   const snapshot=pending,callsBefore=calls;
+diff --git a/client/src/lib/loadingScenes.ts b/client/src/lib/loadingScenes.ts
+index afec481..4d799d0 100644
+--- a/client/src/lib/loadingScenes.ts
++++ b/client/src/lib/loadingScenes.ts
+@@ -36,11 +36,14 @@ export const LEAF_LOADING_SCENES=[
+  {id:'leaf-moose',landscape:'/lendarios/loading/leaf-moose-landscape-v1.webp',portrait:'/lendarios/loading/leaf-moose-portrait-v1.webp'},
+  ...LOADING_SCENES.filter(scene=>['rest','beetle','mushroom','armadillo','moth','boar','fox','forest-jay'].includes(scene.id)),
+ ] as const;
+-export type LoadingScene=typeof LOADING_SCENES[number]|typeof WINTER_LOADING_SCENES[number]|typeof TIDE_LOADING_SCENES[number]|typeof LEAF_LOADING_SCENES[number];
++export const FOREST_LOADING_SCENES=[...LOADING_SCENES,
++ {id:'moss-lumidrop',landscape:'/lendarios/loading/moss-lumidrop-landscape-v1.webp',portrait:'/lendarios/loading/moss-lumidrop-portrait-v1.webp'},
++] as const;
++export type LoadingScene=typeof FOREST_LOADING_SCENES[number]|typeof WINTER_LOADING_SCENES[number]|typeof TIDE_LOADING_SCENES[number]|typeof LEAF_LOADING_SCENES[number];
+ function scenePool(destination:string):readonly LoadingScene[]{
+  const room=/^room:(\d+)$/.exec(destination);
+  const index=room?Number(room[1]):-1;
+- return index>=40&&index<50?WINTER_LOADING_SCENES:index>=10&&index<20?TIDE_LOADING_SCENES:index>=20&&index<30?LEAF_LOADING_SCENES:LOADING_SCENES;
++ return index>=0&&index<10?FOREST_LOADING_SCENES:index>=40&&index<50?WINTER_LOADING_SCENES:index>=10&&index<20?TIDE_LOADING_SCENES:index>=20&&index<30?LEAF_LOADING_SCENES:LOADING_SCENES;
+ }
+ /** Only hand off decoded artwork. Keep the current scene while the next is pending. */
+ export function createPreparedLoadingScenes(prepare:(scene:LoadingScene)=>Promise<unknown>,random=Math.random){
+diff --git a/client/src/lib/preparedLoadingScenes.test.ts b/client/src/lib/preparedLoadingScenes.test.ts
+index 9fdd3d4..27b8304 100644
+--- a/client/src/lib/preparedLoadingScenes.test.ts
++++ b/client/src/lib/preparedLoadingScenes.test.ts
+@@ -2,8 +2,8 @@ import {it,expect,vi} from 'vitest';
+ import {createPreparedLoadingScenes,WINTER_LOADING_SCENES,loadingSceneFor,type LoadingScene} from './loadingScenes';
+ const flush=async()=>{for(let i=0;i<6;i++)await Promise.resolve();};
+ function fixture(){const jobs:{scene:LoadingScene;resolve:(v:unknown)=>void;reject:()=>void}[]=[];const prepare=vi.fn((scene:LoadingScene)=>new Promise((resolve,reject)=>jobs.push({scene,resolve,reject:()=>reject(Error('offline'))})));return {jobs,prepare,manager:createPreparedLoadingScenes(prepare,()=>0)};}
+-it('prepares the next scene while playing and only selects it after decoding both orientations',async()=>{const {jobs,prepare,manager}=fixture();manager.start();expect(prepare).toHaveBeenCalledTimes(1);jobs[0].resolve(['rest images']);await flush();expect(jobs[1].scene.id).not.toBe('rest');expect(manager.select('room:0').id).toBe('rest');jobs[1].resolve(['decoded next']);await flush();const selected=manager.select('room:1');expect(selected.id).toBe(jobs[1].scene.id);expect(prepare).toHaveBeenCalledTimes(3);expect(jobs[2].scene.id).not.toBe(selected.id);});
+-it('keeps one artwork for the full destination even if background preload completes midway',async()=>{const {jobs,manager}=fixture();manager.start();jobs[0].resolve([]);await flush();const first=manager.select('room:0');jobs[1].resolve([]);await flush();for(let i=0;i<20;i++)expect(manager.select('room:0')).toBe(first);expect(manager.select('castle:hall')).not.toBe(first);});
++it('prepares the next scene while playing and only selects it after decoding both orientations',async()=>{const {jobs,prepare,manager}=fixture();manager.start();expect(prepare).toHaveBeenCalledTimes(1);jobs[0].resolve(['rest images']);await flush();expect(jobs[1].scene.id).not.toBe('rest');expect(manager.select('room:30').id).toBe('rest');jobs[1].resolve(['decoded next']);await flush();const selected=manager.select('room:31');expect(selected.id).toBe(jobs[1].scene.id);expect(prepare).toHaveBeenCalledTimes(3);expect(jobs[2].scene.id).not.toBe(selected.id);});
++it('keeps one artwork for the full destination even if background preload completes midway',async()=>{const {jobs,manager}=fixture();manager.start();jobs[0].resolve([]);await flush();const first=manager.select('room:30');jobs[1].resolve([]);await flush();for(let i=0;i<20;i++)expect(manager.select('room:30')).toBe(first);expect(manager.select('castle:hall')).not.toBe(first);});
+ it('retains the current image on preload failure and retries on a later destination without blocking gameplay',async()=>{const {jobs,manager}=fixture();manager.start();jobs[0].resolve([]);await flush();jobs[1].reject();await flush();expect(manager.select('room:1').id).toBe('rest');expect(jobs).toHaveLength(3);jobs[2].resolve([]);await flush();expect(manager.select('room:2').id).not.toBe('rest');});
+ it('starts bootstrap only once and never downloads in response to progress renders',async()=>{const {jobs,prepare,manager}=fixture();expect(manager.start()).toBe(manager.start());jobs[0].resolve([]);await flush();for(let i=0;i<50;i++)manager.select('boot');expect(prepare).toHaveBeenCalledTimes(2);});
+ 
+@@ -191,3 +191,18 @@ it.each([39,50])('excludes frost wolf outside winter destination %i',async(index
+  manager.select(`room:${index}`);await flush();await flush();
+  expect(prepared[1].id).not.toBe('frost-wolf');
+ });
++
++it.each(Array.from({length:10},(_,i)=>i))('prepares moss lumidrop only for forest index %i after decoding',async(index)=>{
++ const prepared:LoadingScene[]=[];
++ const manager=createPreparedLoadingScenes(async scene=>{prepared.push(scene);return ['decoded pair'];},()=>.9999);
++ manager.select(`room:${index}`);await flush();await flush();
++ expect(prepared[1].id).toBe('moss-lumidrop');
++ expect(manager.select(`room:${index}`).id).toBe('rest');
++ expect(manager.select(`room:${index===9?8:index+1}`).id).toBe('moss-lumidrop');
++});
++it.each(['boot','room:10','room:20','room:30','room:40','castle:hall'])('excludes moss lumidrop from %s',async(destination)=>{
++ const prepared:LoadingScene[]=[];
++ const manager=createPreparedLoadingScenes(async scene=>{prepared.push(scene);return [];},()=>.9999);
++ manager.start();manager.select(destination);await flush();await flush();
++ expect(prepared.some(scene=>scene.id==='moss-lumidrop')).toBe(false);
++});
+diff --git a/package.json b/package.json
+index 9793d7d..86c2931 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "lendarios-do-rei",
+-  "version": "1.0.246",
++  "version": "1.0.247",
+   "type": "module",
+   "license": "MIT",
+   "scripts": {
