@@ -1,15 +1,15 @@
 {
   "project": "Lendários do Rei",
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "status": "published",
-  "release": "1.0.227",
-  "run": "runs/2026-12-14-frost-wolf-loading.md",
+  "release": "1.0.247",
+  "run": "runs/2026-12-15-moss-lumidrop-loading.md",
   "site_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7",
-  "rollback_version": 231,
+  "rollback_version": 252,
   "canonical_exploration": {
-    "current_release": "1.0.227",
-    "site_version": 232,
-    "source_commit": "31955f0b8984526509ba1444b5c548bc97743a8c"
+    "current_release": "1.0.247",
+    "site_version": 253,
+    "source_commit": "37d9a75f30a3dd684b1e7c1858168be242473bb6"
   },
   "inherited_engine": "1.52.3",
   "retained_identical_assets": 189,
@@ -34,15 +34,15 @@
     "sharedNpcs": "pending-authoritative-room-simulation"
   },
   "publication": {
-    "product_version": "1.0.227",
-    "site_version": 232,
-    "source_commit": "31955f0b8984526509ba1444b5c548bc97743a8c",
-    "id": "appgdep_6b1fd2fb22cc8191867d8331f5726ff8",
-    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_7d296ff3b93c8191aace0a17d155da8a",
+    "product_version": "1.0.247",
+    "site_version": 253,
+    "source_commit": "37d9a75f30a3dd684b1e7c1858168be242473bb6",
+    "id": "appgdep_6b21233b47588191a5b10e94621cb9ae",
+    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_05b2ecd6fe2c819181cc23dfd3473c9d",
     "status": "succeeded",
     "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
-    "confirmed_at": "2026-12-14T11:30:44.570806+00:00",
-    "observed_on": "2026-12-14"
+    "confirmed_at": "2026-12-15T11:23:47.124657+00:00",
+    "observed_on": "2026-12-15"
   },
   "contract_review": {
     "date": "2026-11-04",
@@ -124,14 +124,14 @@
     "reload": "Encerra a tentativa sem prêmios, não há estado importável de arena"
   },
   "release_validation": {
-    "release": "1.0.227",
+    "release": "1.0.247",
     "scoped_tests": 200,
-    "typecheck": "game+host passed",
-    "browser": "5 sizes;real loading component+manager;network failure/recovery;progress stability",
-    "date": "2026-12-14",
-    "tests": 124,
+    "typecheck": "game+host passed after reconciliation",
+    "browser": "7 sizes;real component+manager;progress stability;failure/recovery;QA code+art identical after reconciliation",
+    "date": "2026-12-15",
+    "tests": 140,
     "guard_tests": 5,
-    "build": "passed;744 copied files byte-verified",
+    "build": "passed;788 copied files byte-verified",
     "gameplay": false
   },
   "loading_scene_review": {
@@ -176,7 +176,7 @@
     "meupet_runtime_modified": false,
     "production_smoke": "Chrome public home Ver.1.0.207 and raven news heading confirmed"
   },
-  "last_product_run": "runs/2026-12-14-frost-wolf-loading.md",
+  "last_product_run": "runs/2026-12-15-moss-lumidrop-loading.md",
   "loading_lifecycle_validation": {
     "date": "2026-11-18",
     "status": "integrated",
@@ -428,9 +428,9 @@
     "production_smoke": "Chrome home:Ver.1.0.155 and tide moose news;no production gameplay"
   },
   "last_documentation_review": {
-    "date": "2026-12-14",
-    "run": "runs/2026-12-14-frost-wolf-loading.md",
-    "review_commit": "7e37cfeba0d7fb9cc0a25ce248963cbc00fe3074"
+    "date": "2026-12-15",
+    "run": "runs/2026-12-15-moss-lumidrop-loading.md",
+    "review_commit": "e2767275ecdf9b2913a48680e79e905208e96af0"
   },
   "last_verification": {
     "date": "2026-11-30",
@@ -856,42 +856,165 @@
     },
     "target_project": "Lendários do Rei"
   },
-  "frost_wolf_loading_scene_review": {
+  "movement_fluidity_review": {
     "date": "2026-12-14",
-    "id": "frost-wolf",
-    "base_product": "1.0.226",
-    "base_source": "729dd914dca29abccff3e76ebc5b31c766b5d848",
-    "product_version": "1.0.227",
-    "source_commit": "31955f0b8984526509ba1444b5c548bc97743a8c",
-    "review_commit": "7e37cfeba0d7fb9cc0a25ce248963cbc00fe3074",
-    "rollback_sites_version": 231,
-    "tests": 124,
-    "new_tests": 12,
+    "id": "movement-fluidity",
+    "base_product": "1.0.227",
+    "base_source": "31955f0b8984526509ba1444b5c548bc97743a8c",
+    "product_version": "1.0.228",
+    "source_commit": "297b3fd9f3bd62c87ccc260d205935c1818a1f45",
+    "rollback_sites_version": 232,
+    "tests": 408,
+    "test_files": 30,
+    "typecheck": "passed",
+    "build": "Worker;744 retained game files byte-verified",
+    "player_data_modified": false,
+    "save_schema_modified": false,
+    "report": "runs/2026-12-14-movement-fluidity.md",
+    "status": "published",
+    "site_version": 233,
+    "published_this_cycle": true,
+    "production_smoke": "Chrome public home Ver.1.0.228 and movement news heading confirmed after one normal reload",
+    "publication": {
+      "product_version": "1.0.228",
+      "site_version": 233,
+      "source_commit": "297b3fd9f3bd62c87ccc260d205935c1818a1f45",
+      "id": "appgdep_6b1fd472c5708191b26d05a314d28b09",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_30732fb8ed0c81919914e26cf671d0c7",
+      "status": "succeeded",
+      "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
+      "confirmed_at": "2026-12-14T11:35:23.969839+00:00",
+      "observed_on": "2026-12-14"
+    }
+  },
+  "arena_pve_1_0_229": {
+    "publication": {
+      "product_version": "1.0.229",
+      "site_version": 234,
+      "source_commit": "9bcac5693ba01d789f9d66da7530b0a4c9c515d0",
+      "id": "appgdep_6b1fe320b1f48191a4b3aeea3698975e",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_0f19a1e60d948191a4b930a1764a5acf",
+      "status": "succeeded",
+      "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
+      "confirmed_at": "2026-12-14T12:38:10.733607+00:00",
+      "observed_on": "2026-12-14"
+    },
+    "report": "runs/2026-12-14-arena-pve.md",
+    "tests": 113,
+    "files": 13,
+    "devices": "Chrome simulated viewports"
+  },
+  "arena_pve_1_0_230": {
+    "publication": {
+      "product_version": "1.0.230",
+      "site_version": 235,
+      "source_commit": "c04a525ad6f7a6a178da7a87d7b4ad7b895a2dda",
+      "id": "appgdep_6b1fe3c40ff481919f1549828d05dbe8",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_938bf45cd9b88191854f2fcbac601903",
+      "status": "succeeded",
+      "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
+      "confirmed_at": "2026-12-14T12:40:53.830835+00:00",
+      "observed_on": "2026-12-14"
+    },
+    "report": "runs/2026-12-14-arena-vertical.md",
+    "tests": 113,
+    "files": 13,
+    "devices": "Chrome simulated viewports"
+  },
+  "arena_pve_1_0_231": {
+    "publication": {
+      "product_version": "1.0.231",
+      "site_version": 236,
+      "source_commit": "33df4f4e869b4d2fcd0366789cae8d4018a8de18",
+      "id": "appgdep_6b1fec4fee6c81918d675c8e9e297707",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_60da2d2f4c5c8191a011be49e38033d9",
+      "status": "succeeded",
+      "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
+      "confirmed_at": "2026-12-14T13:17:21.433262+00:00",
+      "observed_on": "2026-12-14"
+    },
+    "report": "runs/2026-12-14-arena-convites.md",
+    "tests": 134,
+    "files": 13,
+    "devices": "Chrome simulated viewports"
+  },
+  "arena_pve_1_0_232": {
+    "publication": {
+      "product_version": "1.0.232",
+      "site_version": 237,
+      "source_commit": "4b35f193c1a8b0046e536136ba917bb01c84b107",
+      "id": "appgdep_6b1fedfd526881919f570c8fea5dbacd",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_c1f7fbabdc248191bcc8367e0dddc562",
+      "status": "succeeded",
+      "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
+      "confirmed_at": "2026-12-14T13:24:30.168992+00:00",
+      "observed_on": "2026-12-14"
+    },
+    "report": "runs/2026-12-14-arena-cenarios.md",
+    "tests": 139,
+    "files": 13,
+    "devices": "Chrome simulated viewports"
+  },
+  "arena_pve_1_0_233": {
+    "publication": {
+      "product_version": "1.0.234",
+      "site_version": 239,
+      "source_commit": "665958cb424da9c6b49cf6c3a8e16a553afb4465",
+      "id": "appgdep_6b1ff397d3748191a0d95f0b4e184365",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_da8a90a93e508191b9cbf318672aeee4",
+      "status": "succeeded",
+      "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
+      "confirmed_at": "2026-12-14T13:48:27.255521+00:00",
+      "observed_on": "2026-12-14"
+    },
+    "report": "runs/2026-12-14-arena-salas.md",
+    "tests": 191,
+    "files": 18,
+    "devices": "Chrome simulated viewports"
+  },
+  "moss_lumidrop_loading_scene_review": {
+    "date": "2026-12-15",
+    "id": "moss-lumidrop",
+    "initial_product": "1.0.245",
+    "initial_sites_version": 251,
+    "base_product": "1.0.246",
+    "base_source": "23642b6b2f7ff64cd89abd30a9b484f0b5f97f43",
+    "product_version": "1.0.247",
+    "source_commit": "37d9a75f30a3dd684b1e7c1858168be242473bb6",
+    "review_commit": "e2767275ecdf9b2913a48680e79e905208e96af0",
+    "rollback_sites_version": 252,
+    "tests": 140,
+    "new_tests": 16,
     "guard_tests": 5,
-    "typecheck": "game+host passed",
-    "build": "Worker;744 copied files byte-verified;2 new artworks",
-    "browser": "Chrome component+manager;5 sizes;orientation;20–100% stable7/7;4 induced image errors;rest retained;recovery;regional return",
-    "compressed_bytes": 329276,
+    "typecheck": "game+host passed after reconciliation",
+    "build": "Worker;788 copied files byte-verified;2 new artworks",
+    "browser": "Chrome real component+manager;7 sizes;20–100%stable8/8;4inducedimageerrors;fallback/recovery;regionalreturn;QA files identical after reconciliation",
+    "compressed_bytes": 276002,
     "loading_rooms": [
-      41,
-      42,
-      43,
-      44,
-      45,
-      46,
-      47,
-      48,
-      49,
-      50
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
     ],
-    "npc_variant_rooms": [
-      47
+    "npc_base_rooms": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
     ],
-    "npc_name_rooms": [
-      47,
-      48,
-      50
-    ],
+    "master_in_art": false,
     "new_art": true,
     "art_type": "original generated static loading illustration;not animation",
     "heap_measured": false,
@@ -900,22 +1023,22 @@
     "stage_playtest": false,
     "player_data_modified": false,
     "meupet_modified": false,
-    "report": "docs/evolution/runs/2026-12-14.md",
+    "report": "docs/evolution/runs/2026-12-15.md",
     "target_project": "Lendários do Rei",
     "publication": {
-      "product_version": "1.0.227",
-      "site_version": 232,
-      "source_commit": "31955f0b8984526509ba1444b5c548bc97743a8c",
-      "id": "appgdep_6b1fd2fb22cc8191867d8331f5726ff8",
-      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_7d296ff3b93c8191aace0a17d155da8a",
+      "product_version": "1.0.247",
+      "site_version": 253,
+      "source_commit": "37d9a75f30a3dd684b1e7c1858168be242473bb6",
+      "id": "appgdep_6b21233b47588191a5b10e94621cb9ae",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_05b2ecd6fe2c819181cc23dfd3473c9d",
       "status": "succeeded",
       "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
-      "confirmed_at": "2026-12-14T11:30:44.570806+00:00",
-      "observed_on": "2026-12-14"
+      "confirmed_at": "2026-12-15T11:23:47.124657+00:00",
+      "observed_on": "2026-12-15"
     },
     "status": "published",
     "published_this_cycle": true,
-    "site_version": 232,
-    "production_smoke": "Chrome public home Ver.1.0.227 and frost wolf news heading confirmed"
+    "site_version": 253,
+    "production_smoke": "Chrome public home Ver.1.0.247 and moss lumidrop news heading confirmed"
   }
 }
