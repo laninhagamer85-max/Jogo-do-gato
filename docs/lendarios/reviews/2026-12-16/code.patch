@@ -1,0 +1,59 @@
+diff --git a/client/src/lib/lendariosNews.ts b/client/src/lib/lendariosNews.ts
+index f6d8c7e..e288e41 100644
+--- a/client/src/lib/lendariosNews.ts
++++ b/client/src/lib/lendariosNews.ts
+@@ -1,5 +1,6 @@
+ /** Public player-facing release notes. Add verified published changes here. */
+ export const LENDARIOS_NEWS=[
++ {id:'lumigota-corrente-carregamento',version:'1.0.252',date:'2026-12-16',category:'Experiência',title:'Uma pausa à margem do riacho',summary:'A Lumigota da Corrente ganha uma cena original na alternância de carregamento das salas 11 a 20.',details:['Retrato e paisagem têm composições próprias, com espaço para o progresso real.','A imagem atual permanece enquanto a próxima é preparada ou se a conexão falhar.'],link:'/jogar/',linkLabel:'Entrar no reino'},
+  {id:'cartas-de-pets',version:'1.0.251',date:'2026-12-16',category:'Exploração',title:'Cartas e demonstrações de pets',summary:'Toque em uma carta na aba Pets para ver o animal andar, voar ou atacar. Seu companheiro só muda quando você toca em Equipar.',details:['A moldura indica a raridade do pet. Prata para comum, verde para incomum e dourado para raro. A ficha indica se ele é ofensivo ou defensivo e se voa ou anda. Em capturas antigas sem registro de raridade, a ficha indica Variável quando há mais de uma possibilidade.','Ao subir de nível, seu pet equipado ganha um brilho celestial e mostra o novo nível acima dele.','A esfera mostra o progresso da captura. Ao chegar a 100%, a carta gira e um reflexo atravessa a ilustração. Toque na carta enquanto ela flutua para abrir a ficha do pet.','Se a captura falhar, a esfera se rompe. O animal permanece na sala e os hostis podem voltar a atacar.','As cartas menores e os cinco botões em uma fileira deixam mais espaço para a demonstração. Veja o nível, a vida, a experiência e os bônus ao lado do animal selecionado.'],link:'/jogar/',linkLabel:'Entrar no reino'},
+  {id:'voo-e-conjuracao',version:'1.0.250',date:'2026-12-15',category:'Combate',title:'Conjuração em movimento e captura de pets',summary:'O Orbe Ancestral e a Erupção Solar mantêm a trajetória quando você anda e ataca de novo. O som do cajado marca a saída da magia antes do impacto.',details:['O Bastião de Jade de Drake continua visível enquanto durar a proteção, por até quatro segundos. O dano de queimadura deixou de produzir um falso som de acerto em disparos.','Se você recarregar a página antes do resultado da captura, a poção volta à mochila e a tentativa é cancelada. Depois da confirmação, tanto a captura quanto a fuga consomem uma poção.','Em telas baixas na horizontal, o menu de poções abre ao lado do frasco. Confira a chance de captura ao escolher o alvo.'],link:'/jogar/',linkLabel:'Entrar no jogo'},
+  {id:'selos-e-explosoes',version:'1.0.249',date:'2026-12-15',category:'Combate',title:'Magias, brumas e captura de pets',summary:'Os nove Lendários ganharam cores e sons próprios ao usar o poder básico. Com Kael, a rajada se abre no ar. Com Lyra, a luz sobe de um selo dourado no chão.',details:['Para capturar um pet, arraste a poção até ele ou toque no frasco e escolha Capturar. O rastro acompanha o voo e uma bruma marca a chegada. Aguarde o resultado da tentativa.','Na Exploração e na Arena PvE, o Orbe se abre em névoa na altura do alvo e a Erupção Solar lança brasas no ar. A Maré Celeste e a Fonte de Vida formam selos no local escolhido.','O Escudo Arcano acende do lado atingido e se desfaz em brumas quando a proteção se esgota. Espadas, arcos, cajados e tiros arcanos têm rastros e sons distintos.','A opção de movimento reduzido mantém as cores com menos partículas e sem deslocar a explosão.'],link:'/jogar/',linkLabel:'Entrar no reino'},
+diff --git a/client/src/lib/loadingScenes.ts b/client/src/lib/loadingScenes.ts
+index 4d799d0..fc2e2a6 100644
+--- a/client/src/lib/loadingScenes.ts
++++ b/client/src/lib/loadingScenes.ts
+@@ -31,6 +31,7 @@ export const WINTER_LOADING_SCENES=[
+ export const TIDE_LOADING_SCENES=[
+  {id:'tide-moose',landscape:'/lendarios/loading/tide-moose-landscape-v1.webp',portrait:'/lendarios/loading/tide-moose-portrait-v1.webp'},
+  ...LOADING_SCENES.filter(scene=>['amethyst-frog','blue-crab','river-guardian','tide-master'].includes(scene.id)),
++ {id:'river-lumidrop',landscape:'/lendarios/loading/river-lumidrop-landscape-v1.webp',portrait:'/lendarios/loading/river-lumidrop-portrait-v1.webp'},
+ ] as const;
+ export const LEAF_LOADING_SCENES=[
+  {id:'leaf-moose',landscape:'/lendarios/loading/leaf-moose-landscape-v1.webp',portrait:'/lendarios/loading/leaf-moose-portrait-v1.webp'},
+diff --git a/client/src/lib/preparedLoadingScenes.test.ts b/client/src/lib/preparedLoadingScenes.test.ts
+index 27b8304..a1dc16d 100644
+--- a/client/src/lib/preparedLoadingScenes.test.ts
++++ b/client/src/lib/preparedLoadingScenes.test.ts
+@@ -206,3 +206,19 @@ it.each(['boot','room:10','room:20','room:30','room:40','castle:hall'])('exclude
+  manager.start();manager.select(destination);await flush();await flush();
+  expect(prepared.some(scene=>scene.id==='moss-lumidrop')).toBe(false);
+ });
++
++
++it.each(Array.from({length:10},(_,i)=>i+10))('prepares river lumidrop for Marés index %i only after decoding',async(index)=>{
++ const prepared:LoadingScene[]=[];
++ const manager=createPreparedLoadingScenes(async scene=>{prepared.push(scene);return ['decoded pair'];},()=>.9999);
++ manager.select(`room:${index}`);await flush();await flush();
++ expect(prepared[1].id).toBe('river-lumidrop');
++ expect(manager.select(`room:${index}`).id).toBe('rest');
++ expect(manager.select(`room:${index===19?18:index+1}`).id).toBe('river-lumidrop');
++});
++it.each(['boot','room:0','room:9','room:20','room:30','room:40','castle:hall'])('does not prepare river lumidrop in %s',async(destination)=>{
++ const prepared:LoadingScene[]=[];
++ const manager=createPreparedLoadingScenes(async scene=>{prepared.push(scene);return [];},()=>.9999);
++ manager.start();manager.select(destination);await flush();await flush();
++ expect(prepared.some(scene=>scene.id==='river-lumidrop')).toBe(false);
++});
+diff --git a/package.json b/package.json
+index 805c235..e9eaf92 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "lendarios-do-rei",
+-  "version": "1.0.251",
++  "version": "1.0.252",
+   "type": "module",
+   "license": "MIT",
+   "scripts": {

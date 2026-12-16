@@ -1,0 +1,105 @@
+{
+  "assets": [
+    {
+      "id": "river-lumidrop-landscape",
+      "path": "client/public/lendarios/loading/river-lumidrop-landscape-v1.webp",
+      "size": [
+        1439,
+        810
+      ],
+      "bytes": 109840,
+      "sha256": "a6d3dab9ac079142c57261c3457d63a7b202731c1316f5287637b4c5884d7e30",
+      "alpha": "opaque RGB required",
+      "source": {
+        "kind": "ai-generated",
+        "tool": "builtin image_gen",
+        "date": "2026-12-16",
+        "identity_reference": "/forest-adventure/lumigotas-v2.webp; rect [0,128,128,128]",
+        "style_reference": "moss-lumidrop-landscape-v1.webp painterly treatment only",
+        "rights_note": "Original generated composition from existing project references; no external art incorporated"
+      },
+      "technical_checks_passed": true,
+      "pose": "resting illustration, not animation",
+      "collision_role": "none; loading illustration",
+      "runtime_browser_validation": "passed Chrome/CDP official Sites preview; actual component and manager; seven iframe viewport sizes; alternation, progress, failure/recovery; no gameplay playtest"
+    },
+    {
+      "id": "river-lumidrop-portrait",
+      "path": "client/public/lendarios/loading/river-lumidrop-portrait-v1.webp",
+      "size": [
+        810,
+        1439
+      ],
+      "bytes": 86822,
+      "sha256": "a25f3d3355815700c1b93639758d70e22b14298ae8e82341f24be20a81e7590e",
+      "alpha": "opaque RGB required",
+      "source": {
+        "kind": "ai-generated",
+        "tool": "builtin image_gen",
+        "date": "2026-12-16",
+        "identity_reference": "/forest-adventure/lumigotas-v2.webp; rect [0,128,128,128]",
+        "style_reference": "moss-lumidrop-landscape-v1.webp painterly treatment only",
+        "rights_note": "Original generated composition from existing project references; no external art incorporated"
+      },
+      "technical_checks_passed": true,
+      "pose": "resting illustration, not animation",
+      "collision_role": "none; loading illustration",
+      "runtime_browser_validation": "passed Chrome/CDP official Sites preview; actual component and manager; seven iframe viewport sizes; alternation, progress, failure/recovery; no gameplay playtest"
+    }
+  ],
+  "catalog": {
+    "name": "Lumigota da Corrente",
+    "hopperStyle": 1,
+    "atlas_size": [
+      512,
+      640
+    ],
+    "portrait_cell": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "base_rooms": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "master_rooms": [
+      16
+    ],
+    "distinction": "Mestra has larger Canvas scale and extra three-diamond crest; excluded",
+    "verification": "Executed explorationBestiary() and creaturePortrait() via node --import tsx: base room indices10–19, master15, portrait rect0,128,128,128"
+  },
+  "identity_review": "accepted: turquoise translucent gel, one dark almond eye, pale cream-gold inner kernel, swept fluid turquoise extensions with beige reed tip, no limbs/master crest/green leaves",
+  "framing_review": "whole small character in central upper/middle band, grounded on grass, lower third free for UI; no crops/stretch/text/clock",
+  "prompts": "/tmp/dec16-art-qa/prompts.txt",
+  "sheet": "/tmp/dec16-art-qa/contact-sheet.png",
+  "notes": [
+    "Two built-in imagegen calls; portrait recomposed from landscape and original reference.",
+    "Proportional Pillow LANCZOS normalisation to exact sizes, WebP quality86 method6.",
+    "Opaque painted scene; alpha not required, no max-color constraint for painterly art.",
+    "No runtime/code/state/Git/publication changes."
+  ]
+}
+
+LANDSCAPE PROMPT
+Use case: illustration-story. Create an ORIGINAL 16:9 horizontal loading-screen illustration for a gentle children's fantasy game, NOT a spritesheet and NOT an animation.
+Input image 1 is the EXACT character identity reference: existing Lumigota da Corrente BASE, a small asymmetrical translucent turquoise/aquamarine jelly teardrop with a single small dark almond eye on its left front, pale cream-gold luminous round kernel inside the gel, rounded wide ground-supported base, a swept-back top with fluid curved turquoise extensions and a single beige reed-like tip. Preserve that recognizable silhouette, colors and markings. No green moss leaves, no crystal crown, no three-diamond Mestra crest, no limbs/feet/arms, no mouth, no ears.
+Input image 2 is STYLE ONLY: soft painterly children's fantasy rendering, clean warm daylight and calm simple world; do not reuse its clearing composition or green character.
+Scene: the character rests ALONE on a soft grassy bank beside a narrow peaceful blue stream, with a few rounded river pebbles and delicate reeds near the distant bank. In the distance soft low green hills and pale blue sky, simple and serene; no bridge, portal, buildings or other creatures.
+Composition: wide horizontal 16:9, full character small centered around x50%, its entire silhouette located between y35% and y59% of the canvas. Its base touches grass near y58%. Character height about one fifth of the frame. Stream curves gently through the middle background to the right, never across the foreground UI space. Keep the top center quiet sky and the entire bottom third quiet continuous grass with NO prominent rocks or reeds for real progress UI. Character must never be cropped, stretched or hidden.
+No text, letters, labels, interface, progress bar, clock, border, logo or watermark. Opaque fully painted scene.
+
+PORTRAIT PROMPT
+Use case: identity-preserve. Make a separately composed 9:16 VERTICAL portrait loading illustration from supplied landscape scene, retaining EXACTLY its single existing Lumigota da Corrente BASE character and painterly rendering. Second image is exact game identity reference.
+Preserve turquoise/aquamarine translucent gel, swept asymmetrical teardrop silhouette, one small dark almond eye on left front, luminous pale cream-gold rounded inner kernel, curved backward fluid turquoise extensions and beige reed-like top tip; no green leaves, no master crown, no limbs/feet/arms/ears/mouth. Same calm resting posture on grass with soft contact shadow, character completely in frame, never stretched.
+Recompose background naturally for a tall portrait: quiet blue sky above, low green hills, small narrow blue stream curving through the middle background, a few rounded pebbles and delicate reeds along its banks. Do not crop the horizontal scene into portrait. Do not add characters or objects. Keep the creature SMALL, whole silhouette from about y40% to y58% of the tall image, its contact with grass at y58%, centered at x50%. It is NOT to fill 40–58 percent of the frame height; those values specify POSITION. Quiet continuous grass fills the entire lower third for actual UI. Top central sky is open. Simple serene bright scene.
+No text, UI, clock, progress bar, border, logo or watermark. Opaque painted background.
