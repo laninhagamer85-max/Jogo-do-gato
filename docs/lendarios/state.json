@@ -1,15 +1,15 @@
 {
   "project": "Lendários do Rei",
   "date": "2026-12-17",
-  "status": "published",
-  "release": "1.0.271",
-  "run": "docs/lendarios/runs/2026-12-17-sol.md",
+  "status": "published_targeted_qa_passed_general_suite_incomplete",
+  "release": "1.0.277",
+  "run": "docs/lendarios/runs/2026-12-17-nitidez-luz.md",
   "site_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7",
-  "rollback_version": 280,
+  "rollback_version": 286,
   "canonical_exploration": {
-    "current_release": "1.0.271",
-    "site_version": 281,
-    "source_commit": "480bae0ebdc6ed5aa245eb85985cfb60e645ae39"
+    "current_release": "1.0.277",
+    "site_version": 287,
+    "source_commit": "3bbaae9612b6e04e0feeec4edb1062d2a156d95c"
   },
   "inherited_engine": "1.52.3",
   "retained_identical_assets": 189,
@@ -34,15 +34,15 @@
     "sharedNpcs": "pending-authoritative-room-simulation"
   },
   "publication": {
-    "product_version": "1.0.271",
-    "site_version": 281,
-    "source_commit": "480bae0ebdc6ed5aa245eb85985cfb60e645ae39",
-    "id": "appgdep_6b24021103948191ae87b0795dc9af43",
-    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_437248f8bdb48191970adde1f1e6517f",
+    "product_version": "1.0.277",
+    "site_version": 287,
+    "source_commit": "3bbaae9612b6e04e0feeec4edb1062d2a156d95c",
+    "id": "appgdep_6b2421396b248191898ae5cbd856f146",
+    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_1d37121854688191bbee7b616fd123db",
     "status": "succeeded",
     "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
     "live_url": "https://lendariosdorei.com.br",
-    "confirmed_at": "2026-12-17T15:39:14.652189+00:00",
+    "confirmed_at": "2026-12-17T17:52:13.680831+00:00",
     "observed_on": "2026-12-17"
   },
   "contract_review": {
@@ -1063,5 +1063,12 @@
       "confirmed_at": "2026-12-17T15:39:14.652189+00:00",
       "observed_on": "2026-12-17"
     }
+  },
+  "release_qa": {
+    "targeted_tests": "35/35",
+    "render_samples": "1800/1800, sem falha de desenho",
+    "memory": "18 decodes / 17 liberações / 1 atlas ativo",
+    "scope": "prévia isolada; suíte geral interrompida com falhas; sem playtest completo",
+    "github_source_sync": "pendente: ramo mantém fonte anterior; fonte oficial Sites no commit acima"
   }
 }
