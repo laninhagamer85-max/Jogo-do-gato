@@ -24,3 +24,6 @@ Motor próprio TypeScript/Canvas + React preservado. Integração em loadingScen
 ## Publicação
 Validado aguardando empacotamento oficial. Rollback Sites279/1.0.269; só aplicar após conferir publicações posteriores. Harness removido do output final. Uma revisão no máximo; sem force-push/merge, mensagens a terceiros ou nova automação. Cadência preservada.
 Próxima ação: confirmar publicação e fonte; próximo ciclo validar o fluxo numa partida isolada e conferir catálogo vigente antes de escolher outra cena.
+
+## Resultado final
+Publicado1.0.270/Sites280, fonte 5a99e8eec6e913a0a6a4a64f18f81ba274e922ad, versão appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_0185ec3bbbe48191ad34fd547d4c54cc, deployment appgdep_6b23ca588048819189fa325f61cfd077, status succeeded, confirmado 2026-12-17T11:41:20.880431+00:00 (17/12/2026 08:41 America/Sao_Paulo). URL https://lendarios-do-rei.aquimeusite.chatgpt.site. Chrome público confirmou Ver.1.0.270 e título “Imagens prontas antes da troca”. Revisão GitHub 9d6c69cfa2cb4a5c13154810cd8306e6995b7316. Rollback Sites279. Nenhum segundo deploy por documentação; snapshot nativo contém pré-publicação, este registro pós-publicação fecha o ciclo. Próxima ação: playtest isolado do fluxo regional, sem desbloquear conta real; novas cenas futuras após conferir catálogo e concorrência.
