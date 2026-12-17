@@ -1,0 +1,1847 @@
+diff --git a/client/lendarios.html b/client/lendarios.html
+index f7f5705..d5bea45 100644
+--- a/client/lendarios.html
++++ b/client/lendarios.html
+@@ -4,7 +4,7 @@
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+     <meta name="theme-color" content="#091630" />
+-    <link rel="stylesheet" href="/lendarios/loading/loading-v1.css" />
++    <link rel="stylesheet" href="/lendarios/loading/loading-v1.css?v=271" />
+     <meta name="description" content="Lendários do Rei — explore regiões, enfrente mestres e construa seu legado em um RPG de fantasia medieval." />
+     <link rel="canonical" href="https://lendarios-do-rei.aquimeusite.chatgpt.site/" />
+     <meta property="og:url" content="https://lendarios-do-rei.aquimeusite.chatgpt.site/" />
+diff --git a/client/public/lendarios/loading/loading-v1.css b/client/public/lendarios/loading/loading-v1.css
+index 6e2f5bc..869697f 100644
+--- a/client/public/lendarios/loading/loading-v1.css
++++ b/client/public/lendarios/loading/loading-v1.css
+@@ -1 +1,5 @@
+-.lr-game-loading{position:fixed;inset:0;z-index:10000;isolation:isolate;overflow:hidden;background:#365522;color:#fff5d9;font-family:Nunito,system-ui,sans-serif;touch-action:manipulation}.lr-game-loading picture,.lr-game-loading .lr-loading-scene{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center}.lr-game-loading:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#10271922 0%,transparent 30%,transparent 58%,#10271966 76%,#09251aed 100%);z-index:0;pointer-events:none}.lr-game-loading .lr-loading-brand{position:absolute;z-index:1;top:max(16px,env(safe-area-inset-top));left:max(24px,env(safe-area-inset-left));width:clamp(140px,18vw,245px);height:auto;max-height:25vh;object-fit:contain;filter:drop-shadow(0 3px 14px #16392b55)}.lr-loading-bottom{position:absolute;z-index:1;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(660px,calc(100% - 48px));text-shadow:0 2px 6px #102719}.lr-loading-bottom h1{font-size:clamp(21px,2.3vw,29px);line-height:1.2;margin:0 0 12px;font-weight:800;color:#fff5d9}.lr-loading-progress-label{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;line-height:1.35;margin-bottom:9px}.lr-loading-progress-label strong{font-variant-numeric:tabular-nums;white-space:nowrap;color:#ffdc86}.lr-game-loading .lr-loading-progress{appearance:none;-webkit-appearance:none;display:block;width:100%;height:12px;overflow:hidden;border-radius:10px;border:1px solid #f5da9477;background:#092e2780;box-shadow:0 0 0 3px #0e2d214d;color:#edc365;accent-color:#edc365}.lr-loading-progress::-webkit-progress-bar{background:#092e2780;border-radius:10px}.lr-loading-progress::-webkit-progress-value{background:linear-gradient(90deg,#c7a44d,#ffe6a2);border-radius:10px;transition:width .15s ease}.lr-loading-progress::-moz-progress-bar{background:linear-gradient(90deg,#c7a44d,#ffe6a2);border-radius:10px}.lr-loading-progress:indeterminate{background:linear-gradient(90deg,#143c2d 0 25%,#d4b260 45%,#ffe6a2 50%,#143c2d 75% 100%);background-size:220% 100%;animation:lr-loading-flow 1.8s linear infinite}.lr-loading-bottom p{font-size:12px;line-height:1.4;margin:10px 0 0;color:#f2e8c7}.lr-game-loading .lr-loading-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.lr-game-loading .lr-loading-actions button{min-height:44px;min-width:140px;padding:10px 16px;border:1px solid #ffe6a277;border-radius:12px;background:#173e2ce6;color:#fff4d4;font:700 14px system-ui;cursor:pointer}.lr-game-loading button:focus-visible{outline:3px solid #ffe6a2;outline-offset:3px}@keyframes lr-loading-flow{to{background-position:-220% 0}}@media(orientation:portrait){.lr-game-loading .lr-loading-brand{top:max(24px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(52vw,220px);max-height:20vh}.lr-loading-bottom{bottom:max(30px,env(safe-area-inset-bottom));width:calc(100% - 40px)}.lr-loading-bottom h1{font-size:23px}.lr-game-loading:after{background:linear-gradient(180deg,#173b1811,transparent 55%,#16371122 68%,#09251aec 100%)}}@media(orientation:landscape) and (max-height:500px){.lr-loading-bottom{bottom:max(16px,env(safe-area-inset-bottom));width:min(600px,calc(100% - 72px))}.lr-loading-bottom h1{font-size:19px;margin-bottom:6px}.lr-loading-bottom p{margin-top:6px}.lr-game-loading .lr-loading-brand{width:140px;top:12px;left:18px}.lr-loading-progress-label{font-size:13px;margin-bottom:6px}}@media(prefers-reduced-motion:reduce){.lr-loading-progress:indeterminate{animation:none}.lr-loading-progress::-webkit-progress-value{transition:none}}
++.lr-game-loading{position:fixed;inset:0;z-index:10000;isolation:isolate;overflow:hidden;background:#132335 var(--lr-poster) center/cover no-repeat;color:#fff5d9;font-family:Nunito,system-ui,sans-serif;touch-action:manipulation}.lr-game-loading picture,.lr-game-loading .lr-loading-scene{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center}.lr-game-loading:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#10271922 0%,transparent 30%,transparent 58%,#10271966 76%,#09251aed 100%);z-index:0;pointer-events:none}.lr-game-loading .lr-loading-brand{position:absolute;z-index:1;top:max(16px,env(safe-area-inset-top));left:max(24px,env(safe-area-inset-left));width:clamp(140px,18vw,245px);height:auto;max-height:25vh;object-fit:contain;filter:drop-shadow(0 3px 14px #16392b55)}.lr-loading-bottom{position:absolute;z-index:1;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(660px,calc(100% - 48px));text-shadow:0 2px 6px #102719}.lr-loading-bottom h1{font-size:clamp(21px,2.3vw,29px);line-height:1.2;margin:0 0 12px;font-weight:800;color:#fff5d9}.lr-loading-progress-label{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;line-height:1.35;margin-bottom:9px}.lr-loading-progress-label strong{font-variant-numeric:tabular-nums;white-space:nowrap;color:#ffdc86}.lr-game-loading .lr-loading-progress{appearance:none;-webkit-appearance:none;display:block;width:100%;height:12px;overflow:hidden;border-radius:10px;border:1px solid #f5da9477;background:#092e2780;box-shadow:0 0 0 3px #0e2d214d;color:#edc365;accent-color:#edc365}.lr-loading-progress::-webkit-progress-bar{background:#092e2780;border-radius:10px}.lr-loading-progress::-webkit-progress-value{background:linear-gradient(90deg,#c7a44d,#ffe6a2);border-radius:10px;transition:width .15s ease}.lr-loading-progress::-moz-progress-bar{background:linear-gradient(90deg,#c7a44d,#ffe6a2);border-radius:10px}.lr-loading-progress:indeterminate{background:linear-gradient(90deg,#143c2d 0 25%,#d4b260 45%,#ffe6a2 50%,#143c2d 75% 100%);background-size:220% 100%;animation:lr-loading-flow 1.8s linear infinite}.lr-loading-bottom p{font-size:12px;line-height:1.4;margin:10px 0 0;color:#f2e8c7}.lr-game-loading .lr-loading-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.lr-game-loading .lr-loading-actions button{min-height:44px;min-width:140px;padding:10px 16px;border:1px solid #ffe6a277;border-radius:12px;background:#173e2ce6;color:#fff4d4;font:700 14px system-ui;cursor:pointer}.lr-game-loading button:focus-visible{outline:3px solid #ffe6a2;outline-offset:3px}@keyframes lr-loading-flow{to{background-position:-220% 0}}@media(orientation:portrait){.lr-game-loading .lr-loading-brand{top:max(24px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(52vw,220px);max-height:20vh}.lr-loading-bottom{bottom:max(30px,env(safe-area-inset-bottom));width:calc(100% - 40px)}.lr-loading-bottom h1{font-size:23px}.lr-game-loading:after{background:linear-gradient(180deg,#173b1811,transparent 55%,#16371122 68%,#09251aec 100%)}}@media(orientation:landscape) and (max-height:500px){.lr-loading-bottom{bottom:max(16px,env(safe-area-inset-bottom));width:min(600px,calc(100% - 72px))}.lr-loading-bottom h1{font-size:19px;margin-bottom:6px}.lr-loading-bottom p{margin-top:6px}.lr-game-loading .lr-loading-brand{width:140px;top:12px;left:18px}.lr-loading-progress-label{font-size:13px;margin-bottom:6px}}@media(prefers-reduced-motion:reduce){.lr-loading-progress:indeterminate{animation:none}.lr-loading-progress::-webkit-progress-value{transition:none}}
++
++/* Local miniatures of the two rest posters keep the first paint independent of the network. */
++.lr-game-loading{--lr-poster:url("data:image/webp;base64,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")}
++@media(orientation:portrait){.lr-game-loading{--lr-poster:url("data:image/webp;base64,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")}}
+diff --git a/client/src/LendariosApp.tsx b/client/src/LendariosApp.tsx
+index 1c58673..7472d41 100644
+--- a/client/src/LendariosApp.tsx
++++ b/client/src/LendariosApp.tsx
+@@ -1,6 +1,7 @@
+ import {JourneyVolume,toggleAudio} from './components/JourneyVolume';
+ import {LegendArtwork} from './components/LegendArtwork';
+ import {useJourneySave} from './lib/useJourneySave';
++import {prepareFirstRoom} from './lib/firstRoomAssets';
+ import GameLoadingScreen from './components/GameLoadingScreen';
+ import {AGENCY_URL} from './LendariosLegal';
+ import Brand, {LENDARIOS_LOGO,LENDARIOS_ICON} from './components/LendariosBrand';
+@@ -36,9 +37,13 @@ function SiteLoading({detail="Carregando página…"}:{detail?:string}){return <
+ function LegendPortrait({saved}:{saved:Saved}){const result=readCombatState(saved.progress);const id=result.supported?result.state.legends?.active??(saved.profile.gender==='menina'?'lyra':'kael'):'kael';return <LegendArtwork legend={id} name={id}/>;}
+ const castle='/forest-adventure/chapter4/castle-gate-v4.webp';
+ const SAVE_PREFIX='lendarios-do-rei:v1:';
+-export function Journey({user}:{user:User}){const key=SAVE_PREFIX+user.uid;const {saved,loaded,problem:syncProblem,canPlay,conflict,load,resolve,persist,flush,marketEpoch,marketUpdate,syncMarket,ensureMarketSave}=useJourneySave(user,key);const [problem,setProblem]=useState(''),[setupError,setSetupError]=useState(''),[playing,setPlaying]=useState(!['/conta','/perfil'].includes(location.pathname.replace(/\/$/,''))),[name,setName]=useState(()=>playerName(user.displayName)),[gender,setGender]=useState<'menino'|'menina'>('menino'),[sound,setSound]=useState(loadLendariosSound),[busy,setBusy]=useState(false);if(conflict||(syncProblem&&(!canPlay||!playing)))return <main className="lr-access"><section className="lr-card"><h1>{conflict?'Escolha sua jornada':'Sincronização da jornada'}</h1>{conflict&&<><p>A partida deste navegador é diferente da partida salva na conta. Escolha qual deseja continuar.</p><p>Neste navegador: {conflict.local.profile.name} · sala {Number(conflict.local.progress.roomIndex)+1}</p><p>Na conta: {conflict.cloud.saved?.profile.name} · sala {Number(conflict.cloud.saved?.progress.roomIndex)+1}</p><button className="lr-button" disabled={busy} onClick={()=>{setBusy(true);void resolve('cloud').finally(()=>setBusy(false));}}>Continuar a partida da conta</button><button className="lr-secondary" disabled={busy} onClick={()=>{setBusy(true);void resolve('local').finally(()=>setBusy(false));}}>Usar a partida deste navegador</button></>}{syncProblem&&<p role="alert" className="lr-error">{syncProblem}</p>}{!conflict&&<button className="lr-button" disabled={busy} onClick={()=>{setBusy(true);void load().finally(()=>setBusy(false));}}>Tentar novamente</button>}</section></main>;if(!loaded)return playing?<GameLoadingScreen detail="Preparando sua jornada…"/>:<SiteLoading detail="Preparando sua conta…"/>;if(playing&&saved)return <Suspense fallback={<GameLoadingScreen detail="Abrindo capítulos e salas…"/>}><><JourneyVolume/><Trail standalone marketAccount={{userId:user.uid,epoch:marketEpoch,update:marketUpdate,sync:syncMarket,ensureSaved:ensureMarketSave}} trailNotice={canPlay&&syncProblem ? <aside role="status" className="lr-sync-notice">{syncProblem} <button disabled={busy} onClick={()=>{setBusy(true);void load().finally(()=>setBusy(false));}}>Sincronizar agora</button></aside> : null} onOpenAccount={()=>setPlaying(false)} avatar={<LegendPortrait saved={saved}/>} profile={saved.profile} savedProgress={{}} combatProgress={saved.progress} onCompleteChapter={()=>{}} onGoToHouse={()=>setPlaying(false)} soundOn={sound} onToggleSound={()=>{toggleAudio(!sound);saveLendariosSound(!sound);setSound(!sound);}} onBack={()=>setPlaying(false)} onSaveCombatProgress={(progress,epoch)=>{void persist({...saved,progress},false,epoch);}}/></></Suspense>;
++export function Journey({user}:{user:User}){const key=SAVE_PREFIX+user.uid;const {saved,loaded,problem:syncProblem,canPlay,conflict,load,resolve,persist,flush,marketEpoch,marketUpdate,syncMarket,ensureMarketSave}=useJourneySave(user,key);const [problem,setProblem]=useState(''),[setupError,setSetupError]=useState(''),[playing,setPlaying]=useState(!['/conta','/perfil'].includes(location.pathname.replace(/\/$/,''))),[name,setName]=useState(()=>playerName(user.displayName)),[gender,setGender]=useState<'menino'|'menina'>('menino'),[sound,setSound]=useState(loadLendariosSound),[busy,setBusy]=useState(false);
++useEffect(()=>{
++ if(playing)prepareFirstRoom((navigator as Navigator & {connection?:Parameters<typeof prepareFirstRoom>[0]}).connection);
++},[playing]);
++if(conflict||(syncProblem&&(!canPlay||!playing)))return <main className="lr-access"><section className="lr-card"><h1>{conflict?'Escolha sua jornada':'Sincronização da jornada'}</h1>{conflict&&<><p>A partida deste navegador é diferente da partida salva na conta. Escolha qual deseja continuar.</p><p>Neste navegador: {conflict.local.profile.name} · sala {Number(conflict.local.progress.roomIndex)+1}</p><p>Na conta: {conflict.cloud.saved?.profile.name} · sala {Number(conflict.cloud.saved?.progress.roomIndex)+1}</p><button className="lr-button" disabled={busy} onClick={()=>{setBusy(true);void resolve('cloud').finally(()=>setBusy(false));}}>Continuar a partida da conta</button><button className="lr-secondary" disabled={busy} onClick={()=>{setBusy(true);void resolve('local').finally(()=>setBusy(false));}}>Usar a partida deste navegador</button></>}{syncProblem&&<p role="alert" className="lr-error">{syncProblem}</p>}{!conflict&&<button className="lr-button" disabled={busy} onClick={()=>{setBusy(true);void load().finally(()=>setBusy(false));}}>Tentar novamente</button>}</section></main>;if(!loaded)return playing?<GameLoadingScreen detail="Preparando sua jornada…"/>:<SiteLoading detail="Preparando sua conta…"/>;if(playing&&saved)return <Suspense fallback={<GameLoadingScreen detail="Abrindo capítulos e salas…"/>}><><JourneyVolume/><Trail standalone marketAccount={{userId:user.uid,epoch:marketEpoch,update:marketUpdate,sync:syncMarket,ensureSaved:ensureMarketSave}} trailNotice={canPlay&&syncProblem ? <aside role="status" className="lr-sync-notice">{syncProblem} <button disabled={busy} onClick={()=>{setBusy(true);void load().finally(()=>setBusy(false));}}>Sincronizar agora</button></aside> : null} onOpenAccount={()=>setPlaying(false)} avatar={<LegendPortrait saved={saved}/>} profile={saved.profile} savedProgress={{}} combatProgress={saved.progress} onCompleteChapter={()=>{}} onGoToHouse={()=>setPlaying(false)} soundOn={sound} onToggleSound={()=>{toggleAudio(!sound);saveLendariosSound(!sound);setSound(!sound);}} onBack={()=>setPlaying(false)} onSaveCombatProgress={(progress,epoch)=>{void persist({...saved,progress},false,epoch);}}/></></Suspense>;
+ return <main className="lr-access"><header className="lr-nav"><Brand/><a href="/">Voltar ao site</a></header><section className="lr-account lr-card"><span className="lr-eyebrow">SUA JORNADA</span><h1>{saved?`Bem-vindo, ${saved.profile.name}.`:'Todo legado tem um começo.'}</h1>{!saved&&location.hostname==='lendariosdorei.com.br'&&<p>Já jogava no endereço antigo? <a href="https://lendarios-do-rei.aquimeusite.chatgpt.site/jogar/">Abra o jogo no endereço anterior</a> usando o navegador onde sua partida aparece. Depois volte aqui com a mesma conta.</p>}<p>{saved?'Prepare-se para retornar aos caminhos do reino.':'Escolha como seu aventureiro será conhecido no reino.'}</p>{problem&&<p role="alert" className="lr-error">{problem}</p>}{setupError&&<p role="alert" className="lr-error">{setupError}</p>}{saved||['/conta','/perfil'].includes(location.pathname.replace(/\/$/,''))?<LendariosAccount saved={saved} user={user} saveKey={key} onBeforeDelete={flush} onPlay={()=>{if(saved)setPlaying(true);else location.assign('/jogar/');}} onReset={()=>sendPasswordResetEmail(firebaseAuth!,user.email!)} onRestart={async()=>{if(!saved)throw Error('Nenhuma jornada para reiniciar.');localStorage.setItem(key+'-archive-'+Date.now(),JSON.stringify(saved));const next=withStarterLegend({...saved,progress:combatSnapshot(createCombatState())});if(!await persist(next,true))throw Error('Não foi possível reiniciar.');}} onCharacter={async(id:LegendId)=>{if(!saved)throw Error('Inicie sua jornada primeiro.');const current=readCombatState(saved.progress);if(!current.supported)throw Error('Versão de progresso não suportada.');const next=changeLegend(current.state,undefined,{type:'select',id});if(next.legends?.active!==id)throw Error('Este personagem não está disponível para troca agora. Conclua a sala ou o encontro em andamento.');if(!await persist({...saved,progress:combatSnapshot(next)}))throw Error('Não foi possível salvar a troca.');}}/>:!problem&&<form onSubmit={async e=>{e.preventDefault();if(busy)return;setBusy(true);setSetupError('');try{const profile:PetProfile={name:requirePlayerName(name),age:1,gender,characterId:gender==='menina'?'menina-creme':'menino-preto'};if(!playerName(user.displayName))await updateProfile(user,{displayName:profile.name});if(profile.name&&await persist(withStarterLegend({version:1,profile,progress:combatSnapshot(createCombatState())})))setPlaying(true);}catch(e){setSetupError(e instanceof Error?e.message:'Não foi possível preparar seu perfil.');}finally{setBusy(false);}}}><label>Nome do aventureiro<input required minLength={2} maxLength={28} value={name} readOnly={playerName(user.displayName).length>=2} onChange={e=>setName(e.target.value)} autoComplete="nickname"/></label><label>Opção de personagem<select value={gender} onChange={e=>setGender(e.target.value as 'menino'|'menina')}><option value="menino">Masculino</option><option value="menina">Feminino</option></select></label><p className="lr-note">Você começa com {gender==='menina'?'Lyra, Guardiã da Clareira':'Kael, Aventureiro dos Ventos'}. Os dois Lendários iniciais ficam disponíveis em Minha Conta.</p><button className="lr-button" disabled={busy}>Começar minha jornada <ArrowRight size={18}/></button></form>}<p className="lr-note">Seu progresso é vinculado à sua conta e sincronizado entre dispositivos.</p><button className="lr-text-link" disabled={busy} onClick={async()=>{setBusy(true);try{await flush();await signOut(firebaseAuth!);}catch{setProblem('Não foi possível sair. Tente novamente.');}finally{setBusy(false);}}}><LogOut size={15}/> {busy?'Saindo…':'Sair da conta'}</button></section></main>}
+-function Access(){const [,refreshUser]=useState(0);const [user,setUser]=useState<User|null>(null),[loading,setLoading]=useState(true),[mode,setMode]=useState<'login'|'register'|'reset'>(()=>location.pathname.replace(/\/$/,'')==='/cadastro'||new URLSearchParams(location.search).get('modo')==='cadastro'?'register':'login'),[accountName,setAccountName]=useState(''),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[visible,setVisible]=useState(false),[remember,setRemember]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('');useEffect(()=>{if(!firebaseAuth){setLoading(false);return;}return onAuthStateChanged(firebaseAuth,u=>{setUser(u);setLoading(false);});},[]);async function run(fn:()=>Promise<unknown>){setBusy(true);setError('');setMessage('');try{await fn();}catch(e){setError(guardianAuthErrorMessage(e));}finally{setBusy(false);}}async function prepare(){if(!firebaseAuth)throw Error('Acesso indisponível');await firebaseAuthReady;await setPersistence(firebaseAuth,remember?browserLocalPersistence:browserSessionPersistence);return firebaseAuth;}function submit(e:FormEvent){e.preventDefault();void run(async()=>{const auth=await prepare();if(mode==='reset'){await sendPasswordResetEmail(auth,email.trim());setMessage('Se o e-mail estiver cadastrado, você receberá as instruções de recuperação.');}else if(mode==='register'){const chosenName=requirePlayerName(accountName);const r=await createUserWithEmailAndPassword(auth,email.trim(),password);setPassword('');await updateProfile(r.user,{displayName:chosenName});await sendEmailVerification(r.user);setMessage('Conta criada. Confirme o e-mail para começar.');}else{await signInWithEmailAndPassword(auth,email.trim(),password);setPassword('');}});}const returnPath=knowledgeReturnPath(new URLSearchParams(location.search).get('retorno'));if(user?.emailVerified&&returnPath){location.replace(returnPath);return <SiteLoading detail="Abrindo catálogo…"/>;}if(loading)return <SiteLoading detail="Preparando seu acesso…"/>;if(user?.emailVerified)return <Journey key={user.uid} user={user}/>;
++function Access(){const [,refreshUser]=useState(0);const [user,setUser]=useState<User|null>(null),[loading,setLoading]=useState(true),[mode,setMode]=useState<'login'|'register'|'reset'>(()=>location.pathname.replace(/\/$/,'')==='/cadastro'||new URLSearchParams(location.search).get('modo')==='cadastro'?'register':'login'),[accountName,setAccountName]=useState(''),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[visible,setVisible]=useState(false),[remember,setRemember]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('');useEffect(()=>{if(!firebaseAuth){setLoading(false);return;}return onAuthStateChanged(firebaseAuth,u=>{setUser(u);setLoading(false);});},[]);async function run(fn:()=>Promise<unknown>){setBusy(true);setError('');setMessage('');try{await fn();}catch(e){setError(guardianAuthErrorMessage(e));}finally{setBusy(false);}}async function prepare(){if(!firebaseAuth)throw Error('Acesso indisponível');await firebaseAuthReady;await setPersistence(firebaseAuth,remember?browserLocalPersistence:browserSessionPersistence);return firebaseAuth;}function submit(e:FormEvent){e.preventDefault();void run(async()=>{const auth=await prepare();if(mode==='reset'){await sendPasswordResetEmail(auth,email.trim());setMessage('Se o e-mail estiver cadastrado, você receberá as instruções de recuperação.');}else if(mode==='register'){const chosenName=requirePlayerName(accountName);const r=await createUserWithEmailAndPassword(auth,email.trim(),password);setPassword('');await updateProfile(r.user,{displayName:chosenName});await sendEmailVerification(r.user);setMessage('Conta criada. Confirme o e-mail para começar.');}else{await signInWithEmailAndPassword(auth,email.trim(),password);setPassword('');}});}const returnPath=knowledgeReturnPath(new URLSearchParams(location.search).get('retorno'));if(user?.emailVerified&&returnPath){location.replace(returnPath);return <SiteLoading detail="Abrindo catálogo…"/>;}if(loading)return ['/jogar','/game'].includes(location.pathname.replace(/\/$/,''))?<GameLoadingScreen detail="Preparando seu acesso…"/>:<SiteLoading detail="Preparando seu acesso…"/>;if(user?.emailVerified)return <Journey key={user.uid} user={user}/>;
+ return <main className="lr-access"><JourneyVolume login/><header className="lr-nav"><Brand/><InstallLendarios compact/><a href="/">← Conheça o reino</a></header><div className="lr-access-layout"><aside><img className="lr-login-logo" src={LENDARIOS_LOGO} width="1448" height="1086" alt="Lendários do Rei"/><h1>Seu legado começa aqui.</h1><p>Uma jornada de exploração, descobertas e evolução espera por você.</p></aside><section className="lr-card"><img className="lr-login-icon" src={LENDARIOS_ICON} width="64" height="64" alt="Kael, ícone do jogo"/><span className="lr-eyebrow">LENDÁRIOS DO REI</span><h2>{user?'Confirme seu e-mail':mode==='register'?'Comece seu legado.':mode==='reset'?'Recupere seu acesso.':'Bem-vindo ao reino.'}</h2><p>{user?'Abra o link enviado para seu e-mail.':mode==='register'?'Crie sua conta para iniciar a jornada.':mode==='reset'?'Enviaremos as instruções para você.':returnPath?'Entre para consultar o guia e o bestiário.':'Entre para continuar sua jornada.'}</p>{!firebaseAuth&&<p role="alert" className="lr-error">A autenticação ainda não está configurada.</p>}{error&&<p role="alert" className="lr-error">{error}</p>}{message&&<p role="status" className="lr-success">{message}</p>}{user?<div className="lr-verification"><button className="lr-button" disabled={busy} onClick={()=>void run(async()=>{await reload(user);const current=firebaseAuth!.currentUser;if(current?.emailVerified){setUser(current);refreshUser(v=>v+1);}else setMessage('A confirmação ainda não foi encontrada. Confira o spam.');})}>Já confirmei meu e-mail</button><button className="lr-secondary" disabled={busy} onClick={()=>void run(async()=>{await sendEmailVerification(user);setMessage('E-mail de confirmação enviado.');})}>Reenviar confirmação</button><button className="lr-text-link" disabled={busy} onClick={()=>void run(()=>signOut(firebaseAuth!))}>Voltar ao login</button></div>:<><form onSubmit={submit}>{mode==='register'&&<label htmlFor="lr-name">Nome do jogador<input id="lr-name" required minLength={2} maxLength={28} autoComplete="nickname" value={accountName} onChange={e=>setAccountName(e.target.value)} placeholder="Seu nome no reino"/></label>}<label htmlFor="lr-email">E-mail<input id="lr-email" type="email" required maxLength={254} autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} placeholder="seu@email.com"/></label>{mode!=='reset'&&<><label htmlFor="lr-password">Senha<span className="lr-password"><input id="lr-password" type={visible?'text':'password'} autoComplete={mode==='register'?'new-password':'current-password'} required minLength={mode==='register'?8:undefined} maxLength={128} value={password} onChange={e=>setPassword(e.target.value)} placeholder={mode==='register'?'No mínimo 8 caracteres':'Sua senha'}/><button type="button" aria-label={visible?'Ocultar senha':'Mostrar senha'} aria-pressed={visible} onClick={()=>setVisible(!visible)}>{visible?<EyeOff size={19}/>:<Eye size={19}/>}</button></span></label><label className="lr-remember"><input type="checkbox" checked={remember} onChange={e=>setRemember(e.target.checked)}/>Lembrar de mim neste dispositivo</label></>}<button className="lr-button" disabled={busy||!firebaseAuth}>{busy?'Aguarde…':mode==='register'?'Criar conta':mode==='reset'?'Enviar recuperação':'Entrar no reino'}<ArrowRight size={17}/></button></form>{mode!=='reset'&&<><div className="lr-divider">ou</div><button className="lr-secondary" disabled={busy||!firebaseAuth} onClick={()=>void run(async()=>{const auth=await prepare();await signInWithPopup(auth,new GoogleAuthProvider());})}>Continuar com Google</button></>}<div className="lr-access-links"><button disabled={busy} onClick={()=>{setMode(mode==='register'?'login':'register');setPassword('');setError('');setMessage('');}}>{mode==='register'?'Já tenho uma conta':'Criar conta'}</button><button disabled={busy} onClick={()=>{setMode(mode==='reset'?'login':'reset');setPassword('');setError('');setMessage('');}}>{mode==='reset'?'Voltar ao login':'Esqueci minha senha'}</button></div></>}<p className="lr-note">O progresso é sincronizado com sua conta. Menores devem contar com o acompanhamento de um responsável.</p></section></div><footer className="lr-access-footer">Lendários do Rei · Desenvolvido por <a href={AGENCY_URL} target="_blank" rel="noopener noreferrer">Web Agência AD</a><nav aria-label="Informações legais"><a href="/privacidade/">Privacidade</a> · <a href="/termos/">Termos de uso</a></nav></footer></main>}
+ function LendariosRoute(){const path=location.pathname.replace(/\/$/,'')||'/';return path==='/'||path==='/historia'||path==='/novidades'||path==='/multiplayer'||path==='/doar'||path==='/bestiario'||path==='/privacidade'||path==='/termos'||path==='/guia'||/^\/guia\/capitulo-[1234]$/.test(path)?<Suspense fallback={<SiteLoading/>}><LendariosSite/></Suspense>:['/entrar','/jogar','/cadastro','/game','/conta','/perfil'].includes(path)?<Access/>:<main className="lr-loading"><h1>Caminho não encontrado</h1><a href="/">Voltar ao reino</a></main>}
+ 
+diff --git a/client/src/components/ArenaPreparation.css b/client/src/components/ArenaPreparation.css
+index b0dffc3..7d80c0f 100644
+--- a/client/src/components/ArenaPreparation.css
++++ b/client/src/components/ArenaPreparation.css
+@@ -6,10 +6,10 @@ dialog.arena-preparation.lr-game-loading {
+   height:100%;
+   max-width:none;
+   max-height:none;
+-  background:radial-gradient(ellipse at 50% 40%,#376956,#081f1c);
++  background:#132335 var(--lr-poster) center/cover no-repeat;
+   color:#fff8da;
+ }
+-dialog.arena-preparation::backdrop {background:#0c241d}
++dialog.arena-preparation::backdrop {background:#132335}
+ .arena-preparation.lr-game-loading:after {
+   background:linear-gradient(180deg,transparent 54%,#071d160a 62%,#061c17d9 91%,#041613f5);
+ }
+diff --git a/client/src/components/ArenaPreparation.test.tsx b/client/src/components/ArenaPreparation.test.tsx
+index 32d9b87..01d91f6 100644
+--- a/client/src/components/ArenaPreparation.test.tsx
++++ b/client/src/components/ArenaPreparation.test.tsx
+@@ -20,6 +20,7 @@ describe('Preparação da Arena PvE',()=>{
+     const html=renderToStaticMarkup(<ArenaPreparation mode={mode} room={36} progress={{done:1,total:mode+1}} connecting={false}/>);
+     expect(html).toContain(['','Solo','Dupla','Trio'][mode]+' · Sala 37');
+     expect(html).toContain('media="(orientation: portrait)"');
++    expect(html).toContain('lr-room-film');
+     expect(html).toContain(ARENA_LOADING_ART.portrait);
+     expect(html).toContain(ARENA_LOADING_ART.landscape);
+     expect(html).toMatch(new RegExp('<progress[^>]*max="'+(mode+1)+'"[^>]*value="1"'));
+diff --git a/client/src/components/ArenaPreparation.tsx b/client/src/components/ArenaPreparation.tsx
+index ef0b64a..8382f39 100644
+--- a/client/src/components/ArenaPreparation.tsx
++++ b/client/src/components/ArenaPreparation.tsx
+@@ -1,4 +1,6 @@
+ import {useEffect,useRef,useState} from 'react';
++import {RoomFilm} from './Entardecer';
++import {loadCinema} from '@/game/entardecer/config';
+ import {createPortal} from 'react-dom';
+ import {ARENA_LOADING_ART,arenaLoadingArt} from '@/lib/loadingScenes';
+ import {prepareArenaScene} from '@/game/explorationArenaView';
+@@ -41,6 +43,8 @@ export function waitForArenaArt(assets:Promise<unknown>,signal:AbortSignal,remai
+ export function ArenaPreparation({mode,room,progress,connecting}:{
+   mode:Mode;room:number;progress:Progress;connecting:boolean;
+ }){
++  const image=useRef<HTMLImageElement>(null);
++  const [cinema]=useState(loadCinema);
+   const dialog=useRef<HTMLDialogElement>(null);
+   useEffect(()=>{
+     const el=dialog.current;
+@@ -53,10 +57,11 @@ export function ArenaPreparation({mode,room,progress,connecting}:{
+     onCancel={e=>e.preventDefault()}>
+     <picture>
+       <source media="(orientation: portrait)" srcSet={ARENA_LOADING_ART.portrait}/>
+-      <img className="lr-loading-scene" alt="" src={ARENA_LOADING_ART.landscape} fetchPriority="high"
++      <img ref={image} className="lr-loading-scene" alt="" src={ARENA_LOADING_ART.landscape} fetchPriority="high"
+         onLoad={e=>{e.currentTarget.style.visibility='';}}
+         onError={e=>{e.currentTarget.style.visibility='hidden';}}/>
+     </picture>
++    {cinema.enabled&&<RoomFilm image={image} options={cinema} scene="arena"/>}
+     <img className="lr-loading-brand" alt="Lendários do Rei" src="/lendarios/brand/logo-kael-v1.webp"/>
+     <div className="lr-loading-bottom" role="status" aria-live="polite">
+       <h1>Arena PvE</h1>
+diff --git a/client/src/components/Entardecer.css b/client/src/components/Entardecer.css
+index c6725bf..4d1de15 100644
+--- a/client/src/components/Entardecer.css
++++ b/client/src/components/Entardecer.css
+@@ -6,134 +6,28 @@
+   pointer-events: none;
+   visibility: hidden;
+ }
+-.combat-pilot .lens-settings .lr-cine-settings {
+-  display: block;
+-  min-height: 0;
+-  overflow-y: auto;
+-  overscroll-behavior: contain;
+-  scrollbar-width: thin;
+-}
+-.combat-pilot .lr-cine-settings > summary,
+-.lr-cine-controls summary {
+-  cursor: pointer;
+-  min-height: 44px;
+-  padding: 11px 3px;
+-  font-size: 15px;
+-  line-height: 22px;
+-  color: #ffe7a6;
+-  text-align: left;
+-}
+ .lr-cine-controls {
+-  font:
+-    normal 14px/1.25 system-ui,
+-    sans-serif;
++  flex: none;
+   color: #fff7df;
+-  text-align: left;
+-  padding: 3px 2px 12px;
+ }
+ .lr-cine-controls label {
+   display: flex;
++  gap: 10px;
+   align-items: center;
+   min-height: 44px;
+-  gap: 7px;
+-  margin: 0;
++  padding: 4px 6px;
+   cursor: pointer;
+-  font-size: 14px;
+-  font-weight: 500;
++  font: 600 1rem/1.25 system-ui, sans-serif;
+ }
+ .lr-cine-controls input {
+   accent-color: #f6cb71;
+-  cursor: pointer;
+-}
+-.lr-cine-controls select,
+-.lr-cine-controls input[type='color'] {
+-  margin-left: auto;
+-  color: #fff1d0;
+-  background: #163b34;
+-  border: 1px solid #f9d49466;
+-  border-radius: 8px;
+-  height: 44px;
+-  padding: 4px 8px;
+-  font-size: 16px;
+-}
+-.lr-cine-controls input[type='checkbox'] {
+-  width: 18px;
+-  height: 18px;
++  width: 20px;
++  height: 20px;
+   flex: none;
+   margin: 0;
+ }
+-.lr-cine-controls small {
+-  display: block;
+-  color: #cfe7d9;
+-  font-size: 13px;
+-  margin: 7px 0;
+-}
+-.lr-cine-grid {
+-  display: grid;
+-  grid-template-columns: repeat(2, minmax(0, 1fr));
+-  gap: 0 8px;
+-  border-block: 1px solid #cbb48055;
+-  padding: 4px 0;
+-}
+-.lr-cine-controls .lr-cine-range {
+-  display: grid;
+-  grid-template-columns: 1fr auto;
+-  gap: 0;
+-  padding-top: 7px;
+-}
+-.lr-cine-range input {
+-  grid-column: 1/-1;
+-  width: 100%;
+-  height: 36px;
+-  margin: 0;
+-}
+-.lr-cine-range output {
+-  font-variant-numeric: tabular-nums;
+-  color: #ffd88f;
+-}
+-.lr-cine-controls button,
+-.combat-pilot .lr-cine-controls button {
+-  min-height: 44px;
+-  padding: 8px 16px;
+-  color: #ffe9b5;
+-  border: 1px solid #cbb48077;
+-  background: #082b27;
+-  border-radius: 12px;
+-  font-size: 14px;
+-  width: 100%;
+-  margin-top: 6px;
+-}
+-.lr-cine-controls :focus-visible,
+-.lr-cine-settings summary:focus-visible {
++.lr-cine-controls input:focus-visible {
+   outline: 2px solid #ffdd8c;
+-  outline-offset: -2px;
+-}
+-.combat-pilot .lens-settings .lr-cine-settings:not([open]) {
+-  flex: none;
+-}
+-.combat-pilot .lens-settings:has(.lr-cine-settings[open]) .lens-picker,
+-.combat-pilot .lens-settings:has(.lr-cine-settings[open]) .lens-options {
+-  display: none;
+-}
+-.combat-pilot .lens-settings .lr-cine-settings[open] {
+-  flex: 1 1 auto;
+-}
+-.combat-pilot .lr-cine-settings[open] > summary {
+-  position: sticky;
+-  top: 0;
+-  background: #103732;
+-  z-index: 2;
+-}
+-@media (orientation: landscape) and (max-height: 450px) {
+-  .combat-pilot .lr-cine-controls {
+-    display: grid;
+-    grid-template-columns: 1fr 1fr;
+-    gap: 0 8px;
+-  }
+-  .combat-pilot .lr-cine-controls > :not(label) {
+-    grid-column: 1/-1;
+-  }
+-  .combat-pilot .lr-cine-controls .lr-cine-range {
+-    display: grid;
+-  }
++  outline-offset: 3px;
+ }
++.lr-cine-controls small { display: block; color: #cfe7d9; }
+diff --git a/client/src/components/Entardecer.tsx b/client/src/components/Entardecer.tsx
+index 6d8ba5c..0ad3996 100644
+--- a/client/src/components/Entardecer.tsx
++++ b/client/src/components/Entardecer.tsx
+@@ -1,15 +1,5 @@
+ import { useEffect, useRef, type RefObject } from 'react';
+-import {
+-  DEFAULTS,
+-  applyProfile,
+-  profiles,
+-  switches,
+-  ranges,
+-  palette,
+-  type Switch,
+-  type Cinema,
+-  type Quality,
+-} from '../game/entardecer/config';
++import type { Cinema } from '../game/entardecer/config';
+ import { EveningPass, transitionFrame } from '../game/entardecer/renderer';
+ import './Entardecer.css';
+ 
+@@ -93,61 +83,8 @@ export function CinemaControls({
+           checked={c.enabled}
+           onChange={(e) => change({ ...c, enabled: e.currentTarget.checked })}
+         />
+-        Ativar entardecer
++        Iluminação de fim de tarde
+       </label>
+-      <label>
+-        Qualidade
+-        <select value={c.quality} onChange={(e) => change(applyProfile(c, e.target.value as Quality))}>
+-          <option value="completo">Completo</option>
+-          <option value="leve">Leve</option>
+-        </select>
+-      </label>
+-      <small>
+-        {c.samples} amostras · {c.particles} partículas · {profiles[c.quality].levels} escalas de bloom
+-      </small>
+-      <div className="lr-cine-grid">
+-        {(Object.keys(switches) as Switch[]).map((k) => (
+-          <label key={k}>
+-            <input
+-              type="checkbox"
+-              checked={c[k]}
+-              onChange={(e) => change({ ...c, [k]: e.currentTarget.checked })}
+-            />
+-            {switches[k]}
+-          </label>
+-        ))}
+-      </div>
+-      <small>O zoom fica nas transições. Durante a luta, os reflexos somem e as sombras acompanham a luz.</small>
+-      <details>
+-        <summary>Ajustar luz, cores e movimento</summary>
+-        {(Object.keys(ranges) as (keyof typeof ranges)[]).map((k) => {
+-          const [name, min, max, step] = ranges[k];
+-          return (
+-            <label key={k} className="lr-cine-range">
+-              <span>{name}</span>
+-              <output>{k==='altitude'?c[k]+'°': k.endsWith('Size')?c[k]+' px':max===1&&min===0?Math.round(c[k]*100)+'%':String(c[k]).replace('.', ',')}</output>
+-              <input
+-                aria-label={name}
+-                type="range"
+-                min={min}
+-                max={max}
+-                step={step}
+-                value={c[k]}
+-                onChange={(e) => change({ ...c, [k]: e.target.valueAsNumber })}
+-              />
+-            </label>
+-          );
+-        })}
+-        {(Object.keys(palette) as (keyof typeof palette)[]).map((k) => (
+-          <label key={k}>
+-            {palette[k]}
+-            <input type="color" value={c[k]} onChange={(e) => change({ ...c, [k]: e.target.value })} />
+-          </label>
+-        ))}
+-      </details>
+-      <button type="button" onClick={() => change(applyProfile(DEFAULTS, c.quality))}>
+-        Restaurar este perfil
+-      </button>
+       {temporary && <small role="status">O navegador permite ajustes somente nesta sessão.</small>}
+     </div>
+   );
+diff --git a/client/src/components/ExplorationArenaParty.tsx b/client/src/components/ExplorationArenaParty.tsx
+index 94b60c9..2fff244 100644
+--- a/client/src/components/ExplorationArenaParty.tsx
++++ b/client/src/components/ExplorationArenaParty.tsx
+@@ -314,6 +314,7 @@ export function ExplorationArenaHost({game, connected, onSolo, onOnline, onBefor
+ }
+ 
+ type OnlineProps = {
++  lighting?:import("@/game/explorationArenaView").ArenaLighting;
+   onItemChange?:(slot:number,item:CombatQuickItem)=>void;
+   onBarChange?:(slot:0|1|2|3,power:import("@/game/explorationCombat").CombatPower|null)=>void;
+   game: CombatState;
+@@ -345,7 +346,7 @@ export function arenaFollowTarget(battle:ArenaPartySnapshot,id?:string){
+   return battle.fighters.find(f=>f.run.hp>0)?.id??battle.fighters[0]?.id??'';
+ }
+ 
+-export function ExplorationArenaOnline({game, onItemChange, onBarChange, launch, soundOn=false, onToggleSound, onSound, onSpellSound,onHostileAttack,
++export function ExplorationArenaOnline({lighting,game, onItemChange, onBarChange, launch, soundOn=false, onToggleSound, onSound, onSpellSound,onHostileAttack,
+   onOutcomeSound, onRewardSound, onSync, onBeforeStart, onExit,onLobbyExpired,onStay,onPayout,pass}: OnlineProps) {
+   const {spectating, self} = launch;
+   const [battle, setBattle] = useState(launch.battle);
+@@ -682,7 +683,7 @@ export function ExplorationArenaOnline({game, onItemChange, onBarChange, launch,
+         ?smoothArenaDirection(frameRun,paintedRun.current,arenaPartyAction(joystick.current,keys.current),selected.legend,elapsed,Math.max(0,now-at),latest.fighters.find(f=>f.id===selected.id)?.run)
+         :frameRun;
+       drawArena(ctx,width,height,focus.game,paintedRun.current,reduced,
+-        arenaLens.current.zoom, spectating && !options.current.cameraId, {name:focus.name,others:actors},arenaLens.current,spectating?null:spellAim.aiming.current);
++        arenaLens.current.zoom, spectating && !options.current.cameraId, {name:focus.name,others:actors},arenaLens.current,spectating?null:spellAim.aiming.current,lighting);
+       desired=budget.record(performance.now()-begin,elapsed);
+     }
+     // Cold opens of a completed room may still be decoding the background.
+diff --git a/client/src/components/ExplorationCombatPilot.tsx b/client/src/components/ExplorationCombatPilot.tsx
+index 3d66742..41fee29 100644
+--- a/client/src/components/ExplorationCombatPilot.tsx
++++ b/client/src/components/ExplorationCombatPilot.tsx
+@@ -1,4 +1,4 @@
+-import {setSceneLight,fighting,sunProjection} from '@/game/sunProjection';
++import {sunProjection} from '@/game/sunProjection';
+ import {CinemaControls} from './Entardecer';
+ import {loadCinema,saveCinema,DEFAULTS,type Cinema} from '@/game/entardecer/config';
+ import {EveningPass} from '@/game/entardecer/renderer';
+@@ -33,6 +33,7 @@ import {worldEnemyDefinitions} from '@/game/explorationWilderness';
+ import {PEACEFUL_FOX,WINTER_CAPTURE_RECIPE,WINTER_ENEMIES,WINTER_MASTER,WINTER_PORTAL_APPROACH,WINTER_RUINS_ART,WINTER_VORTEX_ART,winterActive,winterEnemyArt,winterEnemyAtlas,winterDirectionalAtlas} from '@/game/explorationWinterTrial';
+ import {FROST_GROUND,FROST_HOMES,FROST_SHELTER,WINTER_SCENE_ASSETS} from '@/game/explorationFrostRoom';
+ import {FROST_ROOM_INDEX} from '@/game/explorationFrostRoom';
++import {roomTexture} from '@/lib/firstRoomAssets';
+ import GameLoadingScreen from './GameLoadingScreen';
+ import {scheduleLoadingReveal} from '@/lib/loadingReveal';
+ import {watchImageResources,type AssetProgress} from '@/lib/gameAssetLoading';
+@@ -307,11 +308,9 @@ export default function ExplorationCombatPilot({ playerLabel, profile, progress,
+   const hostileInteraction=useRef<HostileInteraction>({regions:[],now:0});
+   const [cinema,setCinema]=useState(()=>standalone?loadCinema():DEFAULTS);
+   const [temporaryCinema,setTemporaryCinema]=useState(false);
+-  useEffect(()=>{if(standalone)setSceneLight(cinema);},[standalone,cinema]);
+-  const lastFight=useRef(-Infinity);
+-  const film=useRef<EveningPass|null>(null),cinemaRef=useRef(cinema),cinemaRevision=useRef(0);
++  const [film]=useState(()=>new EveningPass()),cinemaRef=useRef(cinema),cinemaRevision=useRef(0);
+   function adjustCinema(value:Cinema){
+-    setSceneLight(value);cinemaRef.current=value;cinemaRevision.current++;setCinema(value);
++    cinemaRef.current=value;cinemaRevision.current++;setCinema(value);
+     setTemporaryCinema(!saveCinema(value));
+   }
+   const canvas = useRef<HTMLCanvasElement>(null), dialog = useRef<HTMLDialogElement>(null), pauseButton = useRef<HTMLButtonElement>(null);
+@@ -847,8 +846,8 @@ export default function ExplorationCombatPilot({ playerLabel, profile, progress,
+     const riverMobs=new Image();if(river)riverMobs.src='/forest-adventure/river-mobs-v1.webp';
+     const riverProps=new Image();if(river)riverProps.src='/forest-adventure/river-props-v1.webp';
+     const riverPortal=new Image();if(river)riverPortal.src='/forest-adventure/river-portal-v1.webp';
+-    const water=new Image();water.src='/forest-adventure/painted-water-v1.webp';
+-    const rareArt = new Image();rareArt.src='/forest-adventure/forest-rare-items-v1.webp';
++    const water=roomTexture('water');
++    const rareArt=roomTexture('items');
+     const bridge = new Image();bridge.src=current.current.roomIndex>=30?NASCENTES_ASSETS.trees:'/forest-adventure/chapter1-bridge-v1.webp';
+     const keyArt = new Image();keyArt.src='/forest-adventure/chapter1-key-v1.webp';
+     const portal = new Image(); portal.src = current.current.roomIndex>=30?NASCENTES_ASSETS.portal:'/forest-adventure/woodland-portal-v2.webp';
+@@ -1145,14 +1144,12 @@ export default function ExplorationCombatPilot({ playerLabel, profile, progress,
+       }
+       const settings=cinemaRef.current;
+       const outdoor=standalone&&settings.enabled&&!overviewRef.current&&panelRef.current!=='build'&&!arenaActive.current&&!live.castle?.active;
+-      if(outdoor&&(mageAim.current||fighting(paintState)))lastFight.current=now;
+-      const fade=Math.min(1,Math.max(0,(now-lastFight.current-460)/380));
+-      const backdrop=outdoor&&fade>0?(view:{left:number;top:number;tile:number})=>{
++      const backdrop=outdoor?(view:{left:number;top:number;tile:number},layer:'ground'|'light')=>{
+         const actor=paintState.player;
+         const sun=sunProjection(paintState);
+         if(sun.visibility<=0)return;
+-        (film.current??=new EveningPass()).paint(ctx,settings,{
+-          time:now,night:1-sun.visibility,strength:fade*sun.visibility,
++        film.paint(ctx,settings,{
++          time:now,night:1-sun.visibility,strength:sun.visibility,sun,layer,
+           camera:115*Math.sin(-view.left/(Math.max(1,view.tile)*7)),
+           // Camera center in world tiles keeps particle depth stable through zoom changes.
+           panX:(view.left-w/2)/Math.max(1,view.tile)*Math.min(ctx.canvas.width,ctx.canvas.height)*.032,
+@@ -1611,9 +1608,7 @@ export default function ExplorationCombatPilot({ playerLabel, profile, progress,
+       </div>:<>
+       <header className="combat-dialog-heading"><h2 id="combat-dialog-title">{modalTitle}</h2>{panel && <button disabled={market.busy&&(panel==='seated-market'||panel==='market-offer')} onClick={() => openPanel(null)} aria-label={panel==='inventory'?'Fechar mochila e retomar':'Fechar painel e retomar'}><X size={20}/></button>}</header>
+       {(panel==='settings'||panel==='profile')&&<ExplorationLensPicker model={lens} onSelect={chooseLens} onReset={()=>{position.reset();setLensMinimized(false)}} custom={position.custom} temporary={position.temporary||(choice.key===lensKey&&choice.temporary)}/>}
+-      {standalone&&panel==='settings'&&<details className="lr-cine-settings" onToggle={e=>{
+-        if(e.currentTarget.open)e.currentTarget.closest('dialog')?.querySelector('details.lens-picker')?.removeAttribute('open');
+-      }}><summary>Iluminação de fim de tarde</summary><CinemaControls value={cinema} change={adjustCinema} temporary={temporaryCinema}/></details>}
++      {standalone&&panel==='settings'&&<CinemaControls value={cinema} change={adjustCinema} temporary={temporaryCinema}/>}
+       {panel==='settings'?<div className="lens-options">
+         <button onClick={()=>{if(!soundOn)audio.current?.unlock();onToggleSound()}} aria-pressed={soundOn}>{soundOn?<Volume2/>:<VolumeX/>}{soundOn?'Desligar som':'Ligar som'}</button>
+         <button onClick={()=>openPanel('pause')}><Pause/>Menu de pausa</button>
+@@ -1653,7 +1648,7 @@ export default function ExplorationCombatPilot({ playerLabel, profile, progress,
+       {panel !== 'inventory' && panel!=='pets' && panel!=='royal-market' && panel!=='arena' && panel!=='seated-market' && panel!=='market-offer' && <div className="combat-dialog-actions"><button onClick={() => openPanel(null)}><Play size={16} />{panel === 'exit' ? 'Continuar aqui' : 'Retomar'}</button>{panel === 'exit' ? <button onClick={leave}>Salvar e voltar</button> : <button onClick={() => openPanel('exit')}>{panel==='pause'||panel==='settings'?'Capítulos':'Voltar aos capítulos'}</button>}</div>}
+       </>}
+     </dialog>
+-    {arenaParty&&marketAccount&&<ExplorationArenaOnline onItemChange={(slot,item)=>change(setCombatQuickItem(current.current,slot,item))} onBarChange={(n,p)=>change(equipPowerSlot(current.current,n,p))} pass={arenaPass} game={game} launch={arenaParty}
++    {arenaParty&&marketAccount&&<ExplorationArenaOnline lighting={standalone?{pass:film,settings:cinema}:undefined} onItemChange={(slot,item)=>change(setCombatQuickItem(current.current,slot,item))} onBarChange={(n,p)=>change(equipPowerSlot(current.current,n,p))} pass={arenaPass} game={game} launch={arenaParty}
+       soundOn={soundOn} onToggleSound={()=>{audio.current?.unlock();onToggleSound();}}
+       onBeforeStart={()=>{persist();return marketAccount.ensureSaved();}}
+       onSync={marketAccount.sync} onExit={leaveOnlineArena} onLobbyExpired={()=>{leaveOnlineArena();setArenaPass(arenaPass);openPanel('arena');}}
+@@ -1662,6 +1657,6 @@ export default function ExplorationCombatPilot({ playerLabel, profile, progress,
+       onSound={cue=>audio.current?.action(cue)} onSpellSound={(kind,phase)=>audio.current?.spellCue(kind,phase)} onHostileAttack={(name,cue)=>audio.current?.hostileAttack(name,cue)}
+       onOutcomeSound={cue=>audio.current?.arenaResult(cue)} onRewardSound={cue=>audio.current?.arenaReward(cue)}/>}
+     {!arenaGame&&!arenaParty&&panel!=='arena'&&arenaPayout&&<ArenaVillageRewards key={arenaPayout.id} rewards={arenaPayout.rewards} onDone={()=>setArenaPayout(null)}/>}
+-    {arenaGame&&<ExplorationSurvivalArena onSpellSound={(kind,phase)=>audio.current?.spellCue(kind,phase)} game={arenaGame} characterId={char} allowAnyLegend={standalone} gender={profile?.gender??'menino'} name={playerLabel??profile?.name??'Lendário'} soundOn={soundOn} onToggleSound={()=>{audio.current?.unlock();onToggleSound();}} onPlayerFrame={(before,next,options)=>{audio.current?.tick();audio.current?.playerFrame(before,next,options);}} onSound={cue=>audio.current?.action(cue)} onOutcomeSound={cue=>audio.current?.arenaResult(cue)} onHostileAttack={(name,cue)=>audio.current?.hostileAttack(name,cue)} onResourcesChange={resources=>{const s=current.current;change({...s,stock:resources.stock,bag:resources.bag,rareStock:resources.rareStock,rareBag:resources.rareBag,workshop:resources.workshop,arenaRing:resources.arenaRing,legends:resources.legends,castleQuest:resources.castleQuest,cards:resources.cards,activeCard:resources.activeCard,secondaryCard:resources.secondaryCard,activePower:resources.activePower,secondaryPower:resources.secondaryPower,extraPowers:resources.extraPowers,quickItems:resources.quickItems,equipmentOn:resources.equipmentOn,equipmentOwned:resources.equipmentOwned,rareEquipped:resources.rareEquipped,revision:s.revision+1});}} onResult={run=>change(settleArena(current.current,run))} onRewardSound={cue=>audio.current?.arenaReward(cue)} onFinish={finishArena}/>}
++    {arenaGame&&<ExplorationSurvivalArena lighting={standalone?{pass:film,settings:cinema}:undefined} onSpellSound={(kind,phase)=>audio.current?.spellCue(kind,phase)} game={arenaGame} characterId={char} allowAnyLegend={standalone} gender={profile?.gender??'menino'} name={playerLabel??profile?.name??'Lendário'} soundOn={soundOn} onToggleSound={()=>{audio.current?.unlock();onToggleSound();}} onPlayerFrame={(before,next,options)=>{audio.current?.tick();audio.current?.playerFrame(before,next,options);}} onSound={cue=>audio.current?.action(cue)} onOutcomeSound={cue=>audio.current?.arenaResult(cue)} onHostileAttack={(name,cue)=>audio.current?.hostileAttack(name,cue)} onResourcesChange={resources=>{const s=current.current;change({...s,stock:resources.stock,bag:resources.bag,rareStock:resources.rareStock,rareBag:resources.rareBag,workshop:resources.workshop,arenaRing:resources.arenaRing,legends:resources.legends,castleQuest:resources.castleQuest,cards:resources.cards,activeCard:resources.activeCard,secondaryCard:resources.secondaryCard,activePower:resources.activePower,secondaryPower:resources.secondaryPower,extraPowers:resources.extraPowers,quickItems:resources.quickItems,equipmentOn:resources.equipmentOn,equipmentOwned:resources.equipmentOwned,rareEquipped:resources.rareEquipped,revision:s.revision+1});}} onResult={run=>change(settleArena(current.current,run))} onRewardSound={cue=>audio.current?.arenaReward(cue)} onFinish={finishArena}/>}
+   </section>;
+ }
+diff --git a/client/src/components/ExplorationSurvivalArena.tsx b/client/src/components/ExplorationSurvivalArena.tsx
+index d6c3edd..23eeee0 100644
+--- a/client/src/components/ExplorationSurvivalArena.tsx
++++ b/client/src/components/ExplorationSurvivalArena.tsx
+@@ -27,8 +27,8 @@ import {ArenaZoom} from './ArenaZoom';
+ import {useArenaSpellAim} from './useArenaSpellAim';
+ import {useArenaCamera} from './useArenaCamera';
+ import './ExplorationSurvivalArena.css';
+-type Props={game:CombatState;characterId?:string;gender?:LegendGender;allowAnyLegend?:boolean;name?:string;soundOn?:boolean;onToggleSound?:()=>void;onHostileAttack?:(name:string,cue:ArenaHostileSound)=>void;onSound?:(cue:ArenaSound)=>void;onSpellSound?:ArenaSpellSound;onOutcomeSound?:(outcome:ArenaOutcomeSound)=>void;onPlayerFrame?:(before:PlayerAudioFrame,next:PlayerAudioFrame,options:{hit:boolean;reduced:boolean;surface:'wood'|'trail'})=>void;onResourcesChange:(next:CombatState)=>void;onResult?:(run:ArenaRun)=>void;onRewardSound?:(cue:ArenaRewardCue)=>void;onFinish:(run:ArenaRun,stay?:boolean)=>void};
+-export default function ExplorationSurvivalArena({game,characterId='menino-preto',gender='menino',allowAnyLegend=false,name='Lendário',soundOn=false,onToggleSound,onHostileAttack,onSound,onSpellSound,onOutcomeSound,onPlayerFrame,onResourcesChange,onResult,onRewardSound,onFinish}:Props){
++type Props={lighting?:import("@/game/explorationArenaView").ArenaLighting;game:CombatState;characterId?:string;gender?:LegendGender;allowAnyLegend?:boolean;name?:string;soundOn?:boolean;onToggleSound?:()=>void;onHostileAttack?:(name:string,cue:ArenaHostileSound)=>void;onSound?:(cue:ArenaSound)=>void;onSpellSound?:ArenaSpellSound;onOutcomeSound?:(outcome:ArenaOutcomeSound)=>void;onPlayerFrame?:(before:PlayerAudioFrame,next:PlayerAudioFrame,options:{hit:boolean;reduced:boolean;surface:'wood'|'trail'})=>void;onResourcesChange:(next:CombatState)=>void;onResult?:(run:ArenaRun)=>void;onRewardSound?:(cue:ArenaRewardCue)=>void;onFinish:(run:ArenaRun,stay?:boolean)=>void};
++export default function ExplorationSurvivalArena({lighting,game,characterId='menino-preto',gender='menino',allowAnyLegend=false,name='Lendário',soundOn=false,onToggleSound,onHostileAttack,onSound,onSpellSound,onOutcomeSound,onPlayerFrame,onResourcesChange,onResult,onRewardSound,onFinish}:Props){
+  preload('/forest-adventure/arena/victory-banner.webp',{as:'image',fetchPriority:'low'});
+  preload('/forest-adventure/arena/defeat-banner.webp',{as:'image',fetchPriority:'low'});
+  const [initial]=useState(()=>createArena(game,game.arenaEntry?.id??'invalid-entry')),run=useRef(initial),[view,setView]=useState(initial),loadout=useRef(game),[equipment,setEquipment]=useState(game),canvas=useRef<HTMLCanvasElement>(null),lens=useRef<HTMLCanvasElement>(null),input=useRef<ArenaInput>({dx:0,dy:0,attack:false,power:false,powerSlot:0}),keys=useRef(new Set<string>()),finished=useRef(false);
+@@ -127,7 +127,7 @@ export default function ExplorationSurvivalArena({game,characterId='menino-preto
+      if(el.height!==height)el.height=height;
+      ctx.setTransform(scale,0,0,scale,0,0);
+      drawArena(ctx,w,h,loadout.current,run.current,reduced,arenaLens.current.zoom,
+-       camera.current.overview||(run.current.status==='won'&&w>=h),undefined,arenaLens.current,spellAim.aiming.current);
++       camera.current.overview||(run.current.status==='won'&&w>=h),undefined,arenaLens.current,spellAim.aiming.current,lighting);
+      scale=budget.record(performance.now()-begin,now-lastPaint);
+      lastPaint=now;
+      dirty=false;
+diff --git a/client/src/components/GameLoadingScreen.tsx b/client/src/components/GameLoadingScreen.tsx
+index cbfa4a8..55bea51 100644
+--- a/client/src/components/GameLoadingScreen.tsx
++++ b/client/src/components/GameLoadingScreen.tsx
+@@ -1,15 +1,154 @@
+-import {RoomFilm} from './Entardecer';
+-import type {Cinema} from '../game/entardecer/config';
+-import {useMemo,useRef} from 'react';
+-import {loadingSceneFor} from '@/lib/loadingScenes';
+-import '../../public/lendarios/loading/loading-v1.css';
+-import type {AssetProgress} from '@/lib/gameAssetLoading';
+-export const LOADING_LANDSCAPE='/lendarios/loading/rest-landscape-v1.webp';
+-export const LOADING_PORTRAIT='/lendarios/loading/rest-portrait-v1.webp';
+-export default function GameLoadingScreen({sceneKey='boot',enemies,title='Preparando sua jornada',detail='Abrindo os caminhos do reino…',progress,error=false,onRetry,onBack,cinema}:{cinema?:Cinema;sceneKey?:string;enemies?:readonly {name:string}[];title?:string;detail?:string;progress?:AssetProgress;error?:boolean;onRetry?:()=>void;onBack?:()=>void}){
+- const image=useRef<HTMLImageElement>(null);
+- const enemyKey=enemies?.map(enemy=>enemy.name).sort().join('|')??'';
+- const scene=useMemo(()=>loadingSceneFor(sceneKey,enemies),[sceneKey,enemyKey]);
+- const percent=progress&&progress.total>0?Math.min(100,Math.floor(progress.loaded/progress.total*100)):undefined;
+- return <section className="lr-game-loading" role="status" aria-live="polite" aria-busy={!error} aria-label={error?'Falha no carregamento':'Carregando Lendários do Rei'}><picture key={scene.id}><source media="(orientation: portrait)" srcSet={scene.portrait}/><img ref={image} className="lr-loading-scene" src={scene.landscape} alt="" fetchPriority="high"/></picture>{cinema?.enabled&&cinema.transition>0&&sceneKey.startsWith('room:')&&!error&&<RoomFilm image={image} options={cinema} scene={scene.id}/>}<img className="lr-loading-brand" src="/lendarios/brand/logo-kael-v1.webp" alt="Lendários do Rei"/><div className="lr-loading-bottom"><h1>{error?'O caminho precisa de mais um instante':title}</h1><div className="lr-loading-progress-label"><span>{error?'Não foi possível preparar todos os recursos.':progress?.label??detail}</span>{!error&&percent!==undefined&&<strong>{percent}%</strong>}</div>{!error&&<progress className="lr-loading-progress" aria-label="Recursos do jogo carregados" max={100} value={percent}/>}<p>{error?'Confira sua conexão e tente novamente. Seu progresso foi preservado.':progress&&progress.total>0?`${progress.loaded} de ${progress.total} recursos prontos`:'Aguarde. A jornada abre assim que estiver pronta.'}</p>{error&&<div className="lr-loading-actions">{onRetry&&<button onClick={onRetry}>Tentar novamente</button>}{onBack&&<button onClick={onBack}>Voltar à trilha</button>}</div>}</div></section>;
++import { RoomFilm } from "./Entardecer";
++import { loadCinema, type Cinema } from "../game/entardecer/config";
++import { useLayoutEffect, useMemo, useRef, useSyncExternalStore } from "react";
++import { loadingSceneFor, preparedPoster } from "@/lib/loadingScenes";
++import "../../public/lendarios/loading/loading-v1.css";
++import type { AssetProgress } from "@/lib/gameAssetLoading";
++export const LOADING_LANDSCAPE = "/lendarios/loading/rest-landscape-v1.webp";
++export const LOADING_PORTRAIT = "/lendarios/loading/rest-portrait-v1.webp";
++const portraitQuery = "(orientation: portrait)";
++function observeOrientation(update: () => void) {
++  const media = matchMedia(portraitQuery);
++  media.addEventListener("change", update);
++  return () => media.removeEventListener("change", update);
++}
++export default function GameLoadingScreen({
++  sceneKey = "boot",
++  enemies,
++  title = "Preparando sua jornada",
++  detail = "Abrindo os caminhos do reino…",
++  progress,
++  error = false,
++  onRetry,
++  onBack,
++  cinema,
++}: {
++  cinema?: Cinema;
++  sceneKey?: string;
++  enemies?: readonly { name: string }[];
++  title?: string;
++  detail?: string;
++  progress?: AssetProgress;
++  error?: boolean;
++  onRetry?: () => void;
++  onBack?: () => void;
++}) {
++  const defaults = useMemo(() => sceneKey === "boot" && !cinema ? loadCinema() : undefined, [sceneKey, cinema]);
++  const lighting = cinema ?? defaults;
++  const image = useRef<HTMLImageElement>(null);
++  const enemyKey =
++    enemies
++      ?.map((enemy) => enemy.name)
++      .sort()
++      .join("|") ?? "";
++  const scene = useMemo(
++    () => loadingSceneFor(sceneKey, enemies),
++    [sceneKey, enemyKey],
++  );
++  const portrait = useSyncExternalStore(
++    observeOrientation,
++    () => matchMedia(portraitQuery).matches,
++    () => false,
++  );
++  const host = useRef<HTMLDivElement>(null);
++  // Pin the choice through progress updates, including a very first boot without decoded artwork.
++  const poster = useMemo(
++    () => preparedPoster(scene, portrait),
++    [scene, portrait],
++  );
++  useLayoutEffect(() => {
++    const node = host.current;
++    if (!node || !poster) return;
++    poster.alt = "";
++    poster.className = "lr-loading-scene";
++    node.appendChild(poster);
++    image.current = poster;
++    return () => {
++      poster.remove();
++      if (image.current === poster) image.current = null;
++    };
++  }, [poster]);
++  const percent =
++    progress && progress.total > 0
++      ? Math.min(100, Math.floor((progress.loaded / progress.total) * 100))
++      : undefined;
++  return (
++    <section
++      className="lr-game-loading"
++      role="status"
++      aria-live="polite"
++      aria-busy={!error}
++      aria-label={
++        error ? "Falha no carregamento" : "Carregando Lendários do Rei"
++      }
++    >
++      {poster ? (
++        <div ref={host} />
++      ) : (
++        <picture key={scene.id}>
++          <source media="(orientation: portrait)" srcSet={scene.portrait} />
++          <img
++            ref={image}
++            className="lr-loading-scene"
++            src={scene.landscape}
++            alt=""
++            fetchPriority="high"
++            onLoad={(e) => {
++              e.currentTarget.style.visibility = "";
++            }}
++            onError={(e) => {
++              e.currentTarget.style.visibility = "hidden";
++            }}
++          />
++        </picture>
++      )}
++      {lighting?.enabled &&
++        lighting.transition > 0 &&
++        (sceneKey === "boot" || sceneKey.startsWith("room:")) &&
++        !error && (
++          <RoomFilm
++            image={image}
++            options={lighting}
++            scene={scene.id + (portrait ? ":portrait" : ":landscape")}
++          />
++        )}
++      <img
++        className="lr-loading-brand"
++        src="/lendarios/brand/logo-kael-v1.webp"
++        alt="Lendários do Rei"
++      />
++      <div className="lr-loading-bottom">
++        <h1>{error ? "O caminho precisa de mais um instante" : title}</h1>
++        <div className="lr-loading-progress-label">
++          <span>
++            {error
++              ? "Não foi possível preparar todos os recursos."
++              : (progress?.label ?? detail)}
++          </span>
++          {!error && percent !== undefined && <strong>{percent}%</strong>}
++        </div>
++        {!error && (
++          <progress
++            className="lr-loading-progress"
++            aria-label="Recursos do jogo carregados"
++            max={100}
++            value={percent}
++          />
++        )}
++        <p>
++          {error
++            ? "Confira sua conexão e tente novamente. Seu progresso foi preservado."
++            : progress && progress.total > 0
++              ? `${progress.loaded} de ${progress.total} recursos prontos`
++              : "Aguarde. A jornada abre assim que estiver pronta."}
++        </p>
++        {error && (
++          <div className="lr-loading-actions">
++            {onRetry && <button onClick={onRetry}>Tentar novamente</button>}
++            {onBack && <button onClick={onBack}>Voltar à trilha</button>}
++          </div>
++        )}
++      </div>
++    </section>
++  );
+ }
+diff --git a/client/src/components/PowerArc.css b/client/src/components/PowerArc.css
+index 854ec95..5b14913 100644
+--- a/client/src/components/PowerArc.css
++++ b/client/src/components/PowerArc.css
+@@ -1,5 +1,5 @@
+ .combat-controls .combat-actions.power-dock,.survival-arena .arena-actions.power-dock{
+- --arc-unit:1px;position:absolute;bottom:0;right:0;width:calc(154 * var(--arc-unit));height:calc(154 * var(--arc-unit));pointer-events:none;display:block;z-index:12;touch-action:none;
++ --arc-unit:1px;position:absolute;bottom:0;right:0;width:calc(164 * var(--arc-unit));height:calc(164 * var(--arc-unit));pointer-events:none;display:block;z-index:12;touch-action:none;
+ }
+ .survival-arena .arena-actions.power-dock{bottom:max(12px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right))}
+ .power-dock .power-arc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+@@ -8,10 +8,10 @@
+  border:0;background:transparent;padding:0;box-shadow:none;backdrop-filter:none;
+ }
+ .power-dock.power-dock>button:is(.combat-action-attack,.arena-attack){
+- border-radius:50%;width:calc(88 * var(--arc-unit));height:calc(88 * var(--arc-unit));right:0;bottom:0;flex-direction:column;gap:3px;
++ border-radius:50%;width:calc(96 * var(--arc-unit));height:calc(96 * var(--arc-unit));right:0;bottom:0;flex-direction:column;gap:3px;
+  background:radial-gradient(circle at 40% 20%,#72b38163,#134a368f 80%);border:1.5px solid #e4eabfa8;backdrop-filter:none;box-shadow:inset 0 0 0 3px #295b3c4f,0 2px 6px #0d291e42;text-shadow:0 1px 3px #071a13,0 0 3px #071a13;font-size:12px;font-weight:700
+ }
+-.power-dock.power-dock>button:is(.combat-action-attack,.arena-attack)>svg{width:calc(36 * var(--arc-unit));height:calc(36 * var(--arc-unit))}
++.power-dock.power-dock>button:is(.combat-action-attack,.arena-attack)>svg{width:calc(38 * var(--arc-unit));height:calc(38 * var(--arc-unit))}
+ .power-dock .power-arc.power-arc>button[data-slot]{width:calc(48 * var(--arc-unit));height:calc(48 * var(--arc-unit));bottom:calc(var(--b) * var(--arc-unit));right:calc(var(--r) * var(--arc-unit));transform:none}
+ .power-arc [data-slot="0"]{--b:102;--r:0}
+ .power-arc [data-slot="1"]{--b:97;--r:53}
+@@ -71,11 +71,11 @@
+ .power-dock .power-arc .power-choice button:is(:hover,:focus-visible,[aria-pressed=true]){border-color:#ffe698;background:#6da16891;box-shadow:inset 0 0 9px #ffe3986b,0 0 0 1px #ffe698}
+ .power-dock .power-arc .power-choice button[aria-pressed=true]{opacity:1}
+ 
+-/* Os atalhos mantêm a área de toque. A luz acompanha a silhueta da arte. */
++/* Os atalhos mostram a pintura original, sem halo ou brilho decorativo. */
+ .power-dock .power-arc.power-arc>button[data-slot],
+ .combat-pilot .combat-controls .power-dock .combat-capture-slot button.combat-capture-ready {
+   background:transparent!important;border:0;box-shadow:none;backdrop-filter:none;
+-  padding:0;overflow:visible;filter:brightness(1.06) saturate(1.08) drop-shadow(0 0 1px #fffeddd9) drop-shadow(0 0 3px #fff5ad88);
++  padding:0;overflow:visible;filter:none;
+ }
+ .power-dock .power-arc.power-arc>button[data-slot] .exp-power-symbol {
+   width:calc(43 * var(--arc-unit));height:calc(43 * var(--arc-unit));
+@@ -84,29 +84,24 @@
+   background:transparent;text-shadow:0 1px 2px #081609,0 0 2px #081609;
+   font-weight:800;right:-1px;bottom:-1px
+ }
+-@media (pointer:coarse){.power-dock .power-arc>button[data-slot] kbd{display:none}}
++@media (orientation:portrait) {
++ .power-dock .power-arc.power-arc>button[data-slot] kbd{inset:-2px auto auto -2px}
++}
++@media (orientation:landscape) and (pointer:coarse){.power-dock .power-arc>button[data-slot] kbd{display:none}}
+ .power-dock .power-arc.power-arc>button[data-slot]:is(:active,[aria-expanded=true],[aria-pressed=true]),
+ .combat-pilot .combat-controls .power-dock .combat-capture-slot button.combat-capture-ready:is(:active,[aria-expanded=true]){
+-  filter:drop-shadow(0 0 2px #ffedb8) drop-shadow(0 0 5px #eed16f) brightness(1.18);
++  filter:none;
+ }
+ .power-dock .power-arc.power-arc>button[data-slot]:focus-visible,
+ .combat-pilot .power-dock .combat-capture-ready:focus-visible{outline:2px solid #fff3b9;outline-offset:1px}
+-/* A faixa clara segue os pixels da mesma célula da ilustração. */
+-.power-arc>button[data-slot] span.exp-power-symbol{position:relative}
+-.power-arc>button[data-slot] span.exp-power-symbol::after{
+- content:"";position:absolute;inset:0;pointer-events:none;
+- background:linear-gradient(132deg,transparent 15%,#fffee063 29%,#fff9 33%,transparent 42%);
+- mask-image:url(/forest-adventure/powers-painted-v1.png);mask-position:var(--painted-position);mask-size:400% 200%;mask-repeat:no-repeat;
+-}
+-
+ /* Larger, closely grouped illustrated powers, without overlapping touch targets. */
+-.power-dock .power-arc.power-arc>button[data-slot]{width:calc(50 * var(--arc-unit));height:calc(50 * var(--arc-unit))}
++.power-dock .power-arc.power-arc>button[data-slot]{width:calc(50 * var(--arc-unit));height:calc(50 * var(--arc-unit));min-width:44px;min-height:44px}
+ .power-dock .power-arc.power-arc>button[data-slot] .exp-power-symbol{width:calc(50 * var(--arc-unit));height:calc(50 * var(--arc-unit))}
+-.power-arc [data-slot="0"]{--b:91;--r:0}
+-.power-arc [data-slot="1"]{--b:91;--r:51}
+-.power-arc [data-slot="2"]{--b:51;--r:102}
+-.power-arc [data-slot="3"]{--b:0;--r:91}
+-.combat-pilot .combat-controls .power-dock .combat-capture-slot{bottom:calc(148 * var(--arc-unit) + 23px)}
++.power-arc [data-slot="0"]{--b:100;--r:0}
++.power-arc [data-slot="1"]{--b:100;--r:55}
++.power-arc [data-slot="2"]{--b:55;--r:110}
++.power-arc [data-slot="3"]{--b:0;--r:100}
++.combat-pilot .combat-controls .power-dock .combat-capture-slot{bottom:calc(158 * var(--arc-unit) + 23px)}
+ @media (orientation:landscape) and (max-height:390px){
+- .combat-pilot .combat-controls .power-dock .combat-capture-slot{bottom:calc(148 * var(--arc-unit) + 18px)}
++ .combat-pilot .combat-controls .power-dock .combat-capture-slot{bottom:calc(158 * var(--arc-unit) + 18px)}
+ }
+diff --git a/client/src/components/QuickItemBar.css b/client/src/components/QuickItemBar.css
+index 77dd9cd..4e174b5 100644
+--- a/client/src/components/QuickItemBar.css
++++ b/client/src/components/QuickItemBar.css
+@@ -147,18 +147,19 @@
+ .combat-pilot .combat-item-tray.has-quick-bar .quick-item-bar{grid-template-columns:repeat(6,44px)}
+ @media (orientation:portrait){
+  .combat-pilot .combat-stage .combat-item-tray.has-quick-bar{
+-   bottom:calc(18px + env(safe-area-inset-bottom,0px));left:49%;--slot:min(11vw,44px)
++   bottom:calc(18px + env(safe-area-inset-bottom,0px));left:45.5%;--slot:clamp(32px,8.6vw,36px)
+  }
+  .combat-pilot .combat-item-tray.has-quick-bar .quick-item-bar{grid-template-columns:repeat(3,var(--slot));gap:2px}
+  .combat-pilot .has-quick-bar .quick-item-bar>button.quick-item{
+-   width:var(--slot);min-width:0;height:44px;background-color:#16321b4d
++   width:var(--slot);min-width:0;height:var(--slot);min-height:0;padding:0;place-content:center;background-color:#16321b4d
+  }
+- .combat-pilot .quick-item-bar>button.quick-item b{font-size:clamp(10px,2.9vw,12px)}
++ .combat-pilot .quick-item-bar>button.quick-item>:first-child{transform:translate(-1px,-2px) scale(.75)}
++ .combat-pilot .quick-item-bar>button.quick-item b{font-size:clamp(10px,2.8vw,11px)}
+  .combat-pilot .has-quick-bar .quick-item-bar .quick-item-picker{left:50%}
+  .combat-pilot .combat-stage .combat-controls>button.exploration-joystick{
+-   width:min(30vw,144px);height:min(30vw,144px);min-width:0;min-height:0
++   width:min(29vw,144px);height:min(29vw,144px);min-width:0;min-height:0
+  }
+- .combat-pilot .combat-stage .combat-controls .combat-actions.power-dock{--arc-unit:min(.205vw,1px)}
++ .combat-pilot .combat-stage .combat-controls .combat-actions.power-dock{--arc-unit:min(.24vw,1.08px)}
+  .combat-pilot .combat-stage .power-dock .pet-status{
+    right:2px;bottom:calc(60dvh - 46px - env(safe-area-inset-bottom,0px));width:70px;height:70px
+  }
+@@ -176,3 +177,15 @@
+  .combat-pilot .combat-stage .combat-controls .player-market-controls{flex-direction:row-reverse}
+  .combat-pilot .combat-stage .player-market-controls button:nth-child(2){transform:none}
+ }
++
++/* Preserve the full power targets even when the painted icons scale down. */
++@media (orientation:portrait) and (max-width:374px){
++ .combat-pilot .power-dock .power-arc.power-arc>button[data-slot="1"]{right:46px}
++ .combat-pilot .power-dock .power-arc.power-arc>button[data-slot="2"]{bottom:46px}
++ .combat-pilot .power-dock .power-arc.power-arc>button:is([data-slot="2"],[data-slot="3"]){right:calc(96 * var(--arc-unit) + 4px)}
++ .combat-pilot .power-dock .power-arc.power-arc>button:is([data-slot="0"],[data-slot="1"]){bottom:calc(96 * var(--arc-unit) + 4px)}
++}
++@media (orientation:portrait) and (max-width:359px){
++ .combat-pilot .combat-stage .combat-item-tray.has-quick-bar{left:44.5%;--slot:35px}
++ .combat-pilot .combat-item-tray.has-quick-bar .quick-item-bar{grid-template-columns:repeat(2,var(--slot))}
++}
+diff --git a/client/src/game/entardecer/config.ts b/client/src/game/entardecer/config.ts
+index bb15b0f..bf116cb 100644
+--- a/client/src/game/entardecer/config.ts
++++ b/client/src/game/entardecer/config.ts
+@@ -1,155 +1,41 @@
+ /** All screen-space distances are fractions, time is in seconds, RGB is sRGB. */
+ export const profiles = {
+-  completo: { samples: 50, particles: 64, levels: 4, longEdge: 320, rayStep: 2, updateMs: 64 },
++  completo: { samples: 64, particles: 331, levels: 4, longEdge: 320, rayStep: 2, updateMs: 64 },
+   leve: { samples: 16, particles: 32, levels: 2, longEdge: 160, rayStep: 2, updateMs: 98 },
+ };
+ export type Quality = keyof typeof profiles;
+-export const switches = {
+-  bloom: 'Bloom',
+-  rays: 'Raios de sol',
+-  mist: 'Neblina',
+-  dust: 'Brilhos flutuantes',
+-  focus: 'Fundo suave',
+-  grade: 'Cor de filme',
+-  vignette: 'Vinheta',
+-  flare: 'Reflexos de lente',
+-  bokeh: 'Bokeh',
+-  shadows: 'Sombras dos personagens',
+-  camera: 'Zoom na transição',
+-};
+-export type Switch = keyof typeof switches;
++// Art direction is shared across devices; only the opt-out is a player preference.
+ export const DEFAULTS = {
+-  enabled: true,
+-  quality: 'completo' as Quality,
+-  bloom: true,
+-  rays: false,
+-  mist: true,
+-  dust: true,
+-  focus: true,
+-  grade: true,
+-  vignette: true,
+-  flare: true,
+-  bokeh: true,
+-  shadows: true,
+-  flarePower: .28, bokehPower: .32, shadowPower: .68,
+-  flareCount: 9, bokehCount: 4,
+-  flareOpacity: .21, bokehOpacity: .17,
+-  flareSize: 120, bokehSize: 120, altitude: 39, visibility: 1,
+-  camera: true,
+-  threshold: 0.8,
+-  bloomPower: 0.12,
+-  rayPower: 0.12,
+-  decay: 0.95,
+-  density: 0.9,
+-  sunX: .735,
+-  sunY: 0.015,
+-  fog: 0.05,
+-  blur: 2.5,
+-  warmth: 0.16,
+-  contrast: 0.96,
+-  saturation: 1.08,
+-  shade: '#10464B',
+-  light: '#FFDB91',
+-  corners: 0.20,
+-  zoom: 1.05,
+-  drift: 0.007,
+-  period: 14,
+-  particleSpeed: 1,
+-  exploration: .85,
+-  transition: 0.75,
+-  samples: profiles.completo.samples,
+-  particles: profiles.completo.particles,
++  enabled: true, quality: 'completo' as Quality,
++  bloom: true, rays: true, mist: false, dust: true, focus: true, grade: false,
++  vignette: true, flare: true, bokeh: true, camera: true,
++  exploration: 1, transition: 1,
++  flarePower: 1, bokehPower: 1, altitude: 37, visibility: 1,
++  flareCount: 15, bokehCount: 8, flareOpacity: .25, bokehOpacity: .25,
++  flareSize: 120, bokehSize: 120, threshold: 1, bloomPower: 1.5,
++  samples: profiles.completo.samples, rayPower: 1, decay: .8, density: 1,
++  sunX: .60, sunY: .015, fog: 0, blur: 6, particles: profiles.completo.particles,
++  particleSpeed: 2, warmth: .6, saturation: 1.4, contrast: 1.2, corners: .8,
++  zoom: 1.065, drift: .025, period: 32, light: '#FFFF00', shade: '#10464B',
+ };
+ export type Cinema = typeof DEFAULTS;
+-export const ranges = {
+-  exploration: ['Exploração', 0, 1, 0.01],
+-  transition: ['Transição', 0, 1, 0.01],
+-  flarePower: ['Intensidade dos reflexos', 0, 1, .01],
+-  bokehPower: ['Intensidade do bokeh', 0, 1, .01],
+-  shadowPower: ['Intensidade da sombra', 0, 1, .01],
+-  altitude: ['Altura do sol', 20, 78, 1],
+-  visibility: ['Sol visível', 0, 1, .01],
+-  flareCount: ['Quantidade de reflexos', 1, 16, 1],
+-  bokehCount: ['Quantidade de discos de bokeh', 1, 8, 1],
+-  flareOpacity: ['Opacidade dos reflexos', .05, .25, .01],
+-  bokehOpacity: ['Opacidade do bokeh', .05, .25, .01],
+-  flareSize: ['Tamanho dos reflexos', 10, 120, 1],
+-  bokehSize: ['Tamanho do bokeh', 30, 120, 1],
+-  threshold: ['Limiar de luz', 0, 1, 0.01],
+-  bloomPower: ['Brilho difuso', 0, 1.5, 0.01],
+-  samples: ['Amostras dos raios', 4, 64, 1],
+-  rayPower: ['Intensidade dos raios', 0, 1, 0.01],
+-  decay: ['Persistência', 0.8, 1, 0.01],
+-  density: ['Densidade', 0, 1, 0.01],
+-  sunX: ['Sol horizontal', 0, 1, 0.005],
+-  sunY: ['Sol vertical', -0.2, 0.35, 0.005],
+-  fog: ['Neblina', 0, 0.6, 0.01],
+-  blur: ['Desfoque', 0, 6, 0.1],
+-  particles: ['Partículas', 0, 360, 1],
+-  particleSpeed: ['Velocidade dos brilhos', 0, 2, 0.05],
+-  warmth: ['Tom dourado', 0, 0.6, 0.01],
+-  saturation: ['Saturação', 0.6, 1.4, 0.01],
+-  contrast: ['Contraste', 0.75, 1.2, 0.01],
+-  corners: ['Vinheta', 0, 0.8, 0.01],
+-  zoom: ['Zoom máximo', 1, 1.12, 0.005],
+-  drift: ['Deslocamento', 0, 0.025, 0.001],
+-  period: ['Ciclo em segundos', 4, 32, 1],
+-} as const;
+-export const palette = { light: 'Luzes e partículas', shade: 'Sombras' };
+-export function applyProfile(c: Cinema, quality: Quality): Cinema {
+-  const { samples, particles } = profiles[quality];
+-  return { ...c, quality, samples, particles };
+-}
+-export function sanitizeCinema(input: unknown, base: Cinema = DEFAULTS): Cinema {
+-  if (!input || typeof input !== 'object') return { ...base };
+-  const v = input as Record<string, unknown>;
+-  const c = v.quality === 'leve' || v.quality === 'completo' ? applyProfile(base, v.quality) : { ...base };
+-  for (const k of ['enabled', ...Object.keys(switches)] as ('enabled' | Switch)[])
+-    if (typeof v[k] === 'boolean') c[k] = v[k];
+-  for (const k of Object.keys(palette) as (keyof typeof palette)[])
+-    if (typeof v[k] === 'string' && /^#[a-f\d]{6}$/i.test(v[k])) c[k] = v[k];
+-  for (const k of Object.keys(ranges) as (keyof typeof ranges)[]) {
+-    const n = v[k],
+-      [, lo, hi, step] = ranges[k];
+-    if (typeof n === 'number' && Number.isFinite(n))
+-      c[k] = Math.min(hi, Math.max(lo, step === 1 ? Math.round(n) : n));
+-  }
+-  return c;
+-}
+-const LEGACY_KEY = 'lendarios:video:entardecer:v1';
+-const KEY = 'lendarios:video:entardecer:v2';
+ 
+-// The previous panel saved the entire profile even when only one slider changed.
+-// Adopt the new defaults for untouched fields and retain individual adjustments.
+-function previousCinema(value: unknown, fallback: Cinema): Cinema {
+-  const c = sanitizeCinema(value, fallback);
+-  if (!value || typeof value !== 'object') return c;
+-  const previous = {
+-    bloomPower: .8, rayPower: .3, flarePower: .68, bokehPower: .51, fog: .19,
+-    warmth: .24, corners: .35, transition: 1, particles: c.quality === 'leve' ? 60 : 180,
+-  };
+-  if (c.rayPower === previous.rayPower) c.rays = false;
+-  for (const field of Object.keys(previous) as (keyof typeof previous)[]) {
+-    if (c[field] === previous[field]) {
+-      c[field] = field === 'particles' ? profiles[c.quality].particles : DEFAULTS[field];
+-    }
+-  }
+-  return c;
+-}
+-export function loadCinema() {
+-  const mobile = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)')?.matches;
+-  const fallback = applyProfile(DEFAULTS, mobile ? 'leve' : 'completo');
++const KEY = 'lendarios:video:entardecer:v3';
++export function loadCinema(): Cinema {
++  // Keep legacy profiles intact for rollback. Never reapply hidden sliders.
+   try {
+-    const saved = localStorage.getItem(KEY);
+-    if (saved !== null) return sanitizeCinema(JSON.parse(saved), fallback);
+-    return previousCinema(JSON.parse(localStorage.getItem(LEGACY_KEY) ?? 'null'), fallback);
+-  } catch {
+-    return fallback;
+-  }
++    for (const key of [KEY, 'lendarios:video:entardecer:v2', 'lendarios:video:entardecer:v1']) {
++      const saved = localStorage.getItem(key);
++      if (!saved) continue;
++      const choice = JSON.parse(saved)?.enabled;
++      if (typeof choice === 'boolean') return { ...DEFAULTS, enabled: choice };
++    }
++  } catch { /* Private storage or invalid value: use the artwork preset. */ }
++  return { ...DEFAULTS };
+ }
+ export function saveCinema(c: Cinema) {
+   try {
+-    localStorage.setItem(KEY, JSON.stringify(c));
++    localStorage.setItem(KEY, JSON.stringify({ enabled: c.enabled }));
+     return true;
+   } catch {
+     return false;
+diff --git a/client/src/game/entardecer/entardecer.test.ts b/client/src/game/entardecer/entardecer.test.ts
+index adfb652..08c36ce 100644
+--- a/client/src/game/entardecer/entardecer.test.ts
++++ b/client/src/game/entardecer/entardecer.test.ts
+@@ -1,8 +1,9 @@
+ import { describe, it, expect, vi } from 'vitest';
+ import React from 'react';
+ import { renderToStaticMarkup } from 'react-dom/server';
+-import { DEFAULTS, loadCinema, saveCinema, applyProfile, sanitizeCinema, filmFrame, switches } from './config';
++import { DEFAULTS, loadCinema, saveCinema, filmFrame } from './config';
+ import { pyramid, scatter, plane, diffuse, highlight } from './light';
++import { bokehAt } from './lens';
+ import { EveningPass } from './renderer';
+ import GameLoadingScreen from '../../components/GameLoadingScreen';
+ import { CinemaControls } from '../../components/Entardecer';
+@@ -54,39 +55,45 @@ describe('Fim de tarde', () => {
+       [568, 320],
+       [1920, 1080],
+     ]) {
+-      expect(filmFrame(w, h, 7, DEFAULTS, false, false)).toEqual({ zoom: 1, dx: 0, dy: 0, bar: 0 });
+-      const f = filmFrame(w, h, 7, DEFAULTS, true, false);
+-      expect(f.zoom).toBeCloseTo(1.05);
+-      expect(filmFrame(w, h, 7, DEFAULTS, true, true).zoom).toBe(1);
++      expect(filmFrame(w, h, 16, DEFAULTS, false, false)).toEqual({ zoom: 1, dx: 0, dy: 0, bar: 0 });
++      const f = filmFrame(w, h, 16, DEFAULTS, true, false);
++      expect(f.zoom).toBeCloseTo(1.065);
++      expect(filmFrame(w, h, 16, DEFAULTS, true, true).zoom).toBe(1);
+       expect(f.bar).toBe(0);
+-      expect(filmFrame(w, h, 14, DEFAULTS, true, false).zoom).toBe(1);
++      expect(filmFrame(w, h, 32, DEFAULTS, true, false).zoom).toBe(1);
+ 
+     }
+   });
+-  it('valida preferências e preserva escolhas separadas', () => {
+-    const c = sanitizeCinema({
+-      quality: 'leve',
+-      bloom: false,
+-      threshold: 4,
+-      light: 'bogus',
+-      particles: -2,
+-      zoom: NaN,
+-    });
+-    expect(c).toMatchObject({
+-      samples: 16,
+-      bloom: false,
+-      threshold: 1,
+-      light: DEFAULTS.light,
+-      particles: 0,
+-      zoom: 1.05,
+-    });
+-    expect(applyProfile(c, 'completo')).toMatchObject({ particles: 64, samples: 50, bloom: false });
+-    const html = renderToStaticMarkup(React.createElement(CinemaControls, { value: c, change: () => {} }));
+-    for (const label of Object.values(switches)) expect(html).toContain(label);
++  it('offers only the opt-out and keeps the approved complete preset', () => {
++    const html = renderToStaticMarkup(React.createElement(CinemaControls, { value: DEFAULTS, change: () => {} }));
++    expect(html.match(/<input/g)).toHaveLength(1);
++    expect(html).toContain('type="checkbox"');
++    expect(html).toContain('Iluminação de fim de tarde');
++    expect(html).not.toMatch(/select|range|details|Sombras/);
++    expect(DEFAULTS).toMatchObject({ enabled:true, samples:64, particles:331, rays:true,
++      grade:false, mist:false, flareCount:15,bokehCount:8,threshold:1,blur:6,period:32 });
++  });
++  it('relocates discs only while invisible and staggers their fade', () => {
++    for(let i=0;i<8;i++) {
++      let last=bokehAt(i,0),moves=0,peak=0;
++      for(let frame=1;frame<1200;frame++) {
++        const next=bokehAt(i,frame/60);
++        if(Math.abs(next.alpha-last.alpha)>.025)throw Error('abrupt fade');
++        if(Math.hypot(next.u-last.u,next.v-last.v)>.01) {
++          expect(Math.max(next.alpha,last.alpha)).toBeLessThan(.001);
++          moves++;
++        }
++        peak=Math.max(peak,next.alpha);
++        last=next;
++      }
++      expect(moves).toBeGreaterThan(0);
++      expect(peak).toBeGreaterThan(.65);
++    }
+   });
+   it('usa a ilustração existente e preserva os estados de entrada e recuperação', () => {
+     const view = (props = {}) => renderToStaticMarkup(React.createElement(GameLoadingScreen, props));
+-    expect(view()).not.toContain('lr-room-film');
++    expect(view()).toContain('lr-room-film');
++    expect(view({cinema:{...DEFAULTS,enabled:false}})).not.toContain('lr-room-film');
+     const room = view({ sceneKey: 'room:30', cinema: DEFAULTS, progress: { loaded: 3, total: 4 } });
+     expect(room).toContain('lr-room-film');
+     expect(room).toContain('75%');
+@@ -105,22 +112,16 @@ describe('Fim de tarde', () => {
+   });
+ });
+ 
+-it('reduces untouched light settings on an existing profile and preserves manual changes',()=>{
+-  const values=new Map([['lendarios:video:entardecer:v1', JSON.stringify({
+-    quality:'leve',particles:60,rays:true,rayPower:.3,bloomPower:.8,transition:1,shadowPower:.42,flarePower:.2,
+-  })]]);
+-  const previous=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+-  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+-    getItem:(key:string)=>values.get(key)??null,
+-    setItem:(key:string,value:string)=>values.set(key,value),
+-  }});
++it('respects legacy opt-out, ignores obsolete sliders and preserves rollback',()=>{
++  const legacy='lendarios:video:entardecer:v2';
++  const old=JSON.stringify({enabled:false, quality:'leve', shadows:false, particles:0});
++  const values=new Map([[legacy,old]]);
++  vi.stubGlobal('localStorage',{getItem:(k:string)=>values.get(k)??null,setItem:(k:string,v:string)=>values.set(k,v)});
+   try{
+-    const c=loadCinema();
+-    expect(c).toMatchObject({rays:false,particles:32,shadowPower:.42,flarePower:.2,bloomPower:.12,transition:.75});
+-    expect(saveCinema({...c,rays:true,particles:41})).toBe(true);
+-    expect(loadCinema()).toMatchObject({rays:true,particles:41});
+-  }finally{
+-    if(previous)Object.defineProperty(globalThis,'localStorage',previous);
+-    else Reflect.deleteProperty(globalThis,'localStorage');
+-  }
++    expect(loadCinema()).toEqual({...DEFAULTS,enabled:false});
++    expect(saveCinema(DEFAULTS)).toBe(true);
++    expect(loadCinema()).toEqual(DEFAULTS);
++    expect(values.get(legacy)).toBe(old);
++    expect(values.get('lendarios:video:entardecer:v3')).toBe('{"enabled":true}');
++  }finally{vi.unstubAllGlobals();}
+ });
+diff --git a/client/src/game/entardecer/lens.ts b/client/src/game/entardecer/lens.ts
+index e884f3a..a43aa66 100644
+--- a/client/src/game/entardecer/lens.ts
++++ b/client/src/game/entardecer/lens.ts
+@@ -30,15 +30,29 @@ import {clamp} from './light';
+  [.69,42,1,1,.95],[1.33,10,2,0,.96],[.24,91,3,0,.67],[1.68,32,0,1,1],
+  [1.15,54,0,0,.72],[.78,13,2,0,.93],[1.87,20,1,0,.75],[.49,22,3,0,1],
+  [.58,35,0,1,.55],[1.46,17,2,0,.92],[.13,53,1,0,.65],[1.06,12,3,0,.82]];
+- const foreground=[
+- [.113,.72,120,0,.95],[.879,.268,106,2,.96],[.247,.863,93,1,.89],[.758,.763,119,3,.88],
+- [.13,.207,89,3,.84],[.943,.595,115,0,.94],[.353,.188,105,2,.90],[.6,.823,97,0,.8]];
++// Randomize once per lifetime. The two sides of each position change are fully transparent.
++function noise(key: number) {
++  const n = Math.sin(key * 127.1 + 311.7) * 43758.5453;
++  return n - Math.floor(n);
++}
++export function bokehAt(i: number, seconds: number) {
++  const progress = seconds / (5 + 6 * noise(i)) + noise(i + 17);
++  const cycle = Math.floor(progress), t = progress - cycle;
++  const key = cycle * 64 + i * 5;
++  const fade = smooth(t / .32) * smooth((.94 - t) / .36);
++  return {
++    u: .06 + .88 * noise(key + 1) + .022 * Math.sin(t * 3 + i),
++    v: .11 + .79 * noise(key + 2) - .06 * t,
++    size: .72 + .28 * noise(key + 3),
++    alpha: fade * (.75 + .25 * noise(key + 4)),
++  };
++}
+ 
+ export function drawLens(ctx: CanvasRenderingContext2D, c: Cinema, seconds: number, camera: number,
+-  visibility: number, heroX: number, heroY: number, loading: boolean) {
++  visibility: number, heroX: number, heroY: number, loading: boolean, sun: Pick<Cinema,'sunX'|'sunY'> = c) {
+  if(visibility<=0||(!c.flare&&!c.bokeh))return;
+  const {width:w,height:h}=ctx.canvas, unit=Math.min(w,h)/1080;
+- const sx=c.sunX*w, sy=c.sunY*h;
++ const sx=sun.sunX*w, sy=sun.sunY*h;
+  const lite=c.quality==='leve';
+  ctx.save();
+  ctx.globalCompositeOperation='lighter';
+@@ -63,10 +77,9 @@ export function drawLens(ctx: CanvasRenderingContext2D, c: Cinema, seconds: numb
+  if(c.bokeh&&c.bokehPower>0){
+    const n=lite?Math.min(c.bokehCount,2):c.bokehCount;
+    for(let i=0;i<n;i++){
+-     const [u,v,px,col,amount]=foreground[i],d=px*c.bokehSize/120;
+-     const x=(loading?1-u:u)*w+unit*(-camera*(.08+.34*d/120)+15*Math.sin(seconds*.19+3*i));
+-     const y=v*h+unit*11*Math.cos(.15*seconds+i*1.76);
+-     disc(x,y,d,col,2,(.05+(c.bokehOpacity-.05)*amount)*c.bokehPower);
++     const b = bokehAt(i,seconds);
++     const x = (loading ? 1-b.u : b.u)*w - unit*camera*(.08+.34*b.size);
++     disc(x,b.v*h,c.bokehSize*b.size,i%4,2,c.bokehOpacity*c.bokehPower*b.alpha);
+    }
+  }
+  ctx.restore()
+diff --git a/client/src/game/entardecer/renderer.ts b/client/src/game/entardecer/renderer.ts
+index 5a3b106..5bffadb 100644
+--- a/client/src/game/entardecer/renderer.ts
++++ b/client/src/game/entardecer/renderer.ts
+@@ -58,7 +58,10 @@ function buffers(w: number, h: number, c: Cinema) {
+   };
+ }
+ type Buffers = ReturnType<typeof buffers>;
+-function analyze(ctx: Context, b: Buffers, c: Cinema, day: number, loading: boolean) {
++function analyze(ctx: Context, b: Buffers, c: Cinema, day: number, loading: boolean, sun: Pick<Cinema,'sunX'|'sunY'>) {
++  // Subpixel steps keep the expensive canopy cache valid while the sun moves.
++  const sunX = Math.round(sun.sunX*1024)/1024, sunY = Math.round(sun.sunY*1024)/1024;
++  const bloom = c.bloom && c.threshold < 1;
+   const { source, wash, levels, occlusion, rays, shafts } = b,
+     { w, h } = occlusion;
+   source.drawImage(ctx.canvas, 0, 0, w, h);
+@@ -67,13 +70,13 @@ function analyze(ctx: Context, b: Buffers, c: Cinema, day: number, loading: bool
+   const hi = rgb(c.light),
+     lo = rgb(c.shade);
+   // Angular aperture is fixed relative to the light. Refresh only on rotation or a sun edit.
+-  if (c.rays && day > 0 && (b.sunX !== c.sunX || b.sunY !== c.sunY)) {
+-    b.sunX = c.sunX;
+-    b.sunY = c.sunY;
++  if (c.rays && day > 0 && (b.sunX !== sunX || b.sunY !== sunY)) {
++    b.sunX = sunX;
++    b.sunY = sunY;
+     for (let y = 0, i = 0; y < h; y++)
+       for (let x = 0; x < w; x++, i++) {
+-        const u = (x + 0.5 - c.sunX * w) / Math.max(w, h),
+-          v = (y + 0.5 - c.sunY * h) / Math.max(w, h);
++        const u = (x + 0.5 - sunX * w) / Math.max(w, h),
++          v = (y + 0.5 - sunY * h) / Math.max(w, h);
+         const theta = Math.atan2(u, v),
+           dist = Math.sqrt(u * u + v * v);
+         const gaps = Math.max(
+@@ -91,7 +94,7 @@ function analyze(ctx: Context, b: Buffers, c: Cinema, day: number, loading: bool
+     for (let x = 0; x < w; x++, i++) {
+       const j = i * 4,
+         L = (0.2126 * d[j] + 0.7152 * d[j + 1] + 0.0722 * d[j + 2]) / 255;
+-      if (c.bloom) levels[0].p[i] = highlight(L, c.threshold);
++      if (bloom) levels[0].p[i] = highlight(L, c.threshold);
+       if (c.rays && day > 0) {
+         occlusion.p[i] = (0.12 + 0.88 * clamp((L - 0.18) * 1.6)) * b.canopy.p[i];
+       }
+@@ -105,13 +108,13 @@ function analyze(ctx: Context, b: Buffers, c: Cinema, day: number, loading: bool
+       }
+     }
+   if (c.grade) wash.putImageData(frame, 0, 0);
+-  if (c.bloom) {
++  if (bloom) {
+     diffuse(levels);
+     const gold = [255, 178 + 0.3 * hi[1], 126 + 0.5 * hi[2]];
+     levels.forEach((p, i) => tint(b.bloom[i], p, gold));
+   }
+   if (c.rays && day > 0) {
+-    scatter(occlusion, rays, c.sunX, c.sunY, c.samples, c.density, c.decay);
++    scatter(occlusion, rays, sunX, sunY, c.samples, c.density, c.decay);
+     tint(shafts, rays, hi, 1.6);
+   }
+   b.settings = c;
+@@ -210,6 +213,8 @@ function distanceBlur(ctx: Context, b: Buffers, strength: number, c: Cinema, foc
+ }
+ export type Shot = {
+   time: number;
++  layer?: 'ground' | 'light';
++  sun?: Pick<Cinema,'sunX'|'sunY'>;
+   transition?: boolean;
+   night?: number;
+   reduced?: boolean;
+@@ -243,6 +248,9 @@ export class EveningPass {
+       if (!this.cache || this.cache.w !== w || this.cache.h !== h || this.cache.quality !== c.quality)
+         this.cache = buffers(w, h, c);
+       const b = this.cache;
++      if (shot.layer !== 'light' && c.focus && (movie || c.quality === 'completo'))
++        distanceBlur(ctx, b, k, c, shot.focusY ?? .46);
++      if (shot.layer === 'ground') return;
+       if (
+         (c.bloom || c.grade || c.rays) &&
+         (shot.refresh ||
+@@ -252,10 +260,10 @@ export class EveningPass {
+           now < b.last ||
+           now - b.last >= profiles[c.quality].updateMs)
+       ) {
+-        analyze(ctx, b, c, day, movie);
++        analyze(ctx, b, c, day, movie, shot.sun ?? c);
+         b.last = now;
+       }
+-      if (c.focus && (movie || c.quality === "completo")) distanceBlur(ctx, b, k, c, shot.focusY ?? 0.46);
++
+       if (c.grade) {
+         if (movie && 'filter' in ctx && (c.saturation !== 1 || c.contrast !== 1)) {
+           ctx.filter =
+@@ -278,7 +286,7 @@ export class EveningPass {
+         ctx.globalAlpha = 1;
+       }
+       ctx.globalCompositeOperation = 'screen';
+-      if (c.bloom) {
++      if (c.bloom && c.threshold < 1) {
+         ctx.globalAlpha = clamp((c.bloomPower * k) / b.levels.length);
+         for (const layer of b.bloom) ctx.drawImage(layer.canvas, 0, 0, w, h);
+         ctx.globalAlpha = 1;
+@@ -305,7 +313,7 @@ export class EveningPass {
+         );
+       }
+       ctx.globalCompositeOperation = 'source-over';
+-      drawLens(ctx,c,shot.reduced?0:now*.001,shot.reduced?0:shot.camera??0,day*k,shot.heroX??.5,shot.heroY??.55,movie);
++      drawLens(ctx,c,shot.reduced?0:now*.001,shot.reduced?0:shot.camera??0,day*k,shot.heroX??.5,shot.heroY??.55,movie,shot.sun);
+       if (c.vignette) {
+         ctx.save();
+         ctx.scale(w, h);
+diff --git a/client/src/game/explorationArenaView.ts b/client/src/game/explorationArenaView.ts
+index 08ecf65..c7232a6 100644
+--- a/client/src/game/explorationArenaView.ts
++++ b/client/src/game/explorationArenaView.ts
+@@ -1,3 +1,8 @@
++import type {EveningPass} from './entardecer/renderer';
++import type {Cinema} from './entardecer/config';
++import {drawCreatureShade} from './explorationVillageShadows';
++import {sunProjection} from './sunProjection';
++export type ArenaLighting = {pass:EveningPass; settings:Cinema};
+ import {drawArenaLake,paintArenaTerrain} from './arenaTerrain';
+ import {drawClareira,drawShieldContact} from './clareira';
+ import {arenaMageTargetValid} from './explorationArena';
+@@ -227,13 +232,23 @@ function partyLabelHalf(ctx:CanvasRenderingContext2D,name:string){
+  return half;
+ }
+ 
+-export function drawArena(ctx:CanvasRenderingContext2D,w:number,h:number,s:CombatState,run:ArenaRun,reduced=false,zoom=ARENA_DEFAULT_ZOOM,overview=false,party?:{name:string;others:readonly ArenaViewFighter[]},offset?:ArenaPoint,spellAim?:ArenaSpellAim|null){
++export function drawArena(ctx:CanvasRenderingContext2D,w:number,h:number,s:CombatState,run:ArenaRun,reduced=false,zoom=ARENA_DEFAULT_ZOOM,overview=false,party?:{name:string;others:readonly ArenaViewFighter[]},offset?:ArenaPoint,spellAim?:ArenaSpellAim|null,lighting?:ArenaLighting){
+  const v=arenaCamera(w,h,run,zoom,overview,offset),t=v.tile,cx=v.left,cy=v.top;
+  const im=asset(ARENA_ART);
+  const terrain=drawGround(ctx,w,h,cx,cy,Math.max(80,t*5),im,28*ARENA_SCALE*t);
+  const outside=(p:ArenaPoint,pad:number)=>p.x < -pad || p.x>w+pad || p.y < -pad || p.y>h+pad;
+  const at=(x:number,y:number)=>({x:cx+x*t,y:cy+y*t});
+  if(!terrain&&im?.complete&&im.naturalWidth)drawArenaLake(ctx,im,ARENA_RECTS.lake,cx,cy,28*ARENA_SCALE*t);
++ // Use the local outdoor clock for every participant, including spectators.
++ const sun=sunProjection(s);
++ const illuminate=(layer:'ground'|'light')=>{
++  if(!lighting?.settings.enabled||overview||!sun.visibility)return;
++  const hero=at(run.player.x,run.player.y);
++  lighting.pass.paint(ctx,lighting.settings,{layer,sun,time:run.time,reduced,night:1-sun.visibility,
++   strength:sun.visibility,heroX:hero.x/w,heroY:(hero.y-.55*t)/h,focusY:(hero.y-1.65*t)/h,
++   camera:115*Math.sin(-cx/(Math.max(1,t)*7))});
++ };
++ illuminate('ground');
+  // The ward marks the same limit used by player movement.
+  if(run.entered&&run.status==='fighting'){
+   ctx.save();
+@@ -358,6 +373,8 @@ export function drawArena(ctx:CanvasRenderingContext2D,w:number,h:number,s:Comba
+  const flight=bird?birdFlightPose(run.time,reduced,{
+   windupUntil:e.windupUntil,impactUntil:e.impactUntil,impactDuration:300,phaseOffset:d.name.length*19,
+  }):undefined;
++ if(!overview&&(d.hopperStyle!==undefined||isTemperateFauna(d)||run.originRoom>=40))
++  drawCreatureShade(ctx,p.x,p.y,t*(d.width??1),sun,bird);
+  if(d.hopperStyle!==undefined){
+   const above=drawLumigota(ctx,d.hopperStyle,{...e,id:d.id,generation:0,respawnAt:0,facesLeft:facing.x<0,
+    winterMovingUntil:e.walking?run.time+1:0,tideAttackUntil:e.impactUntil},p,t,run.time,run.time,reduced,overview,
+@@ -407,6 +424,7 @@ export function drawArena(ctx:CanvasRenderingContext2D,w:number,h:number,s:Comba
+   drawOakHeal(ctx,at(f.x,f.y),t,(f.until-hero.run.time)/1100,reduced);
+  }
+  // The followed hero has priority when the party is shoulder to shoulder on the bridge.
++ illuminate('light');
+  if(party && !overview){
+   ctx.save();ctx.font='600 12px sans-serif';ctx.textBaseline='middle';ctx.textAlign='center';
+   ctx.lineWidth=3;ctx.lineJoin='round';ctx.strokeStyle='#0c211a';
+diff --git a/client/src/game/explorationCombatView.ts b/client/src/game/explorationCombatView.ts
+index 83a59ba..2c069a8 100644
+--- a/client/src/game/explorationCombatView.ts
++++ b/client/src/game/explorationCombatView.ts
+@@ -24,7 +24,7 @@ import {drawWinterHostile,drawWinterRuins,drawWinterTelegraph} from './explorati
+ import {usesCastleGround} from './explorationNascentesLayout';
+ import {FROST_ROOM_INDEX,WINTER_OUTCROPS} from './explorationFrostRoom';
+ import {journeyEnemyActive} from './explorationFirstJourney';
+-import {drawArenaHostShadow, drawBridgeCastShadow, drawLowSceneryShadow, drawSoftContactShadow, drawVillageCastShadow, drawVillageHouseShadow, drawVillageMarketShadow, villageShadowLight} from './explorationVillageShadows';
++import {drawCreatureShade,drawArenaHostShadow, drawBridgeCastShadow, drawLowSceneryShadow, drawSoftContactShadow, drawVillageCastShadow, drawVillageHouseShadow, drawVillageMarketShadow} from './explorationVillageShadows';
+ import {treeSpecies} from './explorationTreeSpecies';
+ import {MAGE_SPELLS,type MageSpell} from './explorationMageSpells';
+ import {drawCaptureFlight} from './explorationCaptureFlight';
+@@ -111,7 +111,7 @@ function drawLevelLight(ctx:CanvasRenderingContext2D,tone:'blue'|'gold',p:Combat
+ }
+ 
+ export function drawCombatPilot(ctx: CanvasRenderingContext2D, width: number, height: number, state: CombatState,
+-  pet: HTMLImageElement, atlas: HTMLImageElement, background: HTMLImageElement, zoom: number, overview: boolean, reducedMotion: boolean, enemiesAtlas?: HTMLImageElement, propsAtlas?: HTMLImageElement, itemArt?:Partial<Record<keyof typeof COMBAT_ITEMS,HTMLImageElement>>&Partial<Record<'perola'|'escama',HTMLImageElement>>,gardenAtlas?:HTMLImageElement,shelterAtlas?:HTMLImageElement,portalAtlas?:HTMLImageElement,bridgeAtlas?:HTMLImageElement,keyAtlas?:HTMLImageElement,mobsAtlas?:HTMLImageElement,rareAtlas?:HTMLImageElement,riverMobs?:HTMLImageElement,riverProps?:HTMLImageElement,riverPortal?:HTMLImageElement,waterTexture?:HTMLImageElement,autumnMobs?:HTMLImageElement,powerArt?:HTMLImageElement,chapter4Stone?:HTMLImageElement,chapter4Cliff?:HTMLImageElement,chapter4Soil?:HTMLImageElement,baseEditing=false,cameraOffset?:CameraOffset,remoteActors:readonly RemoteActor[]=[],hostileInteraction?:HostileInteraction,sharedClock=state.time,npcBattle?:VillageNpcBattle,mageAim?:{kind:MageSpell;target?:CombatPoint}|null,backdrop?:(view:{left:number;top:number;tile:number})=>void) {
++  pet: HTMLImageElement, atlas: HTMLImageElement, background: HTMLImageElement, zoom: number, overview: boolean, reducedMotion: boolean, enemiesAtlas?: HTMLImageElement, propsAtlas?: HTMLImageElement, itemArt?:Partial<Record<keyof typeof COMBAT_ITEMS,HTMLImageElement>>&Partial<Record<'perola'|'escama',HTMLImageElement>>,gardenAtlas?:HTMLImageElement,shelterAtlas?:HTMLImageElement,portalAtlas?:HTMLImageElement,bridgeAtlas?:HTMLImageElement,keyAtlas?:HTMLImageElement,mobsAtlas?:HTMLImageElement,rareAtlas?:HTMLImageElement,riverMobs?:HTMLImageElement,riverProps?:HTMLImageElement,riverPortal?:HTMLImageElement,waterTexture?:HTMLImageElement,autumnMobs?:HTMLImageElement,powerArt?:HTMLImageElement,chapter4Stone?:HTMLImageElement,chapter4Cliff?:HTMLImageElement,chapter4Soil?:HTMLImageElement,baseEditing=false,cameraOffset?:CameraOffset,remoteActors:readonly RemoteActor[]=[],hostileInteraction?:HostileInteraction,sharedClock=state.time,npcBattle?:VillageNpcBattle,mageAim?:{kind:MageSpell;target?:CombatPoint}|null,backdrop?:(view:{left:number;top:number;tile:number},layer:'ground'|'light')=>void) {
+   if(hostileInteraction)hostileInteraction.regions.length=0;
+   if(state.castle?.active){drawCastleWorld(ctx,width,height,state,pet,atlas,zoom,overview,reducedMotion,powerArt,cameraOffset);return;}
+   if(state.village?.duel)state={...state,player:state.village.duel.player};
+@@ -138,6 +138,7 @@ export function drawCombatPilot(ctx: CanvasRenderingContext2D, width: number, he
+   trace('trailsMs');
+   const viewBounds = {left:-v.left/t,top:-v.top/t,width:width/t,height:height/t};
+   const scenery=room.index>=30?[]:[...room.scenery,...explorationGroves(viewBounds,room.index)].filter(p=>!scenicDiamondNode(room.index,p)&&!campaignWaterBlocks(p,.4,room));
++  const light = sunProjection(state);
+   const upperTrees=room.index>=30?nascentesTrees(viewBounds,room.index):[];
+   function drawShelter(g: CanvasRenderingContext2D, x: number, y: number, tile: number) {
+     if (!shelterAtlas?.complete || !shelterAtlas.naturalWidth) return;
+@@ -153,9 +154,6 @@ export function drawCombatPilot(ctx: CanvasRenderingContext2D, width: number, he
+   const nodes=resourceNodes(room.index), base=baseLayout(state), layout=villageLayout(room.index);
+   const baseBuildings=BASE_BUILDINGS.filter(k=>k!=='home'&&baseVisible(state,k));
+   if(!overview&&!baseEditing){
+-    const sky = sunProjection(state);
+-    const ambient = villageShadowLight(state.village?.dayClock ?? state.village?.clock);
+-    const light = {...ambient,x:sky.x,y:sky.y,alpha:Math.min(ambient.alpha,sky.visibility*.4)};
+     const visibleShadow = (p: CombatPoint) => p.x>=-t*7 && p.x<=width+t*7 && p.y>=-t*4 && p.y<=height+t*6;
+     // On a plateau, project only onto that floor. Ground shadows stop at its edge.
+     const floors = room.index>=30 && typeof Path2D!=='undefined' ? nascentesGeometry(room.index).map(g=>g.floor) : [];
+@@ -214,7 +212,7 @@ export function drawCombatPilot(ctx: CanvasRenderingContext2D, width: number, he
+       }
+     }
+     for (const rock of outcrops) {
+-      const p=point(rock);if(visibleShadow(p))onFloor(rock,()=>drawSoftContactShadow(ctx,p.x,p.y,rock.width*t*.44,rock.width*t*.13,light.contact));
++      lowShadow(rock,rock.width,rock.width*.8);
+     }
+     for (const building of baseBuildings) {
+       const size=BASE_BUILDING_SIZE[building];
+@@ -272,8 +270,8 @@ export function drawCombatPilot(ctx: CanvasRenderingContext2D, width: number, he
+     ctx.fillStyle=i<state.switchStep?'#caf1a0':'#fff2bd';ctx.font=`600 ${Math.max(12,t*.2)}px sans-serif`;ctx.textAlign='center';ctx.fillText(i<state.switchStep?'✓':String(i+1),p.x,p.y-t*.35);
+   }
+   trace('objectivesMs');
+-  // Render light underneath loot, enemies, heroes, warnings and controls.
+-  if(!overview&&!baseEditing)backdrop?.(v);
++  // Only the distant ground is softened; never blur warnings or characters.
++  if(!overview&&!baseEditing)backdrop?.(v,'ground');
+   const pickupMargin=Math.max(pickupTile,t);
+   const pickupInView=(p:CombatPoint)=>p.x>=-pickupMargin&&p.x<=width+pickupMargin&&
+     p.y>=-pickupMargin&&p.y<=height+pickupMargin*2;
+@@ -445,6 +443,7 @@ export function drawCombatPilot(ctx: CanvasRenderingContext2D, width: number, he
+         return;
+       }
+       if(def.hopperStyle!==undefined){
++        if(!fallen&&!overview)drawCreatureShade(ctx,p.x,p.y,t*(def.width??.85),light);
+         const above=drawLumigota(ctx,def.hopperStyle,enemy,p,t,state.time,sharedClock,reducedMotion,overview,(def.width??.85)/.85,Math.hypot(state.player.x-enemy.x,state.player.y-enemy.y)<2.8);
+         if(!fallen)drawHostileVitals(def,enemy,p,!overview&&!baseEditing,above,Boolean(entity.roadside));
+         return;
+@@ -460,6 +459,7 @@ export function drawCombatPilot(ctx: CanvasRenderingContext2D, width: number, he
+           const target=point(dive.target),progress=flight.diveProgress;
+           position={x:p.x+(target.x-p.x)*progress,y:p.y+(target.y-p.y)*progress};
+         }
++        if(!fallen&&!overview)drawCreatureShade(ctx,position.x,position.y,t*(def.width??1),light,!!flight);
+         let above:number;
+         if(isTemperateFauna(def)){
+           const size=def.width??1;
+@@ -576,6 +576,7 @@ export function drawCombatPilot(ctx: CanvasRenderingContext2D, width: number, he
+     const flying=isFlyingPet(def);
+     const motion=reducedMotion&&!flying?'idle':attacking?'attack':moving||flying?'walk':'idle';
+     const facing=remote?.facing??(following?state.petFacing??state.facing:{x:Math.sin(state.time/900),y:1});
++    if(!overview&&!baseEditing)drawCreatureShade(ctx,position.x,position.y,t*(def.enemy.width??.78),light,flying);
+     if(following&&petGlow)drawPetAura(ctx,petGlow,reducedMotion);
+     drawCompanion(ctx,def,position,t,state.time,motion,facing,following?state.petTravel:undefined,false,reducedMotion,following?state.petAttackUntil:undefined);
+   };
+@@ -618,6 +619,7 @@ export function drawCombatPilot(ctx: CanvasRenderingContext2D, width: number, he
+   trace('entitiesMs');
+   if(!overview&&!baseEditing){
+     drawExplorationDaylight(ctx,width,height,state,v,lanterns,citizens);
++    backdrop?.(v,'light');
+     trace('daylightMs');
+     drawFocusedResource(ctx,state,point,t,width,height);
+     if(petGlow)drawPetStars(ctx,petGlow,reducedMotion,width,height);
+diff --git a/client/src/game/explorationMeleePresentation.test.ts b/client/src/game/explorationMeleePresentation.test.ts
+index 699a27c..366ed1a 100644
+--- a/client/src/game/explorationMeleePresentation.test.ts
++++ b/client/src/game/explorationMeleePresentation.test.ts
+@@ -1,4 +1,7 @@
+ import {beforeEach,expect,it,vi} from 'vitest';
++import {EveningPass} from './entardecer/renderer';
++import {DEFAULTS} from './entardecer/config';
++import {DAY_PHASE_MS} from './explorationDayCycle';
+ import {arenaCamera,drawArena} from './explorationArenaView';
+ import {createArena,stepArena} from './explorationArena';
+ import {drawCombatAtmosphere} from './explorationCombatAtmosphere';
+@@ -41,7 +44,14 @@ it('keeps the lunge and trail west while Lyra turns east during a sword attack',
+  const contact=stepCombat(turned,{dx:0},50);
+  expect(contact.facing).toEqual({x:1,y:0});
+  const {ctx}=canvas();
+- drawCombatPilot(ctx,width,height,contact,unloaded,unloaded,unloaded,1,false,false);
++ const layer=vi.fn();
++ const frame:Parameters<typeof drawCombatPilot>=[ctx,width,height,contact,unloaded,unloaded,unloaded,1,false,false];
++ frame[36]=layer;
++ drawCombatPilot(...frame);
++ expect(layer.mock.calls.map(([,name])=>name)).toEqual(['ground','light']);
++ const heroOrder=vi.mocked(drawExplorationLegend).mock.invocationCallOrder[0];
++ expect(layer.mock.invocationCallOrder[0]).toBeLessThan(heroOrder);
++ expect(layer.mock.invocationCallOrder[1]).toBeGreaterThan(heroOrder);
+ 
+  const tile=combatView(width,height,contact.player).tile;
+  const [, ,x]=vi.mocked(drawExplorationLegend).mock.calls[0];
+@@ -59,7 +69,12 @@ it('keeps the Arena trail west while Lyra turns east during a sword attack',()=>
+  const turned=stepArena(attack,game,{dx:1,dy:0},50);
+  expect(turned.facing).toEqual({x:1,y:0});
+  const {ctx,calls}=canvas();
+- drawArena(ctx,width,height,game,turned);
++ const pass=new EveningPass();
++ const paint=vi.spyOn(pass,'paint').mockImplementation(()=>{});
++ game.village!.dayClock=DAY_PHASE_MS*1.5;
++ drawArena(ctx,width,height,game,turned,false,undefined,false,undefined,undefined,null,{pass,settings:DEFAULTS});
++ expect(paint.mock.calls.map(([, ,frame])=>frame.layer)).toEqual(['ground','light']);
++ expect(paint.mock.invocationCallOrder[1]).toBeGreaterThan(vi.mocked(drawExplorationLegend).mock.invocationCallOrder[0]);
+ 
+  const tile=arenaCamera(width,height,turned).tile;
+  expect(calls.translate.mock.calls[0][0]).toBeCloseTo(width/2-tile*.35);
+diff --git a/client/src/game/explorationTerrainLayers.test.ts b/client/src/game/explorationTerrainLayers.test.ts
+index 9188066..08f99db 100644
+--- a/client/src/game/explorationTerrainLayers.test.ts
++++ b/client/src/game/explorationTerrainLayers.test.ts
+@@ -10,10 +10,18 @@ vi.mock('./biomeCompositionView', async importOriginal => ({ ...await importOrig
+ it.each(EXPLORATION_ROOMS.filter(room => room.index < 30))('room $index: paints ground trails before lakes and shoreline scenery', room => {
+   vi.mocked(drawExplorationTrails).mockClear();
+   vi.mocked(drawBiomeWater).mockClear();
+-  const ctx = new Proxy({ measureText: () => ({width:40}), createRadialGradient: () => ({addColorStop: () => {}}), createLinearGradient: () => ({addColorStop: () => {}}) }, {get: (o,k) => k in o ? o[k as keyof typeof o] : () => {}}) as unknown as CanvasRenderingContext2D;
++  const clip = vi.fn();
++  const ctx = new Proxy({ clip, measureText: () => ({width:40}), createRadialGradient: () => ({addColorStop: () => {}}), createLinearGradient: () => ({addColorStop: () => {}}) }, {get: (o,k) => k in o ? o[k as keyof typeof o] : () => {}}) as unknown as CanvasRenderingContext2D;
+   const unloaded = {complete:false,naturalWidth:0} as HTMLImageElement;
+   drawCombatPilot(ctx, 844, 390, createCombatState(room.index, 42), unloaded, unloaded, unloaded, 1, false, true);
+-  expect(drawExplorationTrails).toHaveBeenCalledOnce();
++  const islands = room.composition?.regions.filter(r=>r.dry?.length).length ?? 0;
++  const trails = vi.mocked(drawExplorationTrails).mock.invocationCallOrder;
++  expect(trails).toHaveLength(1 + islands);
++  // Only clipped paths on dry islands may be restored over the lake.
++  for (const order of trails.slice(1)) {
++    const water = vi.mocked(drawBiomeWater).mock.invocationCallOrder[0];
++    expect(clip.mock.invocationCallOrder.some(n=>n>water && n<order)).toBe(true);
++  }
+   expect(drawBiomeWater).toHaveBeenCalledOnce();
+   expect(vi.mocked(drawExplorationTrails).mock.invocationCallOrder[0]).toBeLessThan(vi.mocked(drawBiomeWater).mock.invocationCallOrder[0]);
+ });
+diff --git a/client/src/game/explorationVillageShadows.test.ts b/client/src/game/explorationVillageShadows.test.ts
+index dc2a8d7..1e523dd 100644
+--- a/client/src/game/explorationVillageShadows.test.ts
++++ b/client/src/game/explorationVillageShadows.test.ts
+@@ -2,15 +2,20 @@ import {expect, it} from 'vitest';
+ import {DAY_PHASE_MS} from './explorationDayCycle';
+ import {villageShadowLight} from './explorationVillageShadows';
+ 
+-it('keeps the shadow opposite the painted light and shortens it at noon', () => {
++it('tracks the sun from left to right and shortens it at noon', () => {
+   const morning = villageShadowLight(DAY_PHASE_MS * .45);
+   const noon = villageShadowLight(DAY_PHASE_MS);
+   const afternoon = villageShadowLight(DAY_PHASE_MS * 1.55);
+   for (const light of [morning, noon, afternoon]) {
+-    expect(light.x).toBeGreaterThan(0);
+     expect(light.y).toBeGreaterThan(0);
+-    expect(light.x / light.y).toBeCloseTo(morning.x / morning.y);
++    expect(light.alpha).toBeCloseTo(.28);
+   }
++  expect(morning.x).toBeGreaterThan(0);
++  expect(noon.x).toBeCloseTo(0);
++  expect(afternoon.x).toBeLessThan(0);
++  expect(morning.sunX).toBeLessThan(noon.sunX);
++  expect(afternoon.sunX).toBeGreaterThan(noon.sunX);
++  expect(villageShadowLight(DAY_PHASE_MS * 1.5).sunX).toBeCloseTo(.6);
+   expect(noon.y).toBeLessThan(morning.y);
+   expect(noon.y).toBeLessThan(afternoon.y);
+ });
+@@ -18,7 +23,7 @@ it('keeps the shadow opposite the painted light and shortens it at noon', () =>
+ it('fades solar shadows out at dusk and back in at dawn', () => {
+   const lateAfternoon = villageShadowLight(DAY_PHASE_MS * 1.9999);
+   const night = villageShadowLight(DAY_PHASE_MS * 2.5);
+-  const earlyMorning = villageShadowLight(DAY_PHASE_MS * 3.0001);
++  const earlyMorning = villageShadowLight(DAY_PHASE_MS * 3.000001);
+   expect(lateAfternoon.alpha).toBeLessThan(.005);
+   expect(night.alpha).toBe(0);
+   expect(night.contact).toBeGreaterThan(0);
+diff --git a/client/src/game/explorationVillageShadows.ts b/client/src/game/explorationVillageShadows.ts
+index 4114ee7..785a690 100644
+--- a/client/src/game/explorationVillageShadows.ts
++++ b/client/src/game/explorationVillageShadows.ts
+@@ -1,5 +1,4 @@
+-import {explorationDay} from './explorationDayCycle';
+-
++import { sunlight } from './sunProjection';
+ const MASK_TILE = 28;
+ const ANCHOR_X = 96;
+ const ANCHOR_Y = 160;
+@@ -8,22 +7,7 @@ const MASK_HEIGHT = 168;
+ const masks = new Map<string, {canvas: HTMLCanvasElement; groundY: number}>();
+ const retryAfter = new Map<string, number>();
+ 
+-export function villageShadowLight(clock: number | undefined) {
+-  const {phase, fraction} = explorationDay(clock);
+-  const solarTime = phase === 'morning' ? fraction / 2 : (1 + fraction) / 2;
+-  const sun = Math.sin(Math.PI * solarTime);
+-  const dawn = Math.min(1, fraction * 12);
+-  const dusk = Math.min(1, (1 - fraction) * 12);
+-  const visibility = phase === 'night' ? 0 : phase === 'morning' ? dawn : dusk;
+-  // The outdoor sprites are painted with light from the upper left.
+-  const length = .48 + .60 * (1 - sun);
+-  return {
+-    x: .86 * length,
+-    y: .50 * length,
+-    alpha: visibility * (.26 + .10 * (1 - sun)),
+-    contact: phase === 'night' ? .19 : .24,
+-  };
+-}
++export const villageShadowLight = sunlight;
+ 
+ type Light = ReturnType<typeof villageShadowLight>;
+ type PaintMask = (ctx: CanvasRenderingContext2D, x: number, y: number, tile: number) => void;
+@@ -251,6 +235,13 @@ export function drawSoftContactShadow(ctx: CanvasRenderingContext2D,x: number,y:
+   ctx.restore();
+ }
+ 
++// For moving fauna, keep the soft projection on the ground even during a dive.
++export function drawCreatureShade(ctx:CanvasRenderingContext2D,x:number,y:number,size:number,light:Light,flying=false) {
++  if (!light.alpha) return;
++  const reach = size * (flying ? .78 : .42);
++  drawSoftContactShadow(ctx,x+light.x*reach,y+light.y*reach,size*.37,size*.20,light.alpha);
++}
++
+ export function drawLowSceneryShadow(ctx: CanvasRenderingContext2D, x: number, y: number,
+   width: number, height: number, light: Light) {
+   if (light.alpha > 0) {
+diff --git a/client/src/game/explorationVillageView.ts b/client/src/game/explorationVillageView.ts
+index 659bf2d..0d32ae8 100644
+--- a/client/src/game/explorationVillageView.ts
++++ b/client/src/game/explorationVillageView.ts
+@@ -1,3 +1,4 @@
++import {drawLegendShadow} from './legendShadow';
+ import {humanActionMotion,humanHarvestFrame} from './explorationHumanAction';
+ import {FROST_HOMES,FROST_ROOM_INDEX,isWinterRoom,WINTER_HERBS} from './explorationFrostRoom';
+ import {VILLAGE_GATHER_MS,isVillageCollector,collectorResource} from './explorationCollectors';
+@@ -176,10 +177,15 @@ export function drawVillageCitizen(ctx:CanvasRenderingContext2D,state:CombatStat
+  if((c.task==='inbound'||c.task==='return')&&distance<.85)ctx.globalAlpha=Math.max(.1,distance/.85);
+  if(usingTool&&behind)paintTool();
+  if(showWater&&behind)paintWater();
+- ctx.save();ctx.translate(x,y);
+- if(pose)drawVillageMotionPose(ctx,pose,height);
+- else drawLegacyCitizen(ctx,def,legacyDirection(facing),height,detail&&npcAttacking?[0,0,1,2][frame]:undefined);
+- ctx.restore();
++ const body=(target:CanvasRenderingContext2D)=>{
++  target.save();target.translate(x,y);
++  if(pose)drawVillageMotionPose(target,pose,height);
++  else drawLegacyCitizen(target,def,legacyDirection(facing),height,detail&&npcAttacking?[0,0,1,2][frame]:undefined);
++  target.restore();
++ };
++ if(detail&&pose)drawLegendShadow(ctx,state,x,y,tile,
++  `citizen:${id}:${pose.atlas.src}:${pose.frame}:${direction.row}:${direction.mirror}`,body);
++ body(ctx);
+  if(detail&&explorationDay(village.dayClock??clock).phase==='night'&&nightVillager(def)){
+   const lantern=image('/forest-adventure/village/lantern-v1.webp');
+   if(lantern?.complete&&lantern.naturalWidth){const size=tile*.36;ctx.drawImage(lantern,x+tile*.13,y-tile*.65+(walking&&!reduced?Math.sin(phase*Math.PI*2)*tile*.025:0),size,size);}
+diff --git a/client/src/game/explorationWorkshopView.ts b/client/src/game/explorationWorkshopView.ts
+index 2c5e207..52bb66c 100644
+--- a/client/src/game/explorationWorkshopView.ts
++++ b/client/src/game/explorationWorkshopView.ts
+@@ -1,6 +1,6 @@
+ import { harvestEquipmentOrientation } from './explorationHumanAction';
+ import {isWinterRoom,WINTER_BUSHES} from './explorationFrostRoom';
+-import {drawSoftContactShadow,villageShadowLight} from './explorationVillageShadows';
++import {drawLowSceneryShadow,villageShadowLight} from './explorationVillageShadows';
+ import {legendKit,signatureActive,signatureArt,type KitLegend} from './explorationLegendKits';
+ import {layoutProductionPanels} from './explorationProductionPanels';
+ import {baseArtRect} from './explorationBaseArt';
+@@ -19,8 +19,8 @@ function image(src:string){let im=images.get(src);if(!im&&typeof Image!=='undefi
+ function sprite(ctx:CanvasRenderingContext2D,src:string,col:number,row:number,cols:number,rows:number,x:number,y:number,size:number,filter='none'){const im=image(src);if(!im?.complete||!im.naturalWidth)return;const cw=im.naturalWidth/cols,ch=im.naturalHeight/rows,rect=src===BASE_ATLAS?baseArtRect(col,row*10):[cw*col,ch*row,cw,ch];const crop=explorationColorCrop(im,rect,filter);if(crop)ctx.drawImage(crop,0,0,crop.naturalWidth,crop.naturalHeight,x-size/2,y-size,size,size);else ctx.drawImage(im,rect[0],rect[1],rect[2],rect[3],x-size/2,y-size,size,size);}
+ export function drawResource(ctx:CanvasRenderingContext2D,s:CombatState,n:ResourceNode,x:number,y:number,tile:number,showLabel=true){const r=resourceState(s.workshop,n.id,Date.now(),resourceCapacity(n));if(n.kind!=='tree'&&!n.bush){
+  const size=tile*1.05,diamond=n.material==='diamond'&&r.remaining;
+- const alpha=villageShadowLight(s.village?.dayClock??s.village?.clock).contact;
+- drawSoftContactShadow(ctx,x,y+(diamond?-.02:-.10)*size,diamond?tile*.54:size*.40,size*.13,alpha+.08);
++ const light=villageShadowLight(s.village?.dayClock??s.village?.clock);
++ drawLowSceneryShadow(ctx,x,y+(diamond?-.02:-.10)*size,diamond?tile*1.2:size*.88,r.remaining?size:size*.22,light);
+  }if(n.bush){const im=image(isWinterRoom(s.roomIndex)?WINTER_BUSHES:'/forest-adventure/arena/survival-atlas-v1.png');if(im?.complete&&im.naturalWidth){ctx.save();if(!r.remaining)ctx.filter='grayscale(1) brightness(.65)';const w=tile*1.3,h=w*400/390;ctx.drawImage(im,0,190,390,400,x-w/2,y-h*.9,w,h);ctx.restore();}}else if(n.material==='diamond'&&r.remaining){const im=image('/forest-adventure/river-props-v1.webp');if(im?.complete&&im.naturalWidth){const sw=im.naturalWidth/3,sh=im.naturalHeight/2,scale=Math.min(tile*(n.artWidth??1.65)/sw,tile*(n.artHeight??1.65)/sh),w=sw*scale,h=sh*scale;ctx.drawImage(im,0,0,sw,sh,x-w/2,y-h*.88,w,h);}}else if(n.kind==='tree'&&r.remaining){drawBiomeTree(ctx,s.roomIndex,{...n,width:1.7,variant:s.roomIndex%3},x,y,tile);}else sprite(ctx,'/forest-adventure/items/harvesting-atlas-v1.webp',n.kind==='tree'?2:n.kind==='stone'?(r.remaining?3:1):n.kind==='copperOre'?(r.remaining?0:1):(r.remaining?2:3),n.kind==='tree'||n.kind==='stone'&&r.remaining?0:1,4,2,x,y,tile*(n.kind==='tree'?.8:1.05),n.material==='goldOre'?'sepia(.8) saturate(1.5)':'none');if(showLabel)drawResourceLabel(ctx,s,n,x,y,tile);}
+ export function drawResourceLabel(ctx:CanvasRenderingContext2D,s:CombatState,n:ResourceNode,x:number,y:number,tile:number){const now=Date.now(),r=resourceState(s.workshop,n.id,now,resourceCapacity(n));if(Math.hypot(s.player.x-n.x,s.player.y-n.y)>=2)return;ctx.save();ctx.font=`600 ${Math.max(11,tile*.15)}px sans-serif`;ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#20352b';ctx.fillStyle='#fff1c9';
+  if(r.remaining){const label=`${n.material==='goldOre'||n.material==='diamond'?MATERIALS[n.material]+' · ':''}${r.remaining}/${resourceCapacity(n)} · ${royalActive(s,n.tool)?`${n.tool==='axe'?'Machado':'Picareta'} da Coroa · sem limite de nível`:`${n.tool==='axe'?'Machado':'Picareta'} Nv ${n.required}`}`;ctx.strokeText(label,x,y+tile*.28);ctx.fillText(label,x,y+tile*.28);}
+diff --git a/client/src/game/legendShadow.ts b/client/src/game/legendShadow.ts
+index bed3c1b..bac4de6 100644
+--- a/client/src/game/legendShadow.ts
++++ b/client/src/game/legendShadow.ts
+@@ -53,7 +53,10 @@ function silhouette(key: string, x: number, y: number, tile: number, paint: Pain
+   if (!mask) return;
+   mask.clearRect(0, 0, W, H);
+   mask.save();
++  // Blur only when a new pose enters the bounded cache.
++  mask.filter = 'blur(1.1px)';
+   mask.drawImage(source.canvas, 0, 0);
++  mask.filter = 'none';
+   const fade = mask.createLinearGradient(0, FOOT_Y - SCALE * 1.3, 0, FOOT_Y);
+   fade.addColorStop(0, 'rgba(0,0,0,0)');
+   fade.addColorStop(1, '#000');
+@@ -62,13 +65,18 @@ function silhouette(key: string, x: number, y: number, tile: number, paint: Pain
+   mask.fillRect(0, 0, W, H);
+   source.clearRect(0, 0, W, H);
+   source.save();
++  source.filter = 'blur(1.7px)';
+   source.drawImage(reduced.canvas, 0, 0, W, H);
++  source.filter = 'none';
+   source.globalCompositeOperation = 'destination-out';
+   source.fillStyle = fade;
+   source.fillRect(0, 0, W, H);
+   source.restore();
+   mask.globalCompositeOperation = 'lighter';
++  // Blur only when a new pose enters the bounded cache.
++  mask.filter = 'blur(1.1px)';
+   mask.drawImage(source.canvas, 0, 0);
++  mask.filter = 'none';
+   const tint = mask.createLinearGradient(0, FOOT_Y - SCALE * 1.3, 0, FOOT_Y);
+   tint.addColorStop(0, 'rgba(28,23,45,0.64)');
+   tint.addColorStop(1, '#1c172d');
+diff --git a/client/src/game/sunProjection.ts b/client/src/game/sunProjection.ts
+index e6b7825..04ae832 100644
+--- a/client/src/game/sunProjection.ts
++++ b/client/src/game/sunProjection.ts
+@@ -1,29 +1,26 @@
+ import type { CombatState } from './explorationCombat';
+ import { explorationDay, DAY_PHASE_MS } from './explorationDayCycle';
+-import { explorationThreat } from './explorationThreat';
+-import { DEFAULTS, type Cinema } from './entardecer/config';
++import { DEFAULTS } from './entardecer/config';
+ 
+-// Visual preferences live outside saves, network events and simulation state.
+-let lighting: Cinema = DEFAULTS;
+-export function setSceneLight(c: Cinema) { lighting = c; }
+-export function sunlight(clock: number | undefined, c: Cinema = lighting) {
+-  const { phase, fraction } = explorationDay(clock ?? DAY_PHASE_MS * 1.55);
++// One outdoor ephemeris, independent of the optional lens pass and camera.
++// The reference position (60%, 1.5%, altitude 37°) is halfway through afternoon.
++export function sunlight(clock: number | undefined) {
++  const { phase, fraction } = explorationDay(clock ?? DAY_PHASE_MS * 1.5);
+   const t = phase === 'morning' ? fraction / 2 : (1 + fraction) / 2;
+-  const overhead = Math.sin(Math.PI * t);
++  const arc = -Math.cos(Math.PI * t);
++  const rise = Math.sin(Math.PI * t) - Math.SQRT1_2;
++  const sunX = .5 + (DEFAULTS.sunX - .5) * Math.SQRT2 * arc;
++  const sunY = DEFAULTS.sunY - rise * .105;
++  const altitude = DEFAULTS.altitude + 24 * rise;
+   const visibility = phase === 'night' ? 0 :
+-    Math.min(1, phase === 'morning' ? .7 + fraction * 8 : (1 - fraction) * 12) * c.visibility;
+-  const height = Math.max(18, Math.min(80, c.altitude + 24 * (overhead - .55)));
+-  const length = (.72 / Math.tan(height * Math.PI / 180) + .28) * (.69 + .31 * visibility);
+-  return { visibility, x: Math.max(-1, Math.min(1, (.5 - c.sunX) * 3.18)) * length,
+-    y: .445 * length, alpha: c.shadows ? visibility * c.shadowPower * .9 : 0 };
++    phase === 'morning' ? Math.min(1, fraction * DAY_PHASE_MS / 5000) : Math.min(1, (1 - fraction) * 12);
++  const length = .72 / Math.tan(altitude * Math.PI / 180) + .28;
++  return { sunX, sunY, visibility, x: (.5 - sunX) * 3.18 * length,
++    y: .445 * length, alpha: visibility * .28, contact: phase === 'night' ? .19 : .24 };
+ }
++
+ export function sunProjection(state: CombatState) {
+   const light = sunlight(state.village?.dayClock ?? state.village?.clock);
+   if (state.castle?.active) light.alpha = 0;
+   return light;
+ }
+-export function fighting(s: CombatState) {
+-  return Boolean(s.village?.duel || s.downedUntil !== undefined || s.strikeUntil > s.time ||
+-    s.humanStrike && s.humanStrike.until > s.time || (s.powerFx?.until ?? 0) > s.time || (s.mageFlight?.until ?? 0) > s.time || s.mageFlights?.some(f=>f.until>s.time) ||
+-    (s.petAttackUntil ?? 0) > s.time || explorationThreat(s) >= 2);
+-}
+diff --git a/client/src/lib/firstRoomAssets.test.ts b/client/src/lib/firstRoomAssets.test.ts
+new file mode 100644
+index 0000000..d474996
+--- /dev/null
++++ b/client/src/lib/firstRoomAssets.test.ts
+@@ -0,0 +1,24 @@
++import {afterEach, expect, it, vi} from 'vitest';
++
++afterEach(()=>{vi.unstubAllGlobals();vi.resetModules();});
++it('skips constrained connections, reuses a warm texture once and retries a failed image', async()=>{
++  const images:MockImage[]=[];
++  class MockImage {
++    src=''; fetchPriority=''; complete=true; naturalWidth=1024;
++    constructor(){ images.push(this); }
++    decode(){ return this.src.includes('rare') ? Promise.reject(Error('offline')) : Promise.resolve(); }
++  }
++  vi.stubGlobal('Image',MockImage);
++  const {prepareFirstRoom,roomTexture}=await import('./firstRoomAssets');
++  prepareFirstRoom({saveData:true});
++  prepareFirstRoom({effectiveType:'slow-2g'});
++  expect(images).toHaveLength(0);
++  prepareFirstRoom();prepareFirstRoom();
++  await Promise.resolve();
++  expect(images).toHaveLength(2);
++  expect(images[0].fetchPriority).toBe('low');
++  expect(roomTexture('water')).toBe(images[0]);
++  expect(roomTexture('items')).not.toBe(images[1]);
++  expect(images[2].src).toBe(images[1].src);
++  expect(roomTexture('water')).not.toBe(images[0]);
++});
+diff --git a/client/src/lib/firstRoomAssets.ts b/client/src/lib/firstRoomAssets.ts
+new file mode 100644
+index 0000000..7667be2
+--- /dev/null
++++ b/client/src/lib/firstRoomAssets.ts
+@@ -0,0 +1,34 @@
++// Two shared textures only. Required loading still owns progress, retry and decode.
++const paths = {
++  water: '/forest-adventure/painted-water-v1.webp',
++  items: '/forest-adventure/forest-rare-items-v1.webp',
++};
++type Texture = keyof typeof paths;
++const warm = new Map<Texture, HTMLImageElement>();
++let started = false;
++
++export function prepareFirstRoom(connection?: { saveData?: boolean; effectiveType?: string }) {
++  if (started || connection?.saveData || connection?.effectiveType?.includes('2g')) return;
++  started = true;
++  for (const key of Object.keys(paths) as Texture[]) {
++    const img = new Image();
++    warm.set(key, img);
++    img.fetchPriority = 'low';
++    img.decoding = 'async';
++    img.src = paths[key];
++    // A speculative failure must not poison the mandatory room request.
++    img.decode?.().catch(() => { if (warm.get(key) === img) warm.delete(key); });
++  }
++}
++
++export function roomTexture(key: Texture) {
++  const img = warm.get(key);
++  warm.delete(key);
++  if (img && (!img.complete || img.naturalWidth)) {
++    img.fetchPriority = 'auto';
++    return img;
++  }
++  const normal = new Image();
++  normal.src = paths[key];
++  return normal;
++}
+diff --git a/client/src/lib/lendariosNews.ts b/client/src/lib/lendariosNews.ts
+index d3d2bbc..3641873 100644
+--- a/client/src/lib/lendariosNews.ts
++++ b/client/src/lib/lendariosNews.ts
+@@ -1,5 +1,6 @@
+ /** Public player-facing release notes. Add verified published changes here. */
+ export const LENDARIOS_NEWS=[
++ {id:'sol-271',version:'1.0.271',date:'2026-12-17',category:'Exploração',title:'A luz acompanha a batalha',summary:'Os reflexos seguem o sol e as luzes suaves aparecem e somem entre as árvores, mesmo durante golpes e poderes.',details:['Em Configurações, ligue ou desligue a iluminação de fim de tarde. As sombras continuam acompanhando o sol.','O botão de ataque ficou maior. Os poderes e a poção de captura perderam o brilho ao redor.','Com a tela em pé, os itens ocupam menos espaço e as letras ficam no alto à esquerda dos poderes.','A abertura e a preparação da Arena ganharam luz em movimento. A jornada já prepara a água e os itens raros enquanto abre.'],link:'/jogar/',linkLabel:'Jogar'},
+  {id:'carregamento-decodificado-270',version:'1.0.270',date:'2026-12-17',category:'Experiência',title:'Imagens prontas antes da troca',summary:'A preparação da campanha mantém a imagem atual enquanto a próxima cena termina de carregar.',details:['A escolha pelos inimigos da sala também passa pela preparação das imagens.','Se a conexão falhar, a cena anterior permanece visível e uma nova tentativa pode acontecer na próxima entrada.'],link:'/jogar/',linkLabel:'Jogar'},
+  {id:"arena-ilha-269",version:"1.0.269",date:"2026-12-17",category:"Arena PvE",title:"O trio chega à ilha das marés",summary:"Drake, Orion e Ember enfrentam o Guardião das Marés na nova preparação da Arena PvE.",details:["A cena tem composições próprias para a tela em pé e deitada.","O jogo carrega somente a orientação usada pelo aparelho. A arte anterior permanece disponível para reversão."],link:"/jogar/",linkLabel:"Jogar"},
+  {id:"brilhos-268",version:"1.0.268",date:"2026-12-17",category:"Exploração",title:"Brilhos suaves na caminhada",summary:"Pequenos pontos de luz flutuam pelo cenário. Os mais próximos se movem mais com a câmera, enquanto os distantes deslizam devagar.",details:["Os raios de sol começam desligados na Exploração e nas transições. As sombras continuam acompanhando o sol.","Para personalizar o efeito, abra Configurações e escolha Iluminação de fim de tarde."],link:"/jogar/",linkLabel:"Jogar"},
+diff --git a/client/src/lib/loadingSceneLifecycle.test.ts b/client/src/lib/loadingSceneLifecycle.test.ts
+index ede154e..30f8f19 100644
+--- a/client/src/lib/loadingSceneLifecycle.test.ts
++++ b/client/src/lib/loadingSceneLifecycle.test.ts
+@@ -33,6 +33,20 @@ async function boot(){
+  expect(ControlledImage.instances).toHaveLength(4);
+  return module;
+ }
++it('mounts the already decoded portrait or landscape and discards the old pair on handoff',async()=>{
++ const m=await boot();
++ const [p,l,p2,l2]=ControlledImage.instances;
++ const first=m.loadingSceneFor('boot');
++ expect(m.preparedPoster(first,true)).toBe(p);
++ expect(m.preparedPoster(first,false)).toBe(l);
++ for(const next of [p2,l2]){next.load();next.ready();}
++ await flush();
++ const current=m.loadingSceneFor('castle:1');
++ expect(m.preparedPoster(first,true)).toBeUndefined();
++ expect(m.preparedPoster(current,true)).toBe(p2);
++ expect(m.preparedPoster(current,false)).toBe(l2);
++ expect(ControlledImage.instances.length).toBe(6);
++});
+ // Exercise the general decode queue outside the chapter-specific room artwork.
+ it('does not hand off artwork until both actual image decode promises finish',async()=>{
+  const m=await boot(),pair=ControlledImage.instances.slice(2);
+diff --git a/client/src/lib/loadingScenes.ts b/client/src/lib/loadingScenes.ts
+index 2113ff4..7362ee2 100644
+--- a/client/src/lib/loadingScenes.ts
++++ b/client/src/lib/loadingScenes.ts
+@@ -69,9 +69,9 @@ export function roomArtwork(destination:string, prepared:LoadingScene, enemies:r
+  return choices.includes(prepared)?prepared:choices[Math.max(0,Math.min(choices.length-1,Math.floor(random()*choices.length)))];
+ }
+ /** Only hand off decoded artwork. Keep the current scene while the next is pending. */
+-export function createPreparedLoadingScenes(prepare:(scene:LoadingScene)=>Promise<unknown>,random=Math.random){
+- let key='boot',enemies:readonly LoadingEnemy[]=[],current:{scene:LoadingScene;art?:unknown}={scene:LOADING_SCENES[0]};
+- let next:{scene:LoadingScene;art:unknown}|undefined;
++export function createPreparedLoadingScenes<T>(prepare:(scene:LoadingScene)=>Promise<T>,random=Math.random){
++ let key='boot',enemies:readonly LoadingEnemy[]=[],current:{scene:LoadingScene;art?:T}={scene:LOADING_SCENES[0]};
++ let next:{scene:LoadingScene;art:T}|undefined;
+  let pending:Promise<void>|undefined,boot:Promise<void>|undefined,booting=false;
+  const pool=()=>artworkPool(key,enemies);
+  const signature=(scenes:readonly LoadingScene[])=>scenes.map(scene=>scene.id).join('|');
+@@ -98,7 +98,7 @@ export function createPreparedLoadingScenes(prepare:(scene:LoadingScene)=>Promis
+    if(initial.art||key!=='boot')queue();
+   });
+  }
+- return {start,select(destination:string,destinationEnemies:readonly LoadingEnemy[]=[]){
++ return {start,artwork:(scene:LoadingScene)=>current.scene===scene?current.art:undefined,select(destination:string,destinationEnemies:readonly LoadingEnemy[]=[]){
+   const changedDestination=destination!==key;
+   const oldPolicy=signature(pool());
+   // Copy the small name list; callers may mutate live enemy objects during gameplay.
+@@ -126,6 +126,11 @@ async function decodeLoadingScene(scene:LoadingScene):Promise<HTMLImageElement[]
+  return results.map(result=>{if(result.status==='rejected')throw result.reason;return result.value;});
+ }
+ const preparedLoadingScenes=createPreparedLoadingScenes(decodeLoadingScene);
++/** Reuse the exact decoded element instead of starting another request on each mount. */
++export function preparedPoster(scene:LoadingScene,portrait:boolean){
++ const pair=preparedLoadingScenes.artwork(scene);
++ return portrait?pair?.[0]:pair?.[1]??pair?.[0];
++}
+ export function preloadNextLoadingScene(){
+  if(typeof Image!=='undefined')void preparedLoadingScenes.start();
+ }
+diff --git a/package.json b/package.json
+index 5b2a68a..d1f57d6 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "lendarios-do-rei",
+-  "version": "1.0.270",
++  "version": "1.0.271",
+   "type": "module",
+   "license": "MIT",
+   "scripts": {
