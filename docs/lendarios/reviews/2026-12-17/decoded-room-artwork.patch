@@ -1,0 +1,218 @@
+diff --git a/client/src/components/ExplorationRoomDisplay.test.tsx b/client/src/components/ExplorationRoomDisplay.test.tsx
+index 0b24a50..fbdbaf2 100644
+--- a/client/src/components/ExplorationRoomDisplay.test.tsx
++++ b/client/src/components/ExplorationRoomDisplay.test.tsx
+@@ -23,9 +23,10 @@ it('does not carry a previous chapter across any room transition',()=>{
+    if(chosen.id==='spring-bear')expect([34,37]).toContain(i);
+  }
+ });
+-it('shows a hostile of Lago das Hortas on cold load in both orientations',()=>{
++it('keeps the bootstrap fallback during server rendering until hostile artwork can be decoded',()=>{
+  vi.stubGlobal('React',React);
+  const html=renderToStaticMarkup(<GameLoadingScreen sceneKey="room:33" enemies={campaignEnemies(33)}/>);
+- expect(html).toMatch(/(fox|thorn-lizard)-landscape/);
+- expect(html).toMatch(/(fox|thorn-lizard)-portrait/);
++ expect(html).toContain('rest-landscape-v1.webp');
++ expect(html).toContain('rest-portrait-v1.webp');
++ expect(html).not.toMatch(/(fox|thorn-lizard)-(landscape|portrait)/);
+ });
+diff --git a/client/src/components/GameLoadingScreen.tsx b/client/src/components/GameLoadingScreen.tsx
+index ec20339..cbfa4a8 100644
+--- a/client/src/components/GameLoadingScreen.tsx
++++ b/client/src/components/GameLoadingScreen.tsx
+@@ -1,14 +1,15 @@
+ import {RoomFilm} from './Entardecer';
+ import type {Cinema} from '../game/entardecer/config';
+ import {useMemo,useRef} from 'react';
+-import {loadingSceneFor,roomArtwork} from '@/lib/loadingScenes';
++import {loadingSceneFor} from '@/lib/loadingScenes';
+ import '../../public/lendarios/loading/loading-v1.css';
+ import type {AssetProgress} from '@/lib/gameAssetLoading';
+ export const LOADING_LANDSCAPE='/lendarios/loading/rest-landscape-v1.webp';
+ export const LOADING_PORTRAIT='/lendarios/loading/rest-portrait-v1.webp';
+ export default function GameLoadingScreen({sceneKey='boot',enemies,title='Preparando sua jornada',detail='Abrindo os caminhos do reino…',progress,error=false,onRetry,onBack,cinema}:{cinema?:Cinema;sceneKey?:string;enemies?:readonly {name:string}[];title?:string;detail?:string;progress?:AssetProgress;error?:boolean;onRetry?:()=>void;onBack?:()=>void}){
+  const image=useRef<HTMLImageElement>(null);
+- const scene=useMemo(()=>roomArtwork(sceneKey,loadingSceneFor(sceneKey),enemies),[sceneKey]);
++ const enemyKey=enemies?.map(enemy=>enemy.name).sort().join('|')??'';
++ const scene=useMemo(()=>loadingSceneFor(sceneKey,enemies),[sceneKey,enemyKey]);
+  const percent=progress&&progress.total>0?Math.min(100,Math.floor(progress.loaded/progress.total*100)):undefined;
+  return <section className="lr-game-loading" role="status" aria-live="polite" aria-busy={!error} aria-label={error?'Falha no carregamento':'Carregando Lendários do Rei'}><picture key={scene.id}><source media="(orientation: portrait)" srcSet={scene.portrait}/><img ref={image} className="lr-loading-scene" src={scene.landscape} alt="" fetchPriority="high"/></picture>{cinema?.enabled&&cinema.transition>0&&sceneKey.startsWith('room:')&&!error&&<RoomFilm image={image} options={cinema} scene={scene.id}/>}<img className="lr-loading-brand" src="/lendarios/brand/logo-kael-v1.webp" alt="Lendários do Rei"/><div className="lr-loading-bottom"><h1>{error?'O caminho precisa de mais um instante':title}</h1><div className="lr-loading-progress-label"><span>{error?'Não foi possível preparar todos os recursos.':progress?.label??detail}</span>{!error&&percent!==undefined&&<strong>{percent}%</strong>}</div>{!error&&<progress className="lr-loading-progress" aria-label="Recursos do jogo carregados" max={100} value={percent}/>}<p>{error?'Confira sua conexão e tente novamente. Seu progresso foi preservado.':progress&&progress.total>0?`${progress.loaded} de ${progress.total} recursos prontos`:'Aguarde. A jornada abre assim que estiver pronta.'}</p>{error&&<div className="lr-loading-actions">{onRetry&&<button onClick={onRetry}>Tentar novamente</button>}{onBack&&<button onClick={onBack}>Voltar à trilha</button>}</div>}</div></section>;
+ }
+diff --git a/client/src/lib/lendariosNews.ts b/client/src/lib/lendariosNews.ts
+index 51a79a4..d3d2bbc 100644
+--- a/client/src/lib/lendariosNews.ts
++++ b/client/src/lib/lendariosNews.ts
+@@ -1,5 +1,6 @@
+ /** Public player-facing release notes. Add verified published changes here. */
+ export const LENDARIOS_NEWS=[
++ {id:'carregamento-decodificado-270',version:'1.0.270',date:'2026-12-17',category:'Experiência',title:'Imagens prontas antes da troca',summary:'A preparação da campanha mantém a imagem atual enquanto a próxima cena termina de carregar.',details:['A escolha pelos inimigos da sala também passa pela preparação das imagens.','Se a conexão falhar, a cena anterior permanece visível e uma nova tentativa pode acontecer na próxima entrada.'],link:'/jogar/',linkLabel:'Jogar'},
+  {id:"arena-ilha-269",version:"1.0.269",date:"2026-12-17",category:"Arena PvE",title:"O trio chega à ilha das marés",summary:"Drake, Orion e Ember enfrentam o Guardião das Marés na nova preparação da Arena PvE.",details:["A cena tem composições próprias para a tela em pé e deitada.","O jogo carrega somente a orientação usada pelo aparelho. A arte anterior permanece disponível para reversão."],link:"/jogar/",linkLabel:"Jogar"},
+  {id:"brilhos-268",version:"1.0.268",date:"2026-12-17",category:"Exploração",title:"Brilhos suaves na caminhada",summary:"Pequenos pontos de luz flutuam pelo cenário. Os mais próximos se movem mais com a câmera, enquanto os distantes deslizam devagar.",details:["Os raios de sol começam desligados na Exploração e nas transições. As sombras continuam acompanhando o sol.","Para personalizar o efeito, abra Configurações e escolha Iluminação de fim de tarde."],link:"/jogar/",linkLabel:"Jogar"},
+  {id:"entardecer-267",version:"1.0.267",date:"2026-12-17",category:"Exploração",title:"Fim de tarde na Exploração",summary:"A luz de fim de tarde acompanha a caminhada. As sombras dos nove Lendários seguem os passos e a direção do sol.",details:["Ajuste os reflexos e o desfoque de lente separadamente. Durante a luta, os reflexos dão lugar aos golpes e avisos.","Os itens coletados seguem até a mochila. Na Arena PvE, o sorteio revela o prêmio e a vitória é celebrada na volta à vila.","Na Oficina, procure as receitas de poções de captura em Poções e poderes. A Mesa de Cura voltou a aparecer na lista de receitas."],link:"/jogar/",linkLabel:"Jogar"},
+diff --git a/client/src/lib/loadingScenes.ts b/client/src/lib/loadingScenes.ts
+index f3e2b4f..2113ff4 100644
+--- a/client/src/lib/loadingScenes.ts
++++ b/client/src/lib/loadingScenes.ts
+@@ -16,7 +16,8 @@ export const LOADING_SCENES=[
+ ] as const;
+ /** A destination keeps its image through progress updates, retries and portal handoff. */
+ export function createLoadingSceneSelector(random= Math.random){let key='boot',current:typeof LOADING_SCENES[number]=LOADING_SCENES[0];return (destination:string)=>{if(destination===key)return current;const choices=LOADING_SCENES.filter(scene=>scene.id!==current.id);current=choices[Math.max(0,Math.min(choices.length-1,Math.floor(random()*choices.length)))];key=destination;return current;};}
+-export const loadingSceneFor=(destination:string)=>typeof Image==='undefined'?LOADING_SCENES[0]:preparedLoadingScenes.select(destination);
++export type LoadingEnemy=Readonly<{name:string}>;
++export const loadingSceneFor=(destination:string,enemies:readonly LoadingEnemy[]=[])=>typeof Image==='undefined'?LOADING_SCENES[0]:preparedLoadingScenes.select(destination,enemies);
+ 
+ export const WINTER_LOADING_SCENES=[
+  {id:'snow-moose',landscape:'/lendarios/loading/snow-moose-landscape-v1.webp',portrait:'/lendarios/loading/snow-moose-portrait-v1.webp'},
+@@ -55,30 +56,37 @@ const hostileNames:Partial<Record<LoadingScene['id'],string>>={
+  fox:'Raposa do Bosque','thorn-lizard':'Lagarto Espinhoso','spring-bear':'Urso Protetor das Nascentes',
+  'snow-moose':'Alce das Neves','frost-wolf':'Lobo da Geada','ice-beetle':'Besouro de Gelo','snow-fox':'Raposa Branca','ice-sentinel':'Sentinela de Pedra e Gelo','frost-raven':'Corvo da Geada','geada-mestre':'Mestre Lobo das Neves',
+ };
+-/** A decoded previous biome must never leak into the next room, even on cold entry. */
+-export function roomArtwork(destination:string, prepared:LoadingScene, enemies:readonly {name:string}[]=[],random=Math.random):LoadingScene {
++/** Candidate policy only: a selected candidate must still be decoded before display. */
++function artworkPool(destination:string,enemies:readonly LoadingEnemy[]):readonly LoadingScene[]{
+  const pool=scenePool(destination);
+- if(pool===LOADING_SCENES)return prepared;
++ if(pool===LOADING_SCENES)return pool;
+  const matching=pool.filter(scene=>enemies.some(enemy=>enemy.name===hostileNames[scene.id] || enemy.name.startsWith(hostileNames[scene.id]+' · ')));
+- const choices=matching.length?matching:pool;
+- return choices.includes(prepared)?prepared:choices[Math.min(choices.length-1,Math.floor(random()*choices.length))];
++ return matching.length?matching:pool;
++}
++export function roomArtwork(destination:string, prepared:LoadingScene, enemies:readonly LoadingEnemy[]=[],random=Math.random):LoadingScene {
++ const choices=artworkPool(destination,enemies);
++ if(scenePool(destination)===LOADING_SCENES)return prepared;
++ return choices.includes(prepared)?prepared:choices[Math.max(0,Math.min(choices.length-1,Math.floor(random()*choices.length)))];
+ }
+ /** Only hand off decoded artwork. Keep the current scene while the next is pending. */
+ export function createPreparedLoadingScenes(prepare:(scene:LoadingScene)=>Promise<unknown>,random=Math.random){
+- let key='boot',current:{scene:LoadingScene;art?:unknown}={scene:LOADING_SCENES[0]};
++ let key='boot',enemies:readonly LoadingEnemy[]=[],current:{scene:LoadingScene;art?:unknown}={scene:LOADING_SCENES[0]};
+  let next:{scene:LoadingScene;art:unknown}|undefined;
+  let pending:Promise<void>|undefined,boot:Promise<void>|undefined,booting=false;
++ const pool=()=>artworkPool(key,enemies);
++ const signature=(scenes:readonly LoadingScene[])=>scenes.map(scene=>scene.id).join('|');
+  function queue(){
+   if(booting||pending||next)return;
+-  const pool=scenePool(key);
+-  const choices=pool.filter(s=>s.id!==current.scene.id);
++  const eligible=pool(),queuedPolicy=signature(eligible);
++  const alternatives=eligible.filter(s=>s.id!==current.scene.id);
++  const choices=alternatives.length?alternatives:eligible;
+   const scene=choices[Math.max(0,Math.min(choices.length-1,Math.floor(random()*choices.length)))];
+   pending=prepare(scene).then(art=>{
+-   if(scenePool(key)===pool)next={scene,art};
++   if(signature(pool())===queuedPolicy)next={scene,art};
+   },()=>{/* Keep decoded current artwork on network/decode failure. */}).finally(()=>{
+    pending=undefined;
+-   // If a destination changed biomes during decoding, prepare its artwork now.
+-   if(scenePool(key)!==pool)queue();
++   // Reconcile a changed biome or hostile preference after the single pending job.
++   if(signature(pool())!==queuedPolicy)queue();
+   });
+  }
+  function start(){
+@@ -90,13 +98,19 @@ export function createPreparedLoadingScenes(prepare:(scene:LoadingScene)=>Promis
+    if(initial.art||key!=='boot')queue();
+   });
+  }
+- return {start,select(destination:string){
+-  if(destination!==key){
+-   key=destination;
+-   if(next&&scenePool(key).includes(next.scene))current=next;
++ return {start,select(destination:string,destinationEnemies:readonly LoadingEnemy[]=[]){
++  const changedDestination=destination!==key;
++  const oldPolicy=signature(pool());
++  // Copy the small name list; callers may mutate live enemy objects during gameplay.
++  enemies=destinationEnemies.map(enemy=>({name:enemy.name}));
++  key=destination;
++  const changedPolicy=oldPolicy!==signature(pool());
++  if(changedDestination||changedPolicy){
++   if(changedDestination&&next&&pool().includes(next.scene))current=next;
+    next=undefined;
+    if(boot)queue();else void start();
+   }
++  // Progress, retries and late enemy metadata never replace this destination's image.
+   // Retain only current + next Image objects, rather than every decoded scene.
+   return current.scene;
+  }};
+diff --git a/client/src/lib/preparedLoadingScenes.test.ts b/client/src/lib/preparedLoadingScenes.test.ts
+index 4c16c14..ec3d733 100644
+--- a/client/src/lib/preparedLoadingScenes.test.ts
++++ b/client/src/lib/preparedLoadingScenes.test.ts
+@@ -222,3 +222,50 @@ it.each(['boot','room:0','room:9','room:20','room:30','room:40','castle:hall'])(
+  manager.start();manager.select(destination);await flush();await flush();
+  expect(prepared.some(scene=>scene.id==='river-lumidrop')).toBe(false);
+ });
++
++it('queues hostile-matching artwork without handing an undecoded candidate to the screen',async()=>{
++ const {jobs,manager}=fixture(),frog=[{name:'Rã Ametista'}];
++ expect(manager.select('room:10',frog).id).toBe('rest');
++ jobs[0].resolve(['decoded rest']);await flush();
++ expect(jobs[1].scene.id).toBe('amethyst-frog');
++ expect(manager.select('room:11',frog).id).toBe('rest');
++ jobs[1].resolve(['decoded frog pair']);await flush();
++ expect(manager.select('room:11',frog).id).toBe('rest');
++ expect(manager.select('room:12',frog).id).toBe('amethyst-frog');
++});
++it('retains decoded current art on hostile preparation failure and retries only at a new destination',async()=>{
++ const {jobs,manager}=fixture(),frog=[{name:'Rã Ametista'}];
++ manager.select('room:10',frog);jobs[0].resolve([]);await flush();
++ jobs[1].reject();await flush();
++ for(let i=0;i<20;i++)expect(manager.select('room:10',[...frog]).id).toBe('rest');
++ expect(jobs).toHaveLength(2);
++ expect(manager.select('room:11',frog).id).toBe('rest');
++ expect(jobs).toHaveLength(3);expect(jobs[2].scene.id).toBe('amethyst-frog');
++ jobs[2].resolve([]);await flush();
++ expect(manager.select('room:12',frog).id).toBe('amethyst-frog');
++});
++it.each(['resolve','reject'] as const)('reconciles changed hostile preference after a pending job will %s, without parallel preparation',async(outcome)=>{
++ const {jobs,manager}=fixture();
++ manager.select('room:10',[{name:'Rã Ametista'}]);jobs[0].resolve([]);await flush();
++ expect(jobs[1].scene.id).toBe('amethyst-frog');
++ expect(manager.select('room:11',[{name:'Caranguejo Azul'}]).id).toBe('rest');
++ expect(jobs).toHaveLength(2);
++ if(outcome==='resolve')jobs[1].resolve([]);else jobs[1].reject();
++ await flush();expect(jobs).toHaveLength(3);expect(jobs[2].scene.id).toBe('blue-crab');
++ expect(manager.select('room:12',[{name:'Caranguejo Azul'}]).id).toBe('rest');
++ jobs[2].resolve([]);await flush();
++ expect(manager.select('room:13',[{name:'Caranguejo Azul'}]).id).toBe('blue-crab');
++});
++it('updates late hostile metadata for the queue while keeping the same destination image stable',async()=>{
++ const {jobs,manager}=fixture(),enemies=[{name:'Rã Ametista'}];
++ manager.select('room:10',enemies);jobs[0].resolve([]);await flush();
++ jobs[1].resolve([]);await flush();
++ expect(manager.select('room:11',enemies).id).toBe('amethyst-frog');
++ enemies[0].name='Caranguejo Azul';
++ for(let i=0;i<20;i++)expect(manager.select('room:11',enemies).id).toBe('amethyst-frog');
++ expect(jobs).toHaveLength(3); // the old preference is still the only pending job
++ jobs[2].resolve([]);await flush();expect(jobs).toHaveLength(4);
++ expect(jobs[3].scene.id).toBe('blue-crab');
++ jobs[3].resolve([]);await flush();
++ expect(manager.select('room:12',enemies).id).toBe('blue-crab');
++});
+diff --git a/package.json b/package.json
+index 746d556..5b2a68a 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "lendarios-do-rei",
+-  "version": "1.0.269",
++  "version": "1.0.270",
+   "type": "module",
+   "license": "MIT",
+   "scripts": {
+diff --git a/sites-backend/lib/arena-party-api.ts b/sites-backend/lib/arena-party-api.ts
+index 0dc7eb9..1018e5b 100644
+--- a/sites-backend/lib/arena-party-api.ts
++++ b/sites-backend/lib/arena-party-api.ts
+@@ -262,7 +262,7 @@ async function openings(db:SocialDatabase,account:string,room:number,now:number)
+       AND NOT EXISTS(SELECT 1 FROM arena_parties p WHERE p.expires_at>? AND p.status IN ('waiting','fighting') AND ${activeMembership})
+       AND ${visibility} ORDER BY (p.id LIKE 'host-%'),p.expires_at ASC,p.id LIMIT ${ARENA_ROOM_LIMIT}`)
+     .bind(room,now,now,account,account,account).all<ArenaOpening>();
+-  return {openings:rows.results.map(({npcHost,...offer})=>npcHost?{...offer,npcHost}:offer)};
++  return {openings:rows.results.map<ArenaOpening>(({npcHost,...offer})=>npcHost?{...offer,npcHost}:offer)};
+ }
+ 
+ async function maybeScheduleNpc(db: SocialDatabase, room: number, now: number) {
