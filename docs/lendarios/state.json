@@ -2,14 +2,14 @@
   "project": "Lendários do Rei",
   "date": "2026-12-17",
   "status": "published",
-  "release": "1.0.270",
-  "run": "docs/lendarios/runs/2026-12-17-decoded-room-artwork.md",
+  "release": "1.0.271",
+  "run": "docs/lendarios/runs/2026-12-17-sol.md",
   "site_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7",
-  "rollback_version": 279,
+  "rollback_version": 280,
   "canonical_exploration": {
-    "current_release": "1.0.270",
-    "site_version": 280,
-    "source_commit": "5a99e8eec6e913a0a6a4a64f18f81ba274e922ad"
+    "current_release": "1.0.271",
+    "site_version": 281,
+    "source_commit": "480bae0ebdc6ed5aa245eb85985cfb60e645ae39"
   },
   "inherited_engine": "1.52.3",
   "retained_identical_assets": 189,
@@ -34,14 +34,15 @@
     "sharedNpcs": "pending-authoritative-room-simulation"
   },
   "publication": {
-    "product_version": "1.0.270",
-    "site_version": 280,
-    "source_commit": "5a99e8eec6e913a0a6a4a64f18f81ba274e922ad",
-    "id": "appgdep_6b23ca588048819189fa325f61cfd077",
-    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_0185ec3bbbe48191ad34fd547d4c54cc",
+    "product_version": "1.0.271",
+    "site_version": 281,
+    "source_commit": "480bae0ebdc6ed5aa245eb85985cfb60e645ae39",
+    "id": "appgdep_6b24021103948191ae87b0795dc9af43",
+    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_437248f8bdb48191970adde1f1e6517f",
     "status": "succeeded",
     "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
-    "confirmed_at": "2026-12-17T11:41:20.880431+00:00",
+    "live_url": "https://lendariosdorei.com.br",
+    "confirmed_at": "2026-12-17T15:39:14.652189+00:00",
     "observed_on": "2026-12-17"
   },
   "contract_review": {
@@ -176,7 +177,7 @@
     "meupet_runtime_modified": false,
     "production_smoke": "Chrome public home Ver.1.0.207 and raven news heading confirmed"
   },
-  "last_product_run": "docs/lendarios/runs/2026-12-17-decoded-room-artwork.md",
+  "last_product_run": "docs/lendarios/runs/2026-12-17-sol.md",
   "arena_loading_art": {
     "date": "2026-12-17",
     "release": "1.0.269",
@@ -1038,5 +1039,29 @@
     "heap_measured": false,
     "http_cache_bytes_measured": false,
     "player_data_modified": false
+  },
+  "sun_271": {
+    "date": "2026-12-17",
+    "review_commit": "cc7532d178287c55766e854d718a1664068f7a27",
+    "base": "5a99e8eec6e913a0a6a4a64f18f81ba274e922ad",
+    "tests": 284,
+    "typecheck": "game + host passed",
+    "build": "810 files verified",
+    "browser": "Chrome; isolated combat, portrait, landscape, desktop, artwork failure and rotation",
+    "physical_phone": false,
+    "online_party": false,
+    "player_data_modified": false,
+    "publication": {
+      "product_version": "1.0.271",
+      "site_version": 281,
+      "source_commit": "480bae0ebdc6ed5aa245eb85985cfb60e645ae39",
+      "id": "appgdep_6b24021103948191ae87b0795dc9af43",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_437248f8bdb48191970adde1f1e6517f",
+      "status": "succeeded",
+      "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
+      "live_url": "https://lendariosdorei.com.br",
+      "confirmed_at": "2026-12-17T15:39:14.652189+00:00",
+      "observed_on": "2026-12-17"
+    }
   }
 }
