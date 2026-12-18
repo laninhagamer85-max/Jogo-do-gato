@@ -1,0 +1,878 @@
+diff --git a/client/src/components/ExplorationArenaParty.tsx b/client/src/components/ExplorationArenaParty.tsx
+index 2fff244..1f2d5d4 100644
+--- a/client/src/components/ExplorationArenaParty.tsx
++++ b/client/src/components/ExplorationArenaParty.tsx
+@@ -640,7 +640,7 @@ export function ExplorationArenaOnline({lighting,game, onItemChange, onBarChange
+       const w=el.clientWidth,h=el.clientHeight;
+       if(w!==width||h!==height){
+         width=w;height=h;
+-        desired=budget.resize(w,h,devicePixelRatio);
++        desired=budget.resize(w,h,devicePixelRatio,true);
+       }
+       lastPaint=-Infinity;
+       if(!frame)frame=requestAnimationFrame(paint);
+@@ -650,7 +650,8 @@ export function ExplorationArenaOnline({lighting,game, onItemChange, onBarChange
+     resize();
+     function paint(now: number) {
+       frame = requestAnimationFrame(paint);
+-      if (document.hidden || !arenaFrameDue(now,lastPaint) || !width || !height || !ctx || !el) return;
++      if(document.hidden){lastPaint=-Infinity;budget.resetSamples();return;}
++      if (!arenaFrameDue(now,lastPaint) || !width || !height || !ctx || !el) return;
+       const begin=performance.now();
+       if(desired!==scale||lastPaint===-Infinity){
+         scale=desired;
+@@ -689,7 +690,9 @@ export function ExplorationArenaOnline({lighting,game, onItemChange, onBarChange
+     // Cold opens of a completed room may still be decoding the background.
+     const cold=launch.battle.status==='lost'||launch.battle.status==='won';
+     const refresh=cold?window.setTimeout(resize,1400):undefined;
+-    return () => {window.clearTimeout(refresh);observer.disconnect();cancelAnimationFrame(frame);};
++    const visibility=()=>{lastPaint=-Infinity;budget.resetSamples();};
++    document.addEventListener('visibilitychange',visibility);
++    return () => {window.clearTimeout(refresh);document.removeEventListener('visibilitychange',visibility);observer.disconnect();cancelAnimationFrame(frame);};
+   }, [closed, waiting, spectating, self]);
+ 
+   const terminal = battle.status === 'won' || battle.status === 'lost';
+diff --git a/client/src/components/ExplorationSurvivalArena.tsx b/client/src/components/ExplorationSurvivalArena.tsx
+index 23eeee0..b7dbd3c 100644
+--- a/client/src/components/ExplorationSurvivalArena.tsx
++++ b/client/src/components/ExplorationSurvivalArena.tsx
+@@ -132,10 +132,12 @@ export default function ExplorationSurvivalArena({lighting,game,characterId='men
+      lastPaint=now;
+      dirty=false;
+     }
+-   }
++   }else{lastPaint=-Infinity;budget.resetSamples();}
+    raf=requestAnimationFrame(frame);
+   };
+   raf=requestAnimationFrame(frame);
++  const resetPaintClock=()=>{lastPaint=-Infinity;budget.resetSamples();};
++  document.addEventListener('visibilitychange',resetPaintClock);
+   const down=(e:KeyboardEvent)=>{
+  const key=e.key.length===1?e.key.toLowerCase():e.key;
+  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','w','a','s','d','e','q','r','t','y','i','Escape'].includes(key)||run.current.status!=='fighting')return;
+@@ -152,7 +154,7 @@ export default function ExplorationSurvivalArena({lighting,game,characterId='men
+   const slot=key==='y'?3:key==='t'?2:key==='r'?1:0;
+   if(!e.repeat)selectPower(slot);
+  }
+- },up=(e:KeyboardEvent)=>keys.current.delete(e.key.length===1?e.key.toLowerCase():e.key),blur=()=>{clear();stopAutomatic();},visibility=()=>{if(document.hidden)blur();};window.addEventListener('keydown',down,true);window.addEventListener('keyup',up,true);window.addEventListener('blur',blur);document.addEventListener('visibilitychange',visibility);return()=>{observer.disconnect();cancelAnimationFrame(raf);window.removeEventListener('keydown',down,true);window.removeEventListener('keyup',up,true);window.removeEventListener('blur',blur);document.removeEventListener('visibilitychange',visibility);};},[]);
++ },up=(e:KeyboardEvent)=>keys.current.delete(e.key.length===1?e.key.toLowerCase():e.key),blur=()=>{clear();stopAutomatic();},visibility=()=>{if(document.hidden)blur();};window.addEventListener('keydown',down,true);window.addEventListener('keyup',up,true);window.addEventListener('blur',blur);document.addEventListener('visibilitychange',visibility);return()=>{document.removeEventListener('visibilitychange',resetPaintClock);observer.disconnect();cancelAnimationFrame(raf);window.removeEventListener('keydown',down,true);window.removeEventListener('keyup',up,true);window.removeEventListener('blur',blur);document.removeEventListener('visibilitychange',visibility);};},[]);
+  const current={...equipment,hp:view.hp,energy:view.energy,time:view.time},disabled=!!panel||overview||view.status!=='fighting';
+ 
+  return <section className="survival-arena" aria-label="Arena de sobrevivência"><canvas className="arena-world" ref={canvas} {...spellAim.handlers} aria-label="Sala da arena, ilha e duas pontes"/>
+diff --git a/client/src/game/adventureTrail.test.ts b/client/src/game/adventureTrail.test.ts
+index 2fea46c..1a26307 100644
+--- a/client/src/game/adventureTrail.test.ts
++++ b/client/src/game/adventureTrail.test.ts
+@@ -5,12 +5,18 @@ import AdventureTrailMap from '../components/AdventureTrailMap';
+ import ExplorationCampaignMap from '../components/ExplorationCampaignMap';
+ import {createInitialGameState} from './PetGame';
+ import {createCombatState} from './explorationCombat';
++import {chapterNumber,EXPLORATION_ROOMS} from './explorationCampaign';
++import {explorationRoomStatus} from './explorationSelection';
++import {explorationTrailLayout} from './explorationTrail';
+ import {getPlatformStage} from './platformerLevels';
+ vi.stubGlobal('React',React);
+ it('shows 100 continuous stages with the real reward for each and ten existing companions',()=>{const s=createInitialGameState(),before=JSON.stringify(s),html=renderToStaticMarkup(React.createElement(AdventureTrailMap,{state:s,onPlay:()=>{}}));expect(html.match(/class="trail-room-node /g)).toHaveLength(100);for(let id=1;id<=100;id++){expect(html).toContain(`Fase ${id},`);expect(html).toContain(getPlatformStage(id)!.reward.name);}expect(html.match(/class="adv-world-friend"/g)).toHaveLength(10);expect(html).toContain('Fase 11,');expect(html).toContain('adv-illustrated-art');expect(html).not.toContain('path-stone-v1.webp');expect(html).not.toContain('feTurbulence');expect(html).toContain('adv-illustrated-viewport');expect(html).not.toContain('class="trail-route"');expect(html).toContain('is-vertical');expect(html).toContain('Fase 100,');expect(html).toContain('Bloqueada. Ver prêmio');expect(JSON.stringify(s)).toBe(before);});
+ it('preserves saved stage and stars at the world boundary',()=>{const s=createInitialGameState();s.platformProgress.unlockedStage=11;s.platformProgress.completedStages=Array.from({length:10},(_,i)=>i+1);s.platformProgress.starsByStage={'10':3};const html=renderToStaticMarkup(React.createElement(AdventureTrailMap,{state:s,onPlay:()=>{}}));expect(html).toContain('Mundo 2 · Fase 11/100');expect(html).toContain('10/100 concluídas');expect(html).toContain('aria-pressed="true"');expect(html).toContain('Voltar ao meu progresso na Aventura');expect(html).toContain('is-earned');});
+ it('offers replay after the hundredth stage without stage 101',()=>{const s=createInitialGameState();s.platformProgress.unlockedStage=100;s.platformProgress.completedStages=Array.from({length:100},(_,i)=>i+1);const html=renderToStaticMarkup(React.createElement(AdventureTrailMap,{state:s,onPlay:()=>{}}));expect(html).toContain('Aventura concluída');expect(html).toContain('Jogar novamente');expect(html).not.toContain('Fase 101');});
+-it('keeps Exploration numbering continuous across chapter 2',()=>{const s=createCombatState(10);s.completedRooms=Array.from({length:10},(_,i)=>i);const html=renderToStaticMarkup(React.createElement(ExplorationCampaignMap,{state:s,onContinue:()=>{},onReplay:()=>{}}));expect(html).toContain('Capítulo 2 · Sala 11/40');expect(html).toContain('Capítulo 2, sala 11,');expect(html).toContain('Capítulo 2, sala 20,');expect(html).not.toContain('Capítulo 2, sala 1,');});
++it('keeps Exploration numbering continuous across chapter 2',()=>{const s=createCombatState(10);s.completedRooms=Array.from({length:10},(_,i)=>i);const html=renderToStaticMarkup(React.createElement(ExplorationCampaignMap,{state:s,onContinue:()=>{},onReplay:()=>{}}));expect(html).toContain('Capítulo 2 · Sala 11/50');expect(html).toContain('10/50 salas concluídas');expect(html).toContain('aria-busy="true"');
++ const chapter=EXPLORATION_ROOMS.filter(r=>chapterNumber(r.index)===2);expect(chapter.map(r=>r.index+1)).toEqual([11,12,13,14,15,16,17,18,19,20]);
++ for(const vertical of [true,false]){const layout=explorationTrailLayout(vertical?390:844,vertical?570:224,50,vertical);expect(layout.chapters).toBe(5);expect(layout.points).toHaveLength(50);}
++ expect(explorationRoomStatus(s,9)).toBe('completed');expect(explorationRoomStatus(s,10)).toBe('current');expect(explorationRoomStatus(s,19)).toBe('locked');});
+ 
+ it('composes Adventure from its own ten worlds and actual phase rewards',async()=>{const {GAME_ASSETS}=await import('./assets');const s=createInitialGameState();s.platformProgress.unlockedStage=52;const html=renderToStaticMarkup(React.createElement(AdventureTrailMap,{state:s,onPlay:()=>{}}));expect(html).toContain('Mundo 6 · Fase 52/100');expect(html).toContain('adventure-worlds-portrait-v2.webp');expect(html).not.toContain('/forest-adventure/');expect(html).not.toContain('trail-painted-junction');expect(html).toContain('Mesinha de Toco');});
+ 
+diff --git a/client/src/game/arenaFrameBudget.test.ts b/client/src/game/arenaFrameBudget.test.ts
+index f86c37a..03e8ecd 100644
+--- a/client/src/game/arenaFrameBudget.test.ts
++++ b/client/src/game/arenaFrameBudget.test.ts
+@@ -14,7 +14,8 @@ it('prioriza a nitidez e reage só à carga sustentada, sem oscilar a cada quadr
+   const initial=surface.resize(390,786,3);
+   expect(initial).toBe(1.6);
+   for(let i=0;i<48;i++)expect(surface.record(i<5?80:3,16.67)).toBe(initial);
+-  for(let i=0;i<100;i++)expect(surface.record(20,1000)).toBe(initial);
++  expect(surface.record(20,1000)).toBe(initial);
++  surface.resetSamples(); // visibility/resize breaks the observation window
+   for(let i=0;i<47;i++)expect(surface.record(25,33)).toBe(initial);
+   expect(surface.record(23,33)).toBeCloseTo(1.4);
+   for(let i=0;i<96;i++)surface.record(20,33);
+@@ -23,3 +24,13 @@ it('prioriza a nitidez e reage só à carga sustentada, sem oscilar a cada quadr
+   expect(surface.resize(1600,900,2)**2*1600*900).toBeCloseTo(2600000);
+   expect(surface.resize(1920,1080,1)).toBe(1);
+ });
++
++it('reage a pausas de apresentação mesmo quando o custo JS é baixo',()=>{
++  const surface=new ArenaFrameBudget();
++  expect(surface.resize(390,786,3,true)).toBe(1.2);
++  for(let i=0;i<3;i++)expect(surface.record(3,160)).toBe(1.2);
++  expect(surface.record(3,160)).toBe(1);
++  for(let i=0;i<96;i++)expect(surface.record(2,16.67)).toBe(1);
++  expect(surface.resize(844,390,3,true)).toBe(1.2);
++  for(let i=0;i<48;i++)expect(surface.record(3,33.33)).toBe(1.2);
++});
+diff --git a/client/src/game/arenaFrameBudget.ts b/client/src/game/arenaFrameBudget.ts
+index 21624c5..7f32fcc 100644
+--- a/client/src/game/arenaFrameBudget.ts
++++ b/client/src/game/arenaFrameBudget.ts
+@@ -3,31 +3,38 @@
+ export class ArenaFrameBudget {
+   private samples=0;
+   private slow=0;
++  private pauses=0;
+   private scale=1;
+   private floor=1;
+-  resize(w:number,h:number,pixelRatio:number){
+-    // Limit oversized desktop buffers and leave the HUD at native resolution.
+-    this.scale=Math.max(1,Math.min(1.6,pixelRatio||1,Math.sqrt(2_600_000/Math.max(1,w*h))));
+-    this.floor=Math.min(1.2,this.scale);
+-    this.samples=this.slow=0;
++  resetSamples(){
++    this.samples=this.slow=this.pauses=0;
++  }
++  resize(w:number,h:number,pixelRatio:number,group=false){
++    // Keep the HUD native. Small group arenas start with a bounded surface,
++    // since several animated fighters share the same lighting pass.
++    const compact=group&&Math.min(w,h)<=600;
++    this.scale=Math.max(1,Math.min(compact?1.2:1.6,pixelRatio||1,Math.sqrt(2_600_000/Math.max(1,w*h))));
++    this.floor=Math.min(compact?1:1.2,this.scale);
++    this.resetSamples();
+     return this.scale;
+   }
+   record(cost:number,interval:number){
+-    // Don't lower quality after a single decode, resuming a tab, or a busy
+-    // second on entry. Only step down for sustained missed frame budgets.
+-    if(this.scale<=this.floor||interval>120||interval<=0)return this.scale;
++    if(this.scale<=this.floor||!Number.isFinite(interval)||interval<=0)return this.scale;
+     this.samples++;
+-    if(cost>15||(interval>=28&&cost>8))this.slow++;
+-    if(this.samples===48){
+-      if(this.slow>=12)this.scale=Math.max(this.floor,this.scale-.2);
+-      this.slow=this.samples=0;
++    if(interval>=100)this.pauses++;
++    if(cost>15||interval>=38||(interval>=28&&cost>8))this.slow++;
++    // Repeated presentation stalls count even if GPU work happens after draw
++    // returns. Hidden-tab intervals are explicitly discarded by the callers.
++    if(this.pauses>=4||(this.samples>=48&&this.slow>=12)){
++      this.scale=Math.max(this.floor,Math.round((this.scale-.2)*100)/100);
++      this.resetSamples();
++    }else if(this.samples>=48){
++      this.resetSamples();
+     }
+     return this.scale;
+   }
+ }
+ 
+-// Match the display refresh on 60Hz devices. Skip redundant callbacks from
+-// much faster screens, without rounding a 16.6ms frame up to two refreshes.
+ export function arenaFrameDue(now:number,lastPaint:number){
+   return now-lastPaint>=13;
+ }
+diff --git a/client/src/game/entardecer/renderer.ts b/client/src/game/entardecer/renderer.ts
+index 9ed78a4..ee62452 100644
+--- a/client/src/game/entardecer/renderer.ts
++++ b/client/src/game/entardecer/renderer.ts
+@@ -28,9 +28,9 @@ function tint(ctx: Context, layer: Plane, color: readonly number[], gain = 1) {
+   }
+   ctx.putImageData(img, 0, 0);
+ }
+-function buffers(w: number, h: number, c: Cinema) {
++function buffers(w: number, h: number, c: Cinema, arena: boolean) {
+   const profile = profiles[c.quality],
+-    s = Math.min(1, profile.longEdge / Math.max(w, h));
++    s = Math.min(1, (arena ? Math.min(192, profile.longEdge) : profile.longEdge) / Math.max(w, h));
+   const x = Math.max(8, Math.round(w * s)),
+     y = Math.max(8, Math.round(h * s)),
+     a = Math.ceil(x / profile.rayStep),
+@@ -40,6 +40,7 @@ function buffers(w: number, h: number, c: Cinema) {
+     w,
+     h,
+     quality: c.quality,
++    arena,
+     source: surface(x, y, true),
+     sampledAt: -Infinity,
+     luminance: new Float32Array(x * y),
+@@ -70,7 +71,7 @@ function analyze(ctx: Context, b: Buffers, c: Cinema, day: number, loading: bool
+     { w, h } = occlusion;
+   // Hold only the scene brightness between samples. Wind and motes keep
+   // their own cadence, independent of synchronous GPU-to-CPU readbacks.
+-  const sample = c.grade || bloom || now < b.sampledAt || now - b.sampledAt >= 250;
++  const sample = (!b.arena && (c.grade || bloom)) || now < b.sampledAt || now - b.sampledAt >= (b.arena ? 500 : 250);
+   let frame: ImageData | undefined;
+   if (sample) {
+     b.sampledAt = now;
+@@ -128,7 +129,7 @@ function analyze(ctx: Context, b: Buffers, c: Cinema, day: number, loading: bool
+     levels.forEach((p, i) => tint(b.bloom[i], p, gold));
+   }
+   if (c.rays && day > 0) {
+-    scatter(occlusion, rays, sunX, sunY, c.samples, c.density, c.decay);
++    scatter(occlusion, rays, sunX, sunY, b.arena ? Math.min(24, c.samples) : c.samples, c.density, c.decay);
+     tint(shafts, rays, hi, 1.6);
+   }
+   b.settings = c;
+@@ -208,10 +209,16 @@ function distanceBlur(ctx: Context, b: Buffers, strength: number, c: Cinema, foc
+   // A top-down 2D world has no Z buffer. Stop the blur above the nearest edge of the hero.
+   const limit = Math.min(0.5, focusY - 0.02);
+   if (limit <= 0 || !c.blur) return;
++  const radius = Math.max(0.4, (c.blur * w) / b.w);
++  // On the arena, only the visible blurred upper band needs a source copy.
++  // Include the filter's sampling margin to avoid a seam at the fade edge.
++  const visible = b.arena ? Math.min(h, Math.ceil(h * limit)) : h;
++  const sampled = b.arena ? Math.min(h, visible + Math.ceil(radius * 3)) : h;
+   far.save();
+   far.clearRect(0, 0, w, h);
+-  far.filter = 'blur(' + Math.max(0.4, (c.blur * w) / b.w) + 'px)';
+-  far.drawImage(ctx.canvas, 0, 0, w, h);
++  far.filter = 'blur(' + radius + 'px)';
++  if(b.arena) far.drawImage(ctx.canvas, 0, 0, b.w, b.h * sampled / h, 0, 0, w, sampled);
++  else far.drawImage(ctx.canvas, 0, 0, w, h);
+   far.filter = 'none';
+   const mask = far.createLinearGradient(0, 0, 0, h * limit);
+   mask.addColorStop(0, '#fff');
+@@ -222,12 +229,14 @@ function distanceBlur(ctx: Context, b: Buffers, strength: number, c: Cinema, foc
+   far.fillRect(0, 0, w, h);
+   far.restore();
+   ctx.globalAlpha = clamp(strength * Math.min(1, c.blur / 2));
+-  ctx.drawImage(far.canvas, 0, 0, b.w, b.h);
++  if(b.arena) ctx.drawImage(far.canvas, 0, 0, w, visible, 0, 0, b.w, b.h * visible / h);
++  else ctx.drawImage(far.canvas, 0, 0, b.w, b.h);
+   ctx.globalAlpha = 1;
+ }
+ export type Shot = {
+   time: number;
+   layer?: 'ground' | 'light';
++  arena?: boolean;
+   sun?: Pick<Cinema,'sunX'|'sunY'>;
+   transition?: boolean;
+   night?: number;
+@@ -263,8 +272,8 @@ export class EveningPass {
+       ctx.globalAlpha = 1;
+       ctx.globalCompositeOperation = 'source-over';
+       ctx.filter = 'none';
+-      if (!this.cache || this.cache.w !== w || this.cache.h !== h || this.cache.quality !== c.quality)
+-        this.cache = buffers(w, h, c);
++      if (!this.cache || this.cache.w !== w || this.cache.h !== h || this.cache.quality !== c.quality || this.cache.arena !== !!shot.arena)
++        this.cache = buffers(w, h, c, !!shot.arena);
+       const b = this.cache;
+       if (shot.layer !== 'light' && c.focus && (movie || c.quality === 'completo'))
+         distanceBlur(ctx, b, k, c, shot.focusY ?? .46);
+@@ -276,7 +285,7 @@ export class EveningPass {
+           b.loading !== movie ||
+           Math.abs(b.day - day) > 0.02 ||
+           now < b.last ||
+-          now - b.last >= profiles[c.quality].updateMs)
++          now - b.last >= (b.arena ? Math.max(120, profiles[c.quality].updateMs) : profiles[c.quality].updateMs))
+       ) {
+         if (shot.refresh || b.settings !== c || b.loading !== movie || now < b.last) b.sampledAt = -Infinity;
+         analyze(ctx, b, c, day, movie, shot.sun ?? c, seconds, now);
+@@ -323,7 +332,7 @@ export class EveningPass {
+           w,
+           h,
+           this.particles,
+-          c.particles,
++          b.arena ? Math.min(120, c.particles) : c.particles,
+           seconds * c.particleSpeed,
+           light,
+           shot.reduced ? 0 : shot.panX ?? 0,
+diff --git a/client/src/game/entardecer/roomLight.test.ts b/client/src/game/entardecer/roomLight.test.ts
+index 1a17e30..a5429a1 100644
+--- a/client/src/game/entardecer/roomLight.test.ts
++++ b/client/src/game/entardecer/roomLight.test.ts
+@@ -29,13 +29,13 @@ function fixture(width: number, height: number) {
+   vi.stubGlobal('document', { createElement: canvas });
+   const main = canvas().getContext();
+   const pass = new EveningPass();
+-  function draw(time: number, clock: number, reduced = false) {
++  function draw(time: number, clock: number, reduced = false, arena = false) {
+     const sun = sunlight(clock);
+     main.drawImage.mockClear();
+     for (const layer of ['ground', 'light'] as const) {
+       if (!sun.visibility) continue;
+       pass.paint(main as unknown as CanvasRenderingContext2D, DEFAULTS, {
+-        time, night: 1 - sun.visibility, layer, sun, reduced, refresh: time === 0,
++        time, night: 1 - sun.visibility, layer, sun, reduced, arena, refresh: time === 0,
+       });
+     }
+     return main.drawImage.mock.calls
+@@ -105,3 +105,16 @@ it('antecipa somente na pintura o horário de destino usado pelo primeiro passo
+   }
+   expect(arrivals.size).toBe(3);
+ });
++
++it.each([[390,844],[844,390]])('conserva a luz animada na Arena com menos leitura de pixels (%i × %i)', (w,h)=>{
++  const {reads,main,draw}=fixture(w,h);
++  const initial=draw(0,0,false,true);
++  expect(initial.length).toBeGreaterThan(30);
++  for(let t=64;t<1024;t+=64)expect(draw(t,t,false,true)[0]).not.toEqual(initial[0]);
++  expect(reads).toHaveBeenCalledTimes(2);
++  expect(Math.max(...reads.mock.calls.flatMap(([, ,w,h])=>[w,h]))).toBe(192);
++  expect(main.drawImage.mock.calls.some(args=>args.length===9)).toBe(true);
++  expect(draw(1120,2*DAY_PHASE_MS,false,true)).toHaveLength(0);
++  draw(1200,1200);
++  expect(Math.max(...reads.mock.calls.at(-1)!.slice(2))).toBe(320);
++});
+diff --git a/client/src/game/explorationArenaView.ts b/client/src/game/explorationArenaView.ts
+index 4acf105..dff1251 100644
+--- a/client/src/game/explorationArenaView.ts
++++ b/client/src/game/explorationArenaView.ts
+@@ -244,7 +244,7 @@ export function drawArena(ctx:CanvasRenderingContext2D,w:number,h:number,s:Comba
+  const illuminate=(layer:'ground'|'light')=>{
+   if(!lighting?.settings.enabled||overview||!sun.visibility)return;
+   const hero=at(run.player.x,run.player.y);
+-  lighting.pass.paint(ctx,lighting.settings,{layer,sun,time:run.time,reduced,night:1-sun.visibility,
++  lighting.pass.paint(ctx,lighting.settings,{layer,arena:true,sun,time:run.time,reduced,night:1-sun.visibility,
+    heroX:hero.x/w,heroY:(hero.y-.55*t)/h,focusY:(hero.y-1.65*t)/h,
+    camera:115*Math.sin(-cx/(Math.max(1,t)*7))});
+  };
+diff --git a/client/src/game/explorationCampaign.test.ts b/client/src/game/explorationCampaign.test.ts
+index 159d51a..4139baf 100644
+--- a/client/src/game/explorationCampaign.test.ts
++++ b/client/src/game/explorationCampaign.test.ts
+@@ -1,4 +1,6 @@
+ import {describe,it,expect} from 'vitest';
++import {TIDE_PEACEFUL_ID,TIDE_MASTER_ID} from './explorationTides';
++import {isolatedDuel,fightIsolatedDuel} from './explorationDuelFixture';
+ import {EXPLORATION_ROOMS,campaignRoom,campaignWaterBlocks} from './explorationCampaign';
+ import {createCombatState,readCombatState,combatSnapshot,pilotWalkable,pilotRoute,clearPilotWalkLine,stepCombat,consumeCombatItem,advanceCombatRoom,replayCompletedCombat,combatMaxHp,type CombatState} from './explorationCombat';
+ import {createInitialGameState,saveExplorationCombatProgress} from './PetGame';
+@@ -14,8 +16,10 @@ const walk=(s:CombatState,target:{x:number;y:number})=>{
+ };
+ describe('ten authored chapter-one rooms',()=>{
+  it('contains ten distinct playable layouts and varied challenges',()=>{
+-  expect(EXPLORATION_ROOMS).toHaveLength(41);
+-  expect(new Set(EXPLORATION_ROOMS.map(r=>JSON.stringify([r.walls,r.nodes,r.marker,r.exit]))).size).toBe(41);
++  expect(EXPLORATION_ROOMS).toHaveLength(50);
++  expect(new Set(EXPLORATION_ROOMS.slice(0,40).map(r=>JSON.stringify([r.walls,r.nodes,r.marker,r.exit]))).size).toBe(40);
++  // The final chapter intentionally reuses one winter map while varying its rooms and inhabitants.
++  const winter=EXPLORATION_ROOMS.slice(40);expect(winter.every(r=>r.biome==='frost')).toBe(true);expect(new Set(winter.map(r=>r.title)).size).toBe(10);expect(new Set(winter.map(r=>JSON.stringify([r.walls,r.nodes,r.marker,r.exit]))).size).toBe(1);expect(new Set(winter.map(r=>JSON.stringify([r.enemies.map(e=>e.id),r.encounters]))).size).toBeGreaterThan(1);
+   expect(EXPLORATION_ROOMS.slice(0,10).filter(r=>r.switches.length).length).toBe(2);
+   expect(EXPLORATION_ROOMS.slice(0,10).filter(r=>r.key).length).toBe(2);
+  });
+@@ -90,12 +94,32 @@ it.each(EXPLORATION_ROOMS.slice(0,30))('room $index: headless movement collects
+  s.defeated=room.encounters;s.defeatedEnemyIds=s.enemies.map(e=>e.id);s=walk(s,room.marker);s=stepCombat(s,{interact:true},0);expect(s.gateOpen).toBe(true);
+  s=walk(s,room.exit);s=stepCombat(s,{},0);expect(s.completed).toBe(true);
+ });
+-// Chapter3 now explicitly has10xHP; old15second standing-duel guarantee applies to chapters1/2 only.
+-it.each(EXPLORATION_ROOMS.slice(0,20))('room $index: each enemy can be defeated with chapter-appropriate melee in an isolated live duel',room=>{
++// Authored hostiles remain defeatable with a legitimate starter, appropriate
++// progress, a finite supply of healing and the same commands used by the player.
++// The chapter 2 peaceful crab is deliberately NOT an enemy to defeat.
++it.each(EXPLORATION_ROOMS.slice(0,20))('room $index: chapter-appropriate combat wins isolated hostiles and protects peaceful encounters',room=>{
+  for(const def of room.enemies){
+-  let s=fixture(room.index);s.xp=40*Math.pow(Math.floor(room.index/2)+2,2);s.hp=combatMaxHp(s.xp);s.enemies.forEach(e=>{if(e.id!==def.id){e.hp=0;e.respawnAt=1e9;}});
+-  const approach=[{x:def.x-.65,y:def.y},{x:def.x+.65,y:def.y},{x:def.x,y:def.y+.65},{x:def.x,y:def.y-.65}].find(p=>pilotWalkable(p,false,.22,room.index));expect(approach).toBeDefined();s.player=approach!;
+-  let steps=0;while(s.enemies.find(e=>e.id===def.id)!.hp>0&&steps++<300){const e=s.enemies.find(e=>e.id===def.id)!,d=Math.hypot(e.x-s.player.x,e.y-s.player.y);s.facing={x:(e.x-s.player.x)/(d||1),y:(e.y-s.player.y)/(d||1)};s=stepCombat(s,{attack:true},50);}
+-  expect(s.enemies.find(e=>e.id===def.id)!.hp).toBe(0);expect(s.deaths).toBe(0);expect(s.xp).toBeGreaterThan(0);
++  const xp=40*Math.pow(Math.floor(room.index/2)+2,2);
++  let s=isolatedDuel(room.index,def.id,xp,'kael');
++  if(def.id===TIDE_PEACEFUL_ID){
++   const initial=s.enemies.find(e=>e.id===def.id)!.hp;
++   // Both ordinary strike and power must leave the peaceful crab unharmed.
++   for(const input of [{attack:true},{power:true}]){
++    let test=isolatedDuel(room.index,def.id,xp,'kael');const target=test.enemies.find(e=>e.id===def.id)!;
++    const d=Math.hypot(target.x-test.player.x,target.y-test.player.y);test.facing={x:(target.x-test.player.x)/d,y:(target.y-test.player.y)/d};
++    test=stepCombat(test,input,50);expect(test.message).toContain('caranguejo pacífico');expect(test.enemies.find(e=>e.id===def.id)!.hp).toBe(initial);
++    expect(test.xp).toBe(xp);expect(test.defeatedEnemyIds).not.toContain(def.id);expect(test.loot).toEqual([]);
++   }
++   continue;
++  }
++  // The final boss has much more HP. A player collecting healing leaves from
++  // the first 19 rooms can enter with this finite reserve, instead of a limitless heal.
++  if(def.id===TIDE_MASTER_ID)s.stock.erva=14;
++  const healingBudget=s.stock.erva+s.bag.erva;
++  const result=fightIsolatedDuel(s,def.id,1200);s=result.state;
++  expect(s.enemies.find(e=>e.id===def.id)!.hp,`${room.index+1}/${def.id}`).toBe(0);
++  expect(s.deaths).toBe(0);expect(s.hp).toBeGreaterThan(0);expect(s.xp).toBeGreaterThan(xp);expect(result.hits).toBeGreaterThan(0);expect(result.powers).toBeGreaterThan(0);expect(result.heals).toBeLessThanOrEqual(healingBudget);
++  expect(s.stock.erva+s.bag.erva).toBe(healingBudget-result.heals);
++  if(def.boss||def.id==='river-master'){expect(result.retreats).toBeGreaterThan(0);expect(result.travel).toBeGreaterThan(0);}
+  }
+ });
+diff --git a/client/src/game/explorationCampaign.ts b/client/src/game/explorationCampaign.ts
+index a98734a..418ff48 100644
+--- a/client/src/game/explorationCampaign.ts
++++ b/client/src/game/explorationCampaign.ts
+@@ -237,7 +237,7 @@ const gardenCache=new WeakMap<CampaignRoom,ReturnType<typeof buildCampaignGarden
+ export function campaignGardens(room:CampaignRoom){let value=gardenCache.get(room);if(!value){value=buildCampaignGardens(room);gardenCache.set(room,value);}return value;}
+ const enemyCache=new Map<string,CampaignEnemy[]>();
+ export const CAMPAIGN_ENEMY_CACHE_LIMIT=64;
+-export function campaignEnemies(index:number,seed=290519+index*101):CampaignEnemy[]{const room=campaignRoom(index);if(room.biome==='frost'){let cached=snowFaunaCache.get(room.index);if(!cached){cached=distributedFauna(room,navigableWinterEnemies(room));snowFaunaCache.set(room.index,cached);}return cached;}const key=`${room.index}:${seed>>>0}`;let value=enemyCache.get(key);if(value){enemyCache.delete(key);enemyCache.set(key,value);return value;}value=moreHostiles(room.index,seed,buildCampaignEnemies(room.index,seed)).map((enemy,slot)=>{const firstWild=room.enemies.length,nearVillage=enemy.id.startsWith('wild-')&&slot===firstWild?settlementPatrol(room.index):undefined,pocket=enemy.id.startsWith('wild-')?(nearVillage??encounterPocket(room.index,seed,slot)):enemy;const position=!campaignWaterBlocks(pocket,.4,room)&&!openWorldBlocked(pocket,.4,room.index)?pocket:enemy;return {...campaignEnemyVariant(enemy,room.index,seed),x:position.x,y:position.y,detection:(enemy.detection??4)*1.5,leash:(enemy.leash??12)*1.6,previousBalanceHp:enemy.hp,hp:5*Math.ceil(enemy.hp*npcHpMultiplier(room.index)/5)};});if(enemyCache.size>=CAMPAIGN_ENEMY_CACHE_LIMIT)enemyCache.delete(enemyCache.keys().next().value!);value=distributedFauna(room,value);enemyCache.set(key,value);return value;}
++export function campaignEnemies(index:number,seed=290519+index*101):CampaignEnemy[]{const room=campaignRoom(index);if(room.biome==='frost'){let cached=snowFaunaCache.get(room.index);if(!cached){cached=distributedFauna(room,navigableWinterEnemies(room));snowFaunaCache.set(room.index,cached);}return cached;}const key=`${room.index}:${seed>>>0}`;let value=enemyCache.get(key);if(value){enemyCache.delete(key);enemyCache.set(key,value);return value;}value=moreHostiles(room.index,seed,buildCampaignEnemies(room.index,seed)).map((enemy,slot)=>{const firstWild=room.enemies.length,nearVillage=enemy.id.startsWith('wild-')&&slot===firstWild?settlementPatrol(room.index):undefined,pocket=enemy.id.startsWith('wild-')?(nearVillage??encounterPocket(room.index,seed,slot)):enemy;const position=enemy.id.startsWith('wild-')?navigableWildPosition(room,enemy,pocket):enemy;return {...campaignEnemyVariant(enemy,room.index,seed),x:position.x,y:position.y,detection:(enemy.detection??4)*1.5,leash:(enemy.leash??12)*1.6,previousBalanceHp:enemy.hp,hp:5*Math.ceil(enemy.hp*npcHpMultiplier(room.index)/5)};});if(enemyCache.size>=CAMPAIGN_ENEMY_CACHE_LIMIT)enemyCache.delete(enemyCache.keys().next().value!);value=distributedFauna(room,value);enemyCache.set(key,value);return value;}
+ 
+ /** Additional resilience; Chapter 3 already includes its earlier tenfold increase. */
+ export function npcHpMultiplier(index:number){return 5*(index>=20?1.25:index>=10?1.75:1.5);}
+@@ -273,9 +273,22 @@ function navigableWinterEnemies(room:CampaignRoom){
+  winterNavigationCache.set(room.index,enemies);
+  return enemies;
+ }
+-let lakeNavigation:((index:number,p:{x:number;y:number})=>boolean)|undefined;
++/** Check the final seeded placement against the same collision rules as play.
++ * Keep the existing point whenever viable; only relocate blocked wild spawns. */
++function navigableWildPosition(room:CampaignRoom,enemy:CampaignEnemy,pocket:CombatPoint):CombatPoint{
++ const radius=enemy.radius??.22;
++ const valid=(p:CombatPoint)=>!campaignWaterBlocks(p,.4,room)&&!openWorldBlocked(p,.4,room.index)&&Math.hypot(p.x-room.camp.x,p.y-room.camp.y)>3.3&&(!lakeNavigation||lakeNavigation(room.index,p,radius));
++ if(valid(pocket))return pocket;
++ if(valid(enemy))return enemy;
++ for(let r=.5;r<=6;r+=.5)for(let i=0;i<16;i++){
++  const angle=i*Math.PI/8,p={x:enemy.x+Math.cos(angle)*r,y:enemy.y+Math.sin(angle)*r};
++  if(valid(p)&&villageSettlements(room.index).every(t=>Math.hypot(p.x-t.x,p.y-t.y)>11))return p;
++ }
++ return enemy;
++}
++let lakeNavigation:((index:number,p:{x:number;y:number},radius?:number)=>boolean)|undefined;
+ let patrolNavigation:((index:number,p:{x:number;y:number})=>boolean)|undefined;
+-export function registerPatrolNavigation(validate:(index:number,p:{x:number;y:number})=>boolean,lakeValidate?:(index:number,p:{x:number;y:number})=>boolean){patrolNavigation=validate;lakeNavigation=lakeValidate;winterNavigationCache.clear();patrolCache.clear();enemyCache.clear();faunaCache.clear();snowFaunaCache.clear();}
++export function registerPatrolNavigation(validate:(index:number,p:{x:number;y:number})=>boolean,lakeValidate?:(index:number,p:{x:number;y:number},radius?:number)=>boolean){patrolNavigation=validate;lakeNavigation=lakeValidate;winterNavigationCache.clear();patrolCache.clear();enemyCache.clear();faunaCache.clear();snowFaunaCache.clear();}
+ 
+ /** Fixed, cached reinforcements: no per-frame navigation searches or random respawns. */
+ function moreHostiles(index:number,seed:number,base:CampaignEnemy[]){const out=[...base],sources=base.filter(e=>!e.boss&&!e.subBoss&&e.id!==TIDE_PEACEFUL_ID),room=campaignRoom(index);if(!sources.length)return out;for(let i=0;i<Math.max(5,Math.ceil(sources.length*.6));i++){const source=sources[i%sources.length];for(let attempt=0;attempt<32;attempt++){const a=(i+attempt*.7+seed%11)*2.399,r=5+(attempt%9),p={x:source.x+Math.cos(a)*r,y:source.y+Math.sin(a)*r};if(campaignWaterBlocks(p,.4,room)||openWorldBlocked(p,.4,index)||index>=30&&nascentesBlocked(p,.4,true,index)||lakeNavigation&&!lakeNavigation(index,p)||villageSettlements(index).some(v=>Math.hypot(v.x-p.x,v.y-p.y)<11)||out.some(e=>Math.hypot(e.x-p.x,e.y-p.y)<3.4))continue;out.push({...source,...p,id:`reinforcement-${index}-${i}`,boss:false,subBoss:false});break;}}return out;}
+diff --git a/client/src/game/explorationCampaignRender.test.ts b/client/src/game/explorationCampaignRender.test.ts
+index fd8b7e8..b4ed7f0 100644
+--- a/client/src/game/explorationCampaignRender.test.ts
++++ b/client/src/game/explorationCampaignRender.test.ts
+@@ -4,12 +4,12 @@ import {renderToStaticMarkup} from 'react-dom/server';
+ import {it,expect,vi} from 'vitest';
+ vi.stubGlobal('React',React);
+ import {createCombatState,combatSnapshot,tickCombatPortal} from './explorationCombat';
+-import {EXPLORATION_ROOMS} from './explorationCampaign';
++import {EXPLORATION_ROOMS,campaignEnemies} from './explorationCampaign';
+ import {combatView,drawCombatPilot,type HostileInteraction} from './explorationCombatView';
+ import {worldEnemyDefinitions,worldEnemyIndex} from './explorationWilderness';
+ import {journeyEnemyActive} from './explorationFirstJourney';
+ import {TIDE_PEACEFUL_ID} from './explorationTides';
+-import {TIDE_LOADING_SCENES} from '../lib/loadingScenes';
++import {LOADING_SCENES,TIDE_LOADING_SCENES,roomArtwork} from '../lib/loadingScenes';
+ import ExplorationCombatPilot from '../components/ExplorationCombatPilot';
+ import CombatInventory from '../components/CombatInventory';
+ it.each(EXPLORATION_ROOMS)('room $index: UI, minimap and live-NPC renderer use the active room',room=>{
+@@ -54,7 +54,9 @@ it('completed rooms show automatic portal feedback without replay or advancement
+  const s=createCombatState(9,42);s.completedRooms=Array.from({length:10},(_,i)=>i);s.completed=true;s.cards=['roots'];s.activeCard='roots';
+  const markup=renderToStaticMarkup(React.createElement(ExplorationCombatPilot,{soundOn:false,onToggleSound:()=>{},profile:null,progress:combatSnapshot(s),onSave:()=>{},onBack:()=>{}}));
+  expect(markup).toContain('Preparando sua jornada');
+- expect(TIDE_LOADING_SCENES.some(scene=>markup.includes('srcSet="'+scene.portrait+'"')&&markup.includes('src="'+scene.landscape+'"'))).toBe(true);
++ // SSR has no Image/decode; the initial scene must remain visible until the next pair is ready.
++ expect(markup).toContain('srcSet="'+LOADING_SCENES[0].portrait+'"');expect(markup).toContain('src="'+LOADING_SCENES[0].landscape+'"');
++ const scene=roomArtwork('room:10',LOADING_SCENES[0],campaignEnemies(10,42),()=>.5);expect(TIDE_LOADING_SCENES).toContain(scene);
+  expect(markup).not.toContain('Repetir esta sala');expect(markup).not.toContain('Avançar para sala');
+  let portal=s;
+  for(let step=0;step<16;step++)portal=tickCombatPortal(portal,50);
+diff --git a/client/src/game/explorationChapter3.test.ts b/client/src/game/explorationChapter3.test.ts
+index 03c7888..8dbc666 100644
+--- a/client/src/game/explorationChapter3.test.ts
++++ b/client/src/game/explorationChapter3.test.ts
+@@ -1,4 +1,4 @@
+-import {it,expect,vi} from 'vitest';
++import {it,expect,vi,beforeEach,afterEach} from 'vitest';
+ import React from 'react';
+ import {renderToStaticMarkup} from 'react-dom/server';
+ import {EXPLORATION_ROOMS,campaignRoom,campaignEnemies,rareDropChance} from './explorationCampaign';
+@@ -7,13 +7,14 @@ import {hazardPhase} from './explorationHazards';
+ import {explorationBestiary} from './explorationGuide';
+ import {normalizeExplorationAudio,DEFAULT_EXPLORATION_AUDIO,AMBIENCE_MASTER_GAIN,loadExplorationAudio,saveExplorationAudio,EXPLORATION_AUDIO_KEY} from './explorationAudio';
+ import {ExplorationBestiary,ExplorationRoomManual,ExplorationTutorial} from '../components/ExplorationFieldGuide';
+-vi.stubGlobal('React',React);
++beforeEach(()=>{vi.stubGlobal('React',React);});
++afterEach(()=>{vi.unstubAllGlobals();});
+ const read=(s:ReturnType<typeof createCombatState>)=>{const r=readCombatState(combatSnapshot(s));if(!r.supported)throw Error('Unsupported');return r.state;};
+ it('extends a completed chapter2 into room21 without grants or checkpoint loss',()=>{let s=createCombatState(19);s.completedRooms=Array.from({length:20},(_,i)=>i);s.claimedRooms=[...s.completedRooms];s.completed=true;s.xp=4321;s.hp=77;s.stock.ambar=81;s.cards=['roots','tide'];s.activeCard='tide';s.roomStars={'19':3};s.portalElapsed=800;s=read(s);const next=tickCombatPortal(s,50);expect(next.roomIndex).toBe(20);expect(next.xp).toBe(4321);expect(next.hp).toBe(77);expect(next.stock).toEqual(s.stock);expect(next.cards).toEqual(['roots','tide']);expect(next.roomStars['19']).toBe(3);expect(next.completedRooms).toHaveLength(20);expect(read(next).roomIndex).toBe(20);});
+-it('authors10 distinct rooms and gradually increases population, levels and a fivefold master',()=>{expect(EXPLORATION_ROOMS).toHaveLength(41);const rooms=EXPLORATION_ROOMS.slice(20,30);expect(new Set(rooms.map(r=>JSON.stringify([r.walls,r.switches,r.key,r.exit]))).size).toBe(10);expect(rooms.every(r=>r.biome==='autumn')).toBe(true);expect(campaignEnemies(29,42).length).toBeGreaterThan(campaignEnemies(20,42).length);const boss=rooms[9].enemies.find(e=>e.boss)!;const common=rooms[9].enemies.find(e=>e.spriteRow===0)!;expect(boss.hp).toBe(common.hp*5);expect(rareDropChance(common)).toBeLessThanOrEqual(.55);});
++it('authors10 distinct rooms and gradually increases population, levels and a fivefold master',()=>{expect(EXPLORATION_ROOMS).toHaveLength(50);const rooms=EXPLORATION_ROOMS.slice(20,30);expect(new Set(rooms.map(r=>JSON.stringify([r.walls,r.switches,r.key,r.exit]))).size).toBe(10);expect(rooms.every(r=>r.biome==='autumn')).toBe(true);expect(campaignEnemies(29,42).length).toBeGreaterThan(campaignEnemies(20,42).length);const boss=rooms[9].enemies.find(e=>e.boss)!;const common=rooms[9].enemies.find(e=>e.spriteRow===0)!;expect(boss.hp).toBe(common.hp*5);expect(rareDropChance(common)).toBeLessThanOrEqual(.55);});
+ it('hazards warn, damage only when active and retain their phase after reload',()=>{let s=createCombatState(20);s.completedRooms=Array.from({length:20},(_,i)=>i);const h=campaignRoom(20).hazards![0];s.enemies.forEach(e=>{e.hp=0;e.respawnAt=1e9;});s.player={x:h.x,y:h.y};s.time=h.period-h.offset-500;expect(hazardPhase(h,s.time)).toBe('warning');const safe=stepCombat(s,{},0);expect(safe.hp).toBe(100);s.time=h.period-h.offset+50;const hit=stepCombat(s,{},0);expect(hit.hp).toBe(88);expect(stepCombat(hit,{},50).hp).toBe(88);expect(hazardPhase(h,read(hit).time)).toBe('active');s.player={...campaignRoom(20).camp};expect(stepCombat(s,{},0).hp).toBe(100);});
+ it('amber card changes actual power damage and survives reload; unowned card cannot equip',()=>{const make=()=>{const s=createCombatState(20,42);s.completedRooms=Array.from({length:20},(_,i)=>i);s.xp=12000;s.hp=combatMaxHp(s.xp);s.player={x:4,y:6.5};s.facing={x:1,y:0};s.cards=['amber'];return s;};const plain=make(),equipped=equipCombatCard(make(),'amber');expect(equipCombatCard(createCombatState(),'amber').activeCard).toBeNull();const a=stepCombat(plain,{power:true},0),b=stepCombat(equipped,{power:true},0);expect(b.enemies[0].hp).toBeLessThan(a.enemies[0].hp);expect(b.energy).toBe(75);expect(read(b).activeCard).toBe('amber');});
+-it('guide renders all live NPC families, mechanics and30 room plans without enabling locks',()=>{const entries=explorationBestiary();for(const r of EXPLORATION_ROOMS)for(const e of campaignEnemies(r.index,42))expect(entries.some(g=>g.name===e.name&&g.minLevel<=e.level&&g.maxLevel>=e.level)).toBe(true);const html=renderToStaticMarkup(React.createElement(ExplorationBestiary));expect(html).toContain('Mestre do Âmbar');expect(html).toContain('Coração do Âmbar');const game=createCombatState(20);game.completedRooms=Array.from({length:20},(_,i)=>i);const manual=renderToStaticMarkup(React.createElement(ExplorationRoomManual,{game}));expect(manual).toContain('Mapa completo da sala 21');expect(manual.match(/<option/g)).toHaveLength(40);expect(manual).not.toContain('onContinue');expect(renderToStaticMarkup(React.createElement(ExplorationTutorial))).toContain('espinhos');});
+-it('clamps and safely persists the three independent audio preferences',()=>{expect(normalizeExplorationAudio({npcs:9,ambience:-1,effects:NaN})).toEqual({npcs:1,ambience:0,effects:DEFAULT_EXPLORATION_AUDIO.effects});const values=new Map<string,string>();vi.stubGlobal('localStorage',{getItem:(k:string)=>values.get(k)??null,setItem:(k:string,v:string)=>values.set(k,v)});saveExplorationAudio({npcs:.2,ambience:.4,effects:.6});expect(loadExplorationAudio()).toEqual({npcs:.2,ambience:.4,effects:.6});values.set(EXPLORATION_AUDIO_KEY,'bad json');expect(loadExplorationAudio()).toEqual(DEFAULT_EXPLORATION_AUDIO);vi.unstubAllGlobals();vi.stubGlobal('React',React);});
+-it('routes NPC, ambience and action sounds independently and silences all buses during pause',async()=>{const gains:{gain:{value:number;setTargetAtTime:ReturnType<typeof vi.fn>};connect:ReturnType<typeof vi.fn>}[]=[];let oscillators=0;class FakeAudioContext{state='running';currentTime=0;sampleRate=8000;destination={};createBuffer(_channels:number,length:number){return {getChannelData:()=>new Float32Array(length)}};createBufferSource(){return {connect:vi.fn(),start:vi.fn(),stop:vi.fn(),disconnect:vi.fn()}};createBiquadFilter(){return {frequency:{value:0},Q:{value:0},connect:vi.fn(),disconnect:vi.fn()}};createGain(){const g={gain:{value:0,setTargetAtTime:vi.fn()},connect:vi.fn(),disconnect:vi.fn()};gains.push(g);return g;}createOscillator(){oscillators++;return {type:'sine',frequency:{value:0,setValueAtTime:vi.fn(),exponentialRampToValueAtTime:vi.fn()},connect:vi.fn(),start:vi.fn(),stop:vi.fn(),disconnect:vi.fn()};}close(){this.state='closed';return Promise.resolve();}}vi.stubGlobal('window',{AudioContext:FakeAudioContext});const {ExplorationAudio}=await import('./explorationAudio');const controller=new ExplorationAudio();controller.configure({npcs:.2,ambience:.4,effects:.6},true);controller.unlock();expect(gains[0].gain.setTargetAtTime).toHaveBeenLastCalledWith(.4*AMBIENCE_MASTER_GAIN,0,.08);expect(gains[1].gain.setTargetAtTime).toHaveBeenLastCalledWith(.2,0,.05);expect(gains[2].gain.setTargetAtTime).toHaveBeenLastCalledWith(.6,0,.05);controller.configure(DEFAULT_EXPLORATION_AUDIO,false);for(const g of gains.slice(0,3))expect(g.gain.setTargetAtTime.mock.calls.at(-1)?.[0]).toBe(0);controller.cue();controller.action('power');expect(oscillators).toBe(1);controller.dispose();vi.unstubAllGlobals();vi.stubGlobal('React',React);});
+-it('hides masters on the whole-room overview while retaining close-camera labels',async()=>{const {combatView,drawCombatPilot}=await import('./explorationCombatView');const s=createCombatState(29,42),empty={complete:false,naturalWidth:0} as HTMLImageElement;const run=(overview:boolean)=>{const labels:string[]=[];const ctx=new Proxy({fillText:(t:string)=>labels.push(t),measureText:()=>({width:40}),createRadialGradient:()=>({addColorStop:()=>{}}),createLinearGradient:()=>({addColorStop:()=>{}})},{get:(o,k)=>k in o?o[k as keyof typeof o]:()=>{}}) as unknown as CanvasRenderingContext2D;drawCombatPilot(ctx,844,390,s,empty,empty,empty,1,overview,true);return labels.filter(t=>t.includes(' · Nv '));};expect(run(true)).toHaveLength(0);const v=combatView(844,390,s.player);const visible=s.enemies.filter(e=>{const x=v.left+e.x*v.tile,y=v.top+e.y*v.tile;return x>=-v.tile*3&&x<=844+v.tile*3&&y>=-v.tile*3&&y<=390+v.tile*3;});expect(run(false)).toHaveLength(visible.length);expect(s.enemies.length).toBeGreaterThan(visible.length);});
++it('guide renders all live NPC families, mechanics and all 50 room plans without enabling locks',()=>{const entries=explorationBestiary();for(const r of EXPLORATION_ROOMS)for(const e of campaignEnemies(r.index,42))expect(entries.some(g=>g.name===e.name&&g.minLevel<=e.level&&g.maxLevel>=e.level)).toBe(true);const html=renderToStaticMarkup(React.createElement(ExplorationBestiary));expect(html).toContain('Mestre do Âmbar');expect(html).toContain('Coração do Âmbar');const game=createCombatState(20);game.completedRooms=Array.from({length:20},(_,i)=>i);const manual=renderToStaticMarkup(React.createElement(ExplorationRoomManual,{game}));expect(manual).toContain('Mapa completo da sala 21');expect(manual.match(/<option/g)).toHaveLength(50);expect(manual).not.toContain('onContinue');expect(renderToStaticMarkup(React.createElement(ExplorationTutorial))).toContain('espinhos');});
++it('clamps and safely persists the three independent audio preferences',()=>{expect(normalizeExplorationAudio({npcs:9,ambience:-1,effects:NaN})).toEqual({npcs:1,ambience:0,effects:DEFAULT_EXPLORATION_AUDIO.effects});const values=new Map<string,string>();vi.stubGlobal('localStorage',{getItem:(k:string)=>values.get(k)??null,setItem:(k:string,v:string)=>values.set(k,v)});saveExplorationAudio({npcs:.2,ambience:.4,effects:.6});expect(loadExplorationAudio()).toEqual({npcs:.2,ambience:.4,effects:.6});values.set(EXPLORATION_AUDIO_KEY,'bad json');expect(loadExplorationAudio()).toEqual(DEFAULT_EXPLORATION_AUDIO);});
++it('routes NPC, ambience and action sounds independently and silences all buses during pause',async()=>{const gains:{gain:{value:number;setTargetAtTime:ReturnType<typeof vi.fn>};connect:ReturnType<typeof vi.fn>}[]=[];let oscillators=0;class FakeAudioContext{state='running';currentTime=0;sampleRate=8000;destination={};createBuffer(_channels:number,length:number){return {getChannelData:()=>new Float32Array(length)}};createBufferSource(){return {connect:vi.fn(),start:vi.fn(),stop:vi.fn(),disconnect:vi.fn()}};createBiquadFilter(){return {frequency:{value:0},Q:{value:0},connect:vi.fn(),disconnect:vi.fn()}};createGain(){const g={gain:{value:0,setTargetAtTime:vi.fn()},connect:vi.fn(),disconnect:vi.fn()};gains.push(g);return g;}createOscillator(){oscillators++;return {type:'sine',frequency:{value:0,setValueAtTime:vi.fn(),exponentialRampToValueAtTime:vi.fn()},connect:vi.fn(),start:vi.fn(),stop:vi.fn(),disconnect:vi.fn()};}close(){this.state='closed';return Promise.resolve();}}vi.stubGlobal('window',{AudioContext:FakeAudioContext});const {ExplorationAudio}=await import('./explorationAudio');const {volume}=await import('./score');const controller=new ExplorationAudio();controller.configure({npcs:.2,ambience:.4,effects:.6},true);controller.unlock();expect(gains[0].gain.setTargetAtTime).toHaveBeenLastCalledWith(.4*AMBIENCE_MASTER_GAIN*volume*.45,0,.08);expect(gains[1].gain.setTargetAtTime).toHaveBeenLastCalledWith(.2*volume*1.45,0,.05);expect(gains[2].gain.setTargetAtTime).toHaveBeenLastCalledWith(.6*volume*1.24,0,.05);controller.configure(DEFAULT_EXPLORATION_AUDIO,false);for(const g of gains.slice(0,3))expect(g.gain.setTargetAtTime.mock.calls.at(-1)?.[0]).toBe(0);controller.cue();controller.action('power');expect(oscillators).toBe(1);controller.dispose();});
++it('hides masters on the whole-room overview while retaining close-camera labels',async()=>{const {combatView,drawCombatPilot}=await import('./explorationCombatView');const s=createCombatState(29,42),empty={complete:false,naturalWidth:0} as HTMLImageElement;const run=(overview:boolean)=>{const labels:string[]=[];const ctx=new Proxy({fillText:(t:string)=>labels.push(t),measureText:()=>({width:40}),createRadialGradient:()=>({addColorStop:()=>{}}),createLinearGradient:()=>({addColorStop:()=>{}})},{get:(o,k)=>k in o?o[k as keyof typeof o]:()=>{}}) as unknown as CanvasRenderingContext2D;drawCombatPilot(ctx,844,390,s,empty,empty,empty,1,overview,true);return labels.filter(t=>/^(?:.* · )?Nv \d+$/.test(t));};expect(run(true)).toHaveLength(0);const v=combatView(844,390,s.player);const visible=s.enemies.filter(e=>{const x=v.left+e.x*v.tile,y=v.top+e.y*v.tile;return x>=-v.tile*3&&x<=844+v.tile*3&&y>=-v.tile*3&&y<=390+v.tile*3;});expect(run(false)).toHaveLength(visible.length);expect(s.enemies.length).toBeGreaterThan(visible.length);});
+diff --git a/client/src/game/explorationChapter4TestAccess.test.tsx b/client/src/game/explorationChapter4TestAccess.test.tsx
+index bb8bfd8..18c682c 100644
+--- a/client/src/game/explorationChapter4TestAccess.test.tsx
++++ b/client/src/game/explorationChapter4TestAccess.test.tsx
+@@ -3,11 +3,12 @@ import {renderToStaticMarkup} from 'react-dom/server';
+ import {it,expect,vi} from 'vitest';
+ import {createCombatState,combatSnapshot,readCombatState,travelCombatPortal,rememberCombatRoom} from './explorationCombat';
+ import {startExplorationTestRoom,recoverExplorationCheckpoint,explorationRoomStatus,startExplorationReplay} from './explorationSelection';
++import {EXPLORATION_ROOMS} from './explorationCampaign';
+ import {chapter4TestAccess} from './explorationNascentesLayout';
+ import ExplorationCampaignMap from '../components/ExplorationCampaignMap';
+ vi.stubGlobal('React',React);
+ const completed=(n:number)=>Array.from({length:n},(_,i)=>i);
+-it('shows all chapter4 rooms locked for a fresh account, without inspection entries',()=>{const s=createCombatState(0);const html=renderToStaticMarkup(<ExplorationCampaignMap state={s} onContinue={()=>{}} onReplay={()=>{}} onReview={()=>{}}/>);expect(html).not.toContain('Disponível para teste');expect(html.match(/Bloqueada. Ver desafio e recompensa/g)).toHaveLength(39);expect(html).toContain('0/40 salas concluídas');expect(s.completedRooms).toEqual([]);});
++it('shows all chapter4 rooms locked for a fresh account, without inspection entries',()=>{const s=createCombatState(0);const html=renderToStaticMarkup(<ExplorationCampaignMap state={s} onContinue={()=>{}} onReplay={()=>{}} onReview={()=>{}}/>);expect(html).not.toContain('Disponível para teste');expect(html).toContain('aria-busy="true"');expect(html).toContain('0/50 salas concluídas');expect(EXPLORATION_ROOMS.filter(r=>explorationRoomStatus(s,r.index)==='locked')).toHaveLength(49);expect(explorationRoomStatus(s,0)).toBe('current');for(const r of EXPLORATION_ROOMS.slice(30)){expect(chapter4TestAccess(r.index)).toBe(false);expect(explorationRoomStatus(s,r.index)).toBe('locked');}expect(s.completedRooms).toEqual([]);});
+ for(let index=30;index<40;index++)it(`blocks direct test/replay access to unearned room ${index+1}`,()=>{const base=createCombatState(0),before=JSON.stringify(combatSnapshot(base));expect(chapter4TestAccess(index)).toBe(false);expect(startExplorationTestRoom(base,index)).toBe(base);expect(startExplorationReplay(base,index)).toBeNull();expect(travelCombatPortal(base,index)).toBe(base);expect(JSON.stringify(combatSnapshot(base))).toBe(before);});
+ it('unlocks room31 after room30 and each following room in order, preserving completed-room replay',()=>{for(let frontier=29;frontier<40;frontier++){const s=createCombatState(frontier);s.completedRooms=completed(frontier);s.claimedRooms=[...s.completedRooms];expect(recoverExplorationCheckpoint(s)).toBe(s);expect(explorationRoomStatus(s,frontier)).toBe('current');for(let n=frontier+1;n<40;n++)expect(explorationRoomStatus(s,n)).toBe('locked');if(frontier<39){s.portalTarget=frontier+1;expect(travelCombatPortal(s)).toBe(s);s.completedRooms.push(frontier);expect(travelCombatPortal(s).roomIndex).toBe(frontier+1);}if(frontier>30)expect(startExplorationReplay(s,30)?.roomIndex).toBe(30);}});
+ it('returns an old test jump to the first unfinished chapter4 room without losing economy, stars or visit memories',()=>{const s=createCombatState(38);s.completedRooms=completed(32);s.claimedRooms=[...s.completedRooms];s.xp=900;s.bag.ambar=7;s.stock.fibra=20;s.village!.coins=73;s.roomStars={30:3};const prior=createCombatState(32);prior.roomCollectedFibers=5;s.roomVisits={32:rememberCombatRoom(prior)};const r=recoverExplorationCheckpoint(s);expect(r.roomIndex).toBe(32);expect(r.roomCollectedFibers).toBe(5);expect(r.completedRooms).toEqual(completed(32));expect(r.claimedRooms).toEqual(completed(32));expect(r.roomStars).toEqual({30:3});expect(r.xp).toBe(900);expect(r.bag.ambar).toBe(7);expect(r.stock.fibra).toBe(20);expect(r.village!.coins).toBe(73);expect(r.roomVisits![38]).toBeDefined();expect(r.gateOpen).toBe(false);expect(recoverExplorationCheckpoint(r)).toBe(r);const read=readCombatState(combatSnapshot(r));expect(read.supported).toBe(true);if(read.supported)expect(read.state.roomIndex).toBe(32);});
+diff --git a/client/src/game/explorationCombat.ts b/client/src/game/explorationCombat.ts
+index f1872c1..0df21af 100644
+--- a/client/src/game/explorationCombat.ts
++++ b/client/src/game/explorationCombat.ts
+@@ -1203,7 +1203,7 @@ export function travelCombatPortal(current:CombatState,visitedRoom?:number):Comb
+  next.player=nearestPilotPoint(target>=FROST_ROOM_INDEX?campaignRoom(target).camp:{x:arrival.x+(target>current.roomIndex?2:-1.7),y:arrival.y+(target>=30?.4:0)},next.gateOpen,target,next.workshop);next.invulnerableUntil=current.time+2500;next.message=`${campaignRoom(target).title}. Passagens já liberadas permanecem abertas.`;return next;
+ }
+ 
+-registerPatrolNavigation((index,p)=>pilotWalkable(p,false,.5,index)&&pilotRoute(campaignRoom(index).camp,p,false,index).length>0,(index,p)=>pilotWalkable(p,false,.5,index));
++registerPatrolNavigation((index,p)=>pilotWalkable(p,false,.5,index)&&pilotRoute(campaignRoom(index).camp,p,false,index).length>0,(index,p,radius=.5)=>pilotWalkable(p,false,radius,index));
+ 
+ registerMiningDropNavigation((p,index,w)=>pilotWalkable(p,true,.22,index,w));
+ 
+diff --git a/client/src/game/explorationDuelFixture.ts b/client/src/game/explorationDuelFixture.ts
+new file mode 100644
+index 0000000..1d9ca23
+--- /dev/null
++++ b/client/src/game/explorationDuelFixture.ts
+@@ -0,0 +1,41 @@
++// Deterministic, isolated engine fixture. The only initial concessions are the
++// selected starter/loadout, earned progress and placing the hero near one encounter.
++// All strikes, movement, charge avoidance and healing then use game commands.
++import {clearPilotLine,combatMaxHp,consumeCombatItem,createCombatState,equipCombatCharm,moveCombatPoint,pilotWalkable,stepCombat,type CombatInput,type CombatState} from './explorationCombat';
++import {combatSuspended} from './explorationCivic';
++import {changeLegend,legendWeapon} from './explorationLegends';
++
++export function isolatedDuel(room:number,id:string,xp:number,starter:'kael'|'lyra',seed?:number){
++ let s=createCombatState(room,seed);s.completedRooms=Array.from({length:room},(_,i)=>i);s.claimedRooms=[...s.completedRooms];s.xp=xp;s.hp=combatMaxHp(xp);
++ s.legends={unlocked:[starter],active:null,weapons:[],weapon:null};s=changeLegend(s,undefined,{type:'select',id:starter});
++ // The brooch is awarded on completing the first room; the Roots card is
++ // earned at the forest master. Use only rewards from prior rooms.
++ if(room>0&&starter==='kael'){s.equipmentOwned=true;s=equipCombatCharm(s);}
++ if(room>=10&&starter==='kael'){s.cards=['roots'];s.activeCard='roots';}
++ const target=s.enemies.find(e=>e.id===id);if(!target)throw Error(`Missing encounter ${id} in room ${room+1}`);
++ for(const enemy of s.enemies)if(enemy.id!==id){enemy.hp=0;enemy.respawnAt=1e9;}
++ const range=starter==='lyra'?3.8:1.3;
++ const approach=Array.from({length:16},(_,i)=>({x:target.x+Math.cos(i*Math.PI/8)*range,y:target.y+Math.sin(i*Math.PI/8)*range})).find(p=>pilotWalkable(p,s.gateOpen,.22,room,s.workshop)&&!combatSuspended({...s,player:p})&&clearPilotLine(p,target,s.gateOpen,room,s.workshop));
++ if(!approach)throw Error(`No clear approach for ${id} in room ${room+1}`);s.player=approach;
++ return s;
++}
++
++export function fightIsolatedDuel(s:CombatState,id:string,maxSteps:number){
++ const ranged=s.legends?.active==='lyra';let hits=0,heals=0,powers=0,travel=0,retreats=0;
++ const weapon=legendWeapon(s);if(!weapon)throw Error('Starter weapon should be equipped');
++ for(let steps=0;steps<maxSteps;steps++){
++  const e=s.enemies.find(e=>e.id===id)!;if(!e.hp||s.deaths)break;
++  if(s.hp<.6*combatMaxHp(s.xp)&&s.stock.erva+s.bag.erva>0){const next=consumeCombatItem(s,'erva');if(next!==s)heals++;s=next;}
++  const d=Math.hypot(e.x-s.player.x,e.y-s.player.y),vx=(e.x-s.player.x)/(d||1),vy=(e.y-s.player.y)/(d||1);
++  const retreat=((e.windupUntil??0)>s.time&&d<(ranged?2.6:2.4))||(ranged&&d<3.6);
++  const input:CombatInput={};
++  if(retreat||d>(ranged?4.4:1.45)||!clearPilotLine(s.player,e,s.gateOpen,s.roomIndex,s.workshop)){
++   const a=Math.atan2(vy,vx)+(retreat?Math.PI:0),angles=[0,Math.PI/4,-Math.PI/4,Math.PI/2,-Math.PI/2,Math.PI*3/4,-Math.PI*3/4];
++   const dir=angles.map(o=>({dx:Math.cos(a+o),dy:Math.sin(a+o)})).find(candidate=>{const p=moveCombatPoint(s.player,candidate.dx*.15,candidate.dy*.15,s.gateOpen,.22,s.roomIndex,s.workshop);return Math.hypot(p.x-s.player.x,p.y-s.player.y)>.05&&!combatSuspended({...s,player:p});});
++   if(dir){Object.assign(input,dir);if(retreat)retreats++;}
++  }else if(s.time+50>=s.attackAt){s.facing={x:vx,y:vy};input.power=!ranged&&s.energy>=25&&d<=1.45;input.attack=!input.power;}
++  const before=s;s=stepCombat(s,input,50);if(s.energy<before.energy)powers++;
++  travel+=Math.hypot(s.player.x-before.player.x,s.player.y-before.player.y);if(s.enemies.find(e=>e.id===id)!.hp<e.hp)hits++;
++ }
++ return {state:s,hits,heals,powers,travel,retreats};
++}
+diff --git a/client/src/game/explorationFunctionalRegression.test.ts b/client/src/game/explorationFunctionalRegression.test.ts
+new file mode 100644
+index 0000000..cddeb08
+--- /dev/null
++++ b/client/src/game/explorationFunctionalRegression.test.ts
+@@ -0,0 +1,62 @@
++import {expect,it} from 'vitest';
++import {campaignEnemies,campaignRoom,campaignWaterBlocks} from './explorationCampaign';
++import {combatSnapshot,createCombatState,pilotWalkable,readCombatState} from './explorationCombat';
++import {activeVillageDefinitions,chapterVillagerIdentity,villagerAppearance,villageSettlements} from './explorationVillageLayout';
++import {readVillage,tickVillage,villageSnapshot} from './explorationVillage';
++import {lakeResources} from './explorationWorkshop';
++import {validResourceSaveId} from './explorationWoodlandResources';
++import {guardianAuthErrorMessage} from '../lib/authErrors';
++
++it('keeps a real guard, one legacy trainer and unique identities when room one matures',()=>{
++ let s=createCombatState(0);
++ const grow=(stage:number)=>Object.fromEntries(villageSettlements(0).map(t=>[t.id,stage]));
++ s.village!.growth=grow(0);
++ const before=activeVillageDefinitions(s.village,0);
++ expect(before.some(d=>d.kind==='guard')).toBe(false);
++ expect(before.filter(d=>d.id==='bento'||d.id==='maia')).toHaveLength(2);
++ s=tickVillage(s,0,1000);
++ s.village!.wins.bento=3;
++ s.village!.wins.maia=2;
++ s.village!.growth=grow(24);
++ s=tickVillage(s,0,1001);
++ const mature=activeVillageDefinitions(s.village,0), guard=mature.find(d=>d.kind==='guard');
++ expect(guard).toBeDefined();
++ expect(guard!.name).toBe(chapterVillagerIdentity(guard!).name);
++ expect(mature.filter(d=>d.id==='bento'||d.id==='maia')).toHaveLength(1);
++ expect(new Set(mature.map(villagerAppearance)).size).toBe(mature.length);
++ expect(s.village!.people[guard!.id]).toBeDefined();
++ const loaded=readVillage(villageSnapshot(s.village!));
++ expect(loaded.wins.bento).toBe(3);
++ expect(loaded.wins.maia).toBe(2);
++ expect(activeVillageDefinitions(loaded,0)).toEqual(mature);
++});
++
++it('provides a reachable mineral beside the formerly empty lake in room 13',()=>{
++ const room=campaignRoom(12),resources=lakeResources(12).filter(n=>n.id.startsWith('l12:0:'));
++ expect(resources.length).toBeGreaterThan(0);
++ for(const node of resources){
++  expect(validResourceSaveId(node.id)).toBe(true);
++  expect(campaignWaterBlocks(node,.3,room)).toBe(false);
++  expect(Array.from({length:16},(_,i)=>({x:node.x+Math.cos(i*Math.PI/8),y:node.y+Math.sin(i*Math.PI/8)})).some(p=>pilotWalkable(p,true,.22,12))).toBe(true);
++ }
++});
++
++it('validates final seeded wild placements in all three lower chapters and preserves their IDs on reload',()=>{
++ for(let room=1;room<30;room++)for(let seed=1;seed<=30;seed++){
++  for(const e of campaignEnemies(room,seed).filter(e=>e.id.startsWith('wild-'))){
++   expect(pilotWalkable(e,false,e.radius,room),`${room}/${seed}/${e.id} (${e.x}, ${e.y})`).toBe(true);
++   expect(Math.hypot(e.x-campaignRoom(room).camp.x,e.y-campaignRoom(room).camp.y)).toBeGreaterThan(3.3);
++  }
++ }
++ const s=createCombatState(2,2);s.completedRooms=[0,1];s.claimedRooms=[0,1];
++ const e=s.enemies.find(e=>e.id==='wild-0-0')!;
++ expect(e).toBeDefined();
++ const read=readCombatState(combatSnapshot(s));
++ expect(read.supported).toBe(true);
++ if(read.supported)expect(read.state.enemies.find(q=>q.id===e.id)?.hp).toBe(e.hp);
++},20000);
++
++it('does not disclose whether a user exists through credential error wording',()=>{
++ const codes=['auth/user-not-found','auth/wrong-password','auth/invalid-credential'];
++ expect(new Set(codes.map(code=>guardianAuthErrorMessage({code}))).size).toBe(1);
++});
+diff --git a/client/src/game/explorationHudBalance.test.ts b/client/src/game/explorationHudBalance.test.ts
+index 3622ba4..219ee83 100644
+--- a/client/src/game/explorationHudBalance.test.ts
++++ b/client/src/game/explorationHudBalance.test.ts
+@@ -1,24 +1,35 @@
+ import {describe,it,expect} from 'vitest';
+-import {campaignEnemies,campaignRoom,npcHpMultiplier} from './explorationCampaign';
++import {campaignEnemies,npcHpMultiplier} from './explorationCampaign';
+ import {createCombatState,readCombatState,combatSnapshot,normalizeQuickItems,setCombatQuickItem,useCombatQuickItem,advanceCombatRoom} from './explorationCombat';
+ describe('Exploration resilience and quick consumables',()=>{
+- for(const index of [0,9,10,19,20,29])it(`increases every enemy including masters in room ${index+1} and migrates once`,()=>{
+-  const definitions=campaignEnemies(index),s=createCombatState(index);s.completedRooms=Array.from({length:index},(_,i)=>i);
+-  expect(definitions.length).toBeGreaterThan(0);
+-  for(const def of definitions)expect(def.hp).toBe(5*Math.ceil(def.previousBalanceHp!*npcHpMultiplier(index)/5));
+-  s.enemies.forEach((e,i)=>{e.hp=i===0?definitions[i].previousBalanceHp!*.4:0;});
+-  const old={...combatSnapshot(s),npcBalanceVersion:undefined};
++ for(const index of [0,9,10,19,20,29])it(`increases legacy enemies including masters in room ${index+1} and migrates once`,()=>{
++  const s=createCombatState(index);s.completedRooms=Array.from({length:index},(_,i)=>i);
++  const definitions=campaignEnemies(index,s.encounterSeed),byId=new Map(definitions.map(d=>[d.id,d]));
++  const legacy=definitions.filter(d=>d.previousBalanceHp!==undefined),newFauna=definitions.filter(d=>d.previousBalanceHp===undefined);
++  expect(legacy.length).toBeGreaterThan(1);expect(newFauna.length).toBeGreaterThan(0);
++  for(const def of legacy)expect(def.hp).toBe(5*Math.ceil(def.previousBalanceHp!*npcHpMultiplier(index)/5));
++  for(const def of newFauna){expect(Number.isFinite(def.hp)).toBe(true);expect(def.hp).toBeGreaterThan(0);}
++  const damaged=legacy[0].id;
++  // A save from before the rebalance contains only creatures that then existed.
++  const enemies=s.enemies.filter(e=>legacy.some(d=>d.id===e.id)).map(e=>({...e,hp:e.id===damaged?byId.get(e.id)!.previousBalanceHp!*.4:0}));
++  const old={...combatSnapshot(s),enemies,npcBalanceVersion:undefined};
+   const read=readCombatState(old);if(!read.supported)throw Error('unsupported');
+-  expect(read.state.enemies[0].hp).toBeCloseTo(definitions[0].hp*.4);
+-  expect(read.state.enemies[1].hp).toBe(0);
++  expect(read.state.enemies).toHaveLength(definitions.length);
++  for(const e of read.state.enemies){const d=byId.get(e.id)!;expect(e.hp).toBeCloseTo(d.previousBalanceHp===undefined?d.hp:e.id===damaged?d.hp*.4:0);}
++  // Current saves must also retain the new fauna's actual HP unscaled.
++  const newcomer=read.state.enemies.find(e=>e.id===newFauna[0].id)!;newcomer.hp=byId.get(newcomer.id)!.hp*.65;
+   const again=readCombatState(combatSnapshot(read.state));if(!again.supported)throw Error('unsupported');
+   expect(again.state.enemies).toEqual(read.state.enemies);
+  });
+  it('also migrates saves from before the Chapter 3 tenfold increase',()=>{
+   const s=createCombatState(20);s.completedRooms=Array.from({length:20},(_,i)=>i);
+-  const defs=campaignEnemies(20);s.enemies.forEach((e,i)=>{e.hp=(defs[i].previousHp??defs[i].previousBalanceHp!/10)*.5;});
+-  const r=readCombatState({...combatSnapshot(s),npcBalanceVersion:undefined,chapter3BalanceVersion:undefined});if(!r.supported)throw Error('unsupported');
+-  r.state.enemies.forEach((e,i)=>expect(e.hp).toBeCloseTo(defs[i].hp*.5));
++  const defs=campaignEnemies(20,s.encounterSeed),byId=new Map(defs.map(d=>[d.id,d]));
++  const legacy=defs.filter(d=>d.previousBalanceHp!==undefined||d.previousHp!==undefined);expect(legacy.length).toBeGreaterThan(0);
++  const previous=(d:typeof defs[number])=>d.previousHp??(d.previousBalanceHp===undefined?undefined:d.previousBalanceHp/10);
++  const enemies=s.enemies.filter(e=>previous(byId.get(e.id)!)!==undefined).map(e=>({...e,hp:previous(byId.get(e.id)!)!*.5}));
++  const r=readCombatState({...combatSnapshot(s),enemies,npcBalanceVersion:undefined,chapter3BalanceVersion:undefined});if(!r.supported)throw Error('unsupported');
++  expect(r.state.enemies).toHaveLength(defs.length);
++  r.state.enemies.forEach(e=>{const d=byId.get(e.id)!;expect(e.hp).toBeCloseTo(previous(d)===undefined?d.hp:d.hp*.5);});
+  });
+  it('normalizes legacy, duplicate and invalid shortcuts and swaps existing choices',()=>{
+   expect(normalizeQuickItems(undefined)).toEqual(['erva','fruta','seiva','perola','orange','blueBerry']);
+diff --git a/client/src/game/explorationLakeHabitats.test.ts b/client/src/game/explorationLakeHabitats.test.ts
+index 323f580..f74aaf7 100644
+--- a/client/src/game/explorationLakeHabitats.test.ts
++++ b/client/src/game/explorationLakeHabitats.test.ts
+@@ -5,14 +5,24 @@ import {lakeResources,newWorkshop,harvestResource,resourceNodes,workshopRecipes,
+ import {pilotWalkable,createCombatState,readCombatState,combatSnapshot} from './explorationCombat';
+ import {validResourceSaveId} from './explorationWoodlandResources';
+ describe('lake habitats',()=>{
+- it.each(EXPLORATION_ROOMS)('room $index has varied lakes, hostiles and collectible shore resources',room=>{
+-  if(room.index>=30)expect(nascentesComposition(room.index)).toBe(room.composition);
++ it.each(EXPLORATION_ROOMS.slice(0,40))('room $index has varied lakes, hostiles and collectible shore resources',room=>{
++  if(room.biome==='nascentes')expect(nascentesComposition(room.index)).toBe(room.composition);
+   const lakes=room.composition!.regions.filter(r=>r.painted),enemies=campaignEnemies(room.index,42).filter(e=>e.id.startsWith('lake-hostile-')),resources=lakeResources(room.index);
+   expect(lakes.length).toBeGreaterThanOrEqual(2);expect(new Set(lakes.map(r=>r.painted!.variant)).size).toBeGreaterThanOrEqual(3);
+   lakes.forEach((_,i)=>{expect(enemies.some(e=>e.id.startsWith(`lake-hostile-${i}-`))).toBe(true);expect(resources.filter(n=>n.id.startsWith(`l${room.index}:${i}:`)).length).toBeGreaterThanOrEqual(1);});
+   for(const e of enemies){expect(pilotWalkable(e,true,.22,room.index)).toBe(true);expect(Math.hypot(e.x-room.camp.x,e.y-room.camp.y)).toBeGreaterThan(6);}
+   for(const n of resources){expect(validResourceSaveId(n.id)).toBe(true);expect(campaignWaterBlocks(n,.3,room)).toBe(false);expect(Array.from({length:16},(_,i)=>({x:n.x+Math.cos(i*Math.PI/8),y:n.y+Math.sin(i*Math.PI/8)})).some(p=>pilotWalkable(p,true,.22,room.index))).toBe(true);}
+  });
++ it.each(EXPLORATION_ROOMS.slice(40))('winter room $index retains the shared lake geography, shore deposits and its own winter roster',room=>{
++  // Winter has its own roster, not the temperate lake-hostile generator; the terrain and deposits are copied from room 40.
++  expect(room.biome).toBe('frost');expect(room.composition).toBe(EXPLORATION_ROOMS[39].composition);
++  const lakes=room.composition!.regions.filter(r=>r.painted);expect(lakes.length).toBeGreaterThanOrEqual(6);expect(new Set(lakes.map(r=>r.painted!.variant)).size).toBeGreaterThanOrEqual(3);
++  const source=resourceNodes(39).filter(n=>n.id.startsWith('l39:')),prefix=room.index===40?'winter-copy:':`winter-${room.index}:`;expect(source.length).toBeGreaterThanOrEqual(lakes.length);
++  const resources=resourceNodes(room.index).filter(n=>n.id.startsWith(prefix+'l39:'));expect(resources).toEqual(source.map(n=>({...n,id:prefix+n.id})));
++  lakes.forEach((_,i)=>expect(resources.some(n=>n.id.startsWith(prefix+`l39:${i}:`))).toBe(true));
++  for(const n of resources){expect(validResourceSaveId(n.id)).toBe(true);expect(campaignWaterBlocks(n,.3,room)).toBe(false);expect(Array.from({length:16},(_,i)=>({x:n.x+Math.cos(i*Math.PI/8),y:n.y+Math.sin(i*Math.PI/8)})).some(p=>pilotWalkable(p,true,.22,room.index))).toBe(true);}
++  const enemies=campaignEnemies(room.index,42);expect(enemies.length).toBeGreaterThan(0);expect(enemies.some(e=>e.id.startsWith('winter-'))).toBe(true);expect(enemies.some(e=>e.id.startsWith('lake-hostile-'))).toBe(false);
++ });
+ });
+ describe('mining reward and fragments',()=>{
+  it('drops a complete batch and a single weaker byproduct only on depletion',()=>{
+diff --git a/client/src/game/explorationNascentesChallenges.test.ts b/client/src/game/explorationNascentesChallenges.test.ts
+index 2820d97..bb2b27c 100644
+--- a/client/src/game/explorationNascentesChallenges.test.ts
++++ b/client/src/game/explorationNascentesChallenges.test.ts
+@@ -23,7 +23,7 @@ describe('chapter 4 live missions',()=>{
+   const opened=stepCombat(ready(i),{},0);expect(opened.gateOpen).toBe(true);expect(pilotRoute(r.camp,r.exit,true,i).length).toBeGreaterThan(0);
+  });
+  it('banks progress once and crosses forward only after completing the room',()=>{let s=ready(30);s=stepCombat(s,{},0);s.bag.fibra=12;s.player={...campaignRoom(30).exit};s=stepCombat(s,{},0);expect(s.completedRooms).toContain(30);expect(s.stock.fibra).toBe(12);for(let n=0;n<18;n++)s=tickCombatPortal(s,50);expect(s.roomIndex).toBe(31);expect(s.gateOpen).toBe(false);expect(s.stock.fibra).toBe(12);s.portalTarget=32;expect(travelCombatPortal(s)).toBe(s);});
+- it('allows direct room inspection while keeping its challenges locked',()=>{const s=createCombatState(0),visit=startExplorationTestRoom(s,35);expect(visit.roomIndex).toBe(35);expect(visit.gateOpen).toBe(false);expect(visit.completedRooms).toEqual([]);});
++ it('rejects direct access to locked chapter 4 rooms without changing the save',()=>{const s=createCombatState(0),before=combatSnapshot(s),visit=startExplorationTestRoom(s,35);expect(visit).toBe(s);expect(visit.roomIndex).toBe(0);expect(visit.gateOpen).toBe(false);expect(visit.completedRooms).toEqual([]);expect(combatSnapshot(visit)).toEqual(before);});
+  it('revokes legacy free gates without losing stock, hero or completed rooms',()=>{const s=ready(35);s.stock.fibra=47;s.gateOpen=true;s.completedRooms=Array.from({length:30},(_,i)=>i);const raw={...combatSnapshot(s),chapter4ChallengesVersion:undefined};const read=readCombatState(raw);expect(read.supported).toBe(true);if(!read.supported)throw Error();expect(read.state.roomIndex).toBe(35);expect(read.state.gateOpen).toBe(false);expect(read.state.stock.fibra).toBe(47);expect(read.state.completedRooms).toEqual(s.completedRooms);expect(readCombatState(combatSnapshot(read.state)).supported).toBe(true);});
+  it('has exactly four hostile species plus the level22 boar boss and stable variants',()=>{const defs=Array.from({length:10},(_,i)=>campaignEnemies(30+i,42)).flat();expect(new Set(defs.filter(e=>e.art==='nascentes-mobs').map(e=>e.name)).size).toBe(4);expect(defs.find(e=>e.id==='spring-boar')).toMatchObject({level:22,boss:true});expect(defs.some(e=>e.variantName)).toBe(true);});
+ });
+diff --git a/client/src/game/explorationPaintedWater.test.ts b/client/src/game/explorationPaintedWater.test.ts
+index ba5a92c..446e635 100644
+--- a/client/src/game/explorationPaintedWater.test.ts
++++ b/client/src/game/explorationPaintedWater.test.ts
+@@ -16,7 +16,7 @@ describe('painted pond geometry',()=>{
+   }
+  });
+  it('provides stable natural lakes or bridge rivers in all 40 rooms',()=>{
+-  expect(EXPLORATION_ROOMS).toHaveLength(41);
++  expect(EXPLORATION_ROOMS).toHaveLength(50);
+   for(const room of EXPLORATION_ROOMS.slice(0,40)){const water=room.composition!.regions.filter(r=>r.material==='water');expect(water.length).toBeGreaterThan(0);for(const r of water){if(!room.bridge)expect(r.painted).toBeDefined();for(const q of r.polygon)if(!room.bridge)expect(campaignWaterBlocks(q,0,room)).toBe(!r.dry?.some(d=>insideRegion(q,d)));}}
+  });
+  it('moves an old save out of new water without losing inventory or progress',()=>{
+diff --git a/client/src/game/explorationVillageLayout.ts b/client/src/game/explorationVillageLayout.ts
+index 560ae06..e701659 100644
+--- a/client/src/game/explorationVillageLayout.ts
++++ b/client/src/game/explorationVillageLayout.ts
+@@ -107,5 +107,15 @@ export function activeVillageDefinitions(v:{growth?:Record<string,number>}|undef
+   const rank=(p:VillagePerson)=>(p.id===chapterVillagerIdentity(p).id&&room===0?-100:0)+(p.kind==='guard'?-20:0)+(p.settlement-preferred+10)%10;
+   if(!prev||rank(d)<rank(prev))selected.set(look,d);
+  }
++ // An eligible mature-city guard must not disappear behind both canonical portraits
++ // in room zero. Keep the other original trainer and existing placement IDs.
++ if(![...selected.values()].some(d=>d.kind==='guard')){
++  const guards=roomVillagers(room).filter(d=>d.kind==='guard'&&d.birthStage<=settlementStage(v,room,d.settlement));
++  // Prefer a post already serving at least two visible local adults; then use the
++  // existing settlement distribution/order. Never add a second copy of a portrait.
++  const adults=(settlement:number)=>[...selected.values()].filter(d=>d.settlement===settlement&&d.kind!=='child'&&d.kind!=='guard').length;
++  guards.sort((a,b)=>adults(b.settlement)-adults(a.settlement)||a.settlement-b.settlement);
++  if(guards[0])selected.set(villagerAppearance(guards[0]),guards[0]);
++ }
+  const result=[...selected.values()];if(rosterCache.size>128)rosterCache.clear();rosterCache.set(key,result);return result;
+ }
+diff --git a/client/src/game/explorationVillageNews.test.ts b/client/src/game/explorationVillageNews.test.ts
+index 6398762..608ee74 100644
+--- a/client/src/game/explorationVillageNews.test.ts
++++ b/client/src/game/explorationVillageNews.test.ts
+@@ -2,11 +2,11 @@ import {expect,it} from 'vitest';
+ import {createCombatState,combatSnapshot,readCombatState} from './explorationCombat';
+ import {acknowledgeVillageNews,addVillageNews,pendingVillageNews,specialVillageLine,readVillageNews} from './explorationVillageNews';
+ import {EXPLORATION_ROOM_COUNT} from './explorationNascentesLayout';
+-it('preserves unread and acknowledged news in every chapter4 room across full save/load',()=>{
++it('preserves unread and acknowledged news in every chapter 4 and 5 room across full save/load',()=>{
+  for(let room=30;room<EXPLORATION_ROOM_COUNT;room++){
+-  let s=createCombatState(room);const author=WORLD_VILLAGERS.find(d=>d.room===room&&d.kind==='worker')!;
++  let s=createCombatState(room);s.completedRooms=Array.from({length:room},(_,i)=>i);s.claimedRooms=[...s.completedRooms];const author=WORLD_VILLAGERS.find(d=>d.room===room&&d.kind==='worker')!;
+   const id=`review:${room}:growth`;addVillageNews(s.village!,{id,author:author.id,room,settlement:author.settlement,text:'A vila cresceu.'});
+-  const r=readCombatState(combatSnapshot(s));if(!r.supported)throw Error('unsupported');s=r.state;
++  const r=readCombatState(combatSnapshot(s));if(!r.supported)throw Error('unsupported');s=r.state;expect(s.roomIndex).toBe(room);
+   expect(pendingVillageNews(s)?.id,`room ${room+1}`).toBe(id);
+   s=acknowledgeVillageNews(s,id);const saved=readCombatState(combatSnapshot(s));if(!saved.supported)throw Error('unsupported');
+   expect(saved.state.village!.news![id].read).toBe(true);expect(pendingVillageNews(saved.state)).toBeUndefined();
+diff --git a/client/src/game/explorationWildlife.test.ts b/client/src/game/explorationWildlife.test.ts
+index 7de93e5..7bdb46c 100644
+--- a/client/src/game/explorationWildlife.test.ts
++++ b/client/src/game/explorationWildlife.test.ts
+@@ -1,11 +1,16 @@
+ import {it,expect} from 'vitest';
+-import {campaignEnemies,campaignRoom,EXPLORATION_ROOMS,rareDropChance} from './explorationCampaign';
++import {isolatedDuel,fightIsolatedDuel} from './explorationDuelFixture';
++import {campaignEnemies,campaignRoom,EXPLORATION_ROOMS,rareDropChance,npcHpMultiplier} from './explorationCampaign';
+ import {createCombatState,stepCombat,readCombatState,combatSnapshot,pilotWalkable,defeatCombat,advanceCombatRoom} from './explorationCombat';
+ const fixture=(index:number,seed=42)=>{const s=createCombatState(index,seed);s.completedRooms=Array.from({length:index},(_,i)=>i);s.claimedRooms=[...s.completedRooms];return s;};
+-it('keeps the approved pilot fauna intact and supplies three new species only in the woodland expansion',()=>{
+- expect(campaignEnemies(0)).toEqual(campaignRoom(0).enemies.map(e=>({...e,previousBalanceHp:e.hp,hp:Math.ceil(e.hp*1.5)})));
+- const names=new Set(EXPLORATION_ROOMS.flatMap(r=>campaignEnemies(r.index).filter(e=>e.art).map(e=>e.name)));
+- expect([...names].sort()).toEqual(['Mariposa Cobre','Tatu do Âmbar','Javali das Avelãs','Mestre do Âmbar','Cogumelo Saltador','Escaravelho Esmeralda','Guardião dos Troncos','Mestre dos Troncos','Caranguejo Azul','Rã Ametista','Mestre das Marés'].sort());
++it('keeps the authored pilot animals and distinct expanded wildlife by chapter',()=>{
++ const pilot=campaignRoom(0).enemies,live=campaignEnemies(0);expect(pilot.map(e=>e.id)).toEqual(['beetle','caterpillar']);
++ for(const e of pilot){expect(live.find(d=>d.id===e.id)).toMatchObject({...e,previousBalanceHp:e.hp,hp:5*Math.ceil(e.hp*npcHpMultiplier(0)/5)});}
++ expect(live.length).toBeGreaterThan(pilot.length);expect(new Set(live.map(e=>e.id)).size).toBe(live.length);
++ const expected=[['Cogumelo Saltador','Escaravelho Esmeralda','Guardião dos Troncos','Mestre dos Troncos'],['Caranguejo Azul','Caranguejo da Margem pacífico','Caranguejo das Rochas','Ermitão das Marés','Guardião das Marés','Mestre das Marés','Rã Ametista'],['Javali das Avelãs','Mariposa Cobre','Mestre do Âmbar','Tatu do Âmbar'],['Escaravelho Violeta','Javali Rei do Âmbar','Javali do Bosque','Lagarto Espinhoso','Raposa do Bosque','Urso Protetor das Nascentes']];
++ expected.forEach((names,chapter)=>{const rooms=EXPLORATION_ROOMS.slice(chapter*10,chapter*10+10);const actual=new Set(rooms.flatMap(r=>campaignEnemies(r.index).filter(e=>e.art).map(e=>e.name)));expect([...actual].sort()).toEqual([...names].sort());});
++ // Snow creatures use their winter art contract, not the earlier sprite atlas.
++ const winter=EXPLORATION_ROOMS.slice(40).flatMap(r=>campaignEnemies(r.index));expect(winter.some(e=>e.id==='winter-master')).toBe(true);expect(winter.some(e=>e.name.includes('Alce das Neves'))).toBe(true);expect(winter.some(e=>e.art)).toBe(false);
+ });
+ it('rolls limited different encounters in safe, reachable woodland slots across seeds',()=>{
+  const arrangements=new Set<string>();
+@@ -38,10 +43,12 @@ it('rare drops are collectible once, survive reload and bank separately without
+  const respawn=defeatCombat(s);expect(respawn.rareBag.seiva).toBe(1);
+  s.gateOpen=true;s.player={...campaignRoom(5).exit};s=stepCombat(s,{},0);expect(s.rareStock.seiva).toBe(1);expect(s.rareBag.seiva).toBe(0);expect(advanceCombatRoom(s).rareStock.seiva).toBe(1);
+ });
+-it('each new creature has a defeatable live duel at level one without forced damage immunity',()=>{
+- for(const def of campaignEnemies(9,42).filter(e=>e.art&&!e.boss)){
+-  let s=fixture(9,42);s.enemies.forEach(e=>{e.hp=e.id===def.id?e.hp:0;e.respawnAt=1e9;});s.player={x:def.x-.65,y:def.y};
+-  let n=0;while(s.enemies.find(e=>e.id===def.id)!.hp>0&&n++<400){const e=s.enemies.find(e=>e.id===def.id)!,d=Math.hypot(e.x-s.player.x,e.y-s.player.y);s.facing={x:(e.x-s.player.x)/(d||1),y:(e.y-s.player.y)/(d||1)};s=stepCombat(s,{attack:true},50);}
+-  expect(s.enemies.find(e=>e.id===def.id)!.hp).toBe(0);expect(s.deaths).toBe(0);
++it('each new creature remains defeatable at level one with a ranged starter and real movement, without forced damage immunity',()=>{
++ const enemies=campaignEnemies(9,42).filter(e=>e.art&&!e.boss);expect(enemies.length).toBeGreaterThan(0);
++ for(const def of enemies){
++  const s=isolatedDuel(9,def.id,0,'lyra',42);expect(s.xp).toBe(0);expect(s.hp).toBe(100);expect(s.invulnerableUntil).toBe(0);
++  const result=fightIsolatedDuel(s,def.id,900),next=result.state;
++  expect(next.enemies.find(e=>e.id===def.id)!.hp,def.id).toBe(0);expect(next.deaths).toBe(0);expect(next.hp).toBeGreaterThan(0);expect(next.xp).toBeGreaterThan(0);
++  expect(result.travel).toBeGreaterThan(0);expect(result.hits).toBeGreaterThan(0);expect(result.heals).toBeLessThanOrEqual(2);expect(result.powers).toBe(0);
+  }
+ });
+diff --git a/client/src/game/explorationWorkshop.ts b/client/src/game/explorationWorkshop.ts
+index 41aa18e..682ad97 100644
+--- a/client/src/game/explorationWorkshop.ts
++++ b/client/src/game/explorationWorkshop.ts
+@@ -154,7 +154,9 @@ const shoreNodes=new Map<number,ResourceNode[]>();
+ export function lakeResources(index:number):ResourceNode[]{
+  const hit=shoreNodes.get(index);if(hit)return hit;const room=campaignRoom(index);
+  const valid=(p:{x:number;y:number})=>!campaignWaterBlocks(p,.65,room)&&!openWorldBlocked(p,.7,index)&&villageLayout(index).homes.every(h=>Math.hypot(h.x-p.x,h.y-p.y)>4)&&[room.camp,room.marker,room.exit,...room.nodes,...room.switches,...room.enemies,...(room.key?[room.key]:[])].every(q=>Math.hypot(q.x-p.x,q.y-p.y)>4)&&!room.walls.some(w=>Math.hypot(w.x-p.x,w.y-p.y)<2)&&(index<30||!nascentesBlocked(p,.8,true,index,true)&&nascentesHeight(p,index)===0);
+- const nodes=lakeHabitatSpots(room,valid).flatMap(({lake,region,spots})=>{spots=[...spots,...lakeShoreCandidates(region,2.5).filter(valid),...lakeShoreCandidates(region,4).filter(valid)];const chosen:{x:number;y:number}[]=[];for(const p of [...spots.slice(5),...spots.slice(0,5)]){if(chosen.every(q=>Math.hypot(q.x-p.x,q.y-p.y)>2))chosen.push(p);if(chosen.length===3)break;}return chosen.map((p,k):ResourceNode=>({id:`l${index}:${lake}:${k}`,...p,kind:k===0?'stone':k===1?'copperOre':'ironOre',material:k===0?'stone':k===1?'copperOre':index>=10?'ironOre':'copperOre',tool:'pickaxe',required:k===2&&index>=10?2:1}));});shoreNodes.set(index,nodes);return nodes;
++ const nodes=lakeHabitatSpots(room,valid).flatMap(({lake,region,spots})=>{spots=[...spots,...lakeShoreCandidates(region,2.5).filter(valid),...lakeShoreCandidates(region,4).filter(valid)];// Expand only an empty margin, keeping every previously issued resource ID and point.
++ for(const distance of [5.5,7,8.5]){if(spots.length)break;spots=lakeShoreCandidates(region,distance).filter(valid);}
++ const chosen:{x:number;y:number}[]=[];for(const p of [...spots.slice(5),...spots.slice(0,5)]){if(chosen.every(q=>Math.hypot(q.x-p.x,q.y-p.y)>2))chosen.push(p);if(chosen.length===3)break;}return chosen.map((p,k):ResourceNode=>({id:`l${index}:${lake}:${k}`,...p,kind:k===0?'stone':k===1?'copperOre':'ironOre',material:k===0?'stone':k===1?'copperOre':index>=10?'ironOre':'copperOre',tool:'pickaxe',required:k===2&&index>=10?2:1}));});shoreNodes.set(index,nodes);return nodes;
+ }
+ const allNodes=new Map<number,ResourceNode[]>();
+ export function resourceNodes(index:number):ResourceNode[]{if(index<0||index>FROST_END_INDEX)return[];let nodes=allNodes.get(index);if(!nodes&&index>=FROST_ROOM_INDEX){nodes=resourceNodes(39).map(node=>({...node,id:(index===40?'winter-copy:':`winter-${index}:`)+node.id}));allNodes.set(index,nodes);}if(!nodes){nodes=[...lakeResources(index),...authoredResourceNodes(index),...villageEcology(index),...biomeDeposits(index),...campaignRoom(index).scenery.map(p=>scenicDiamondNode(index,p)).filter((n):n is ResourceNode=>Boolean(n))];allNodes.set(index,nodes);}return nodes;}
+diff --git a/client/src/lib/authErrors.ts b/client/src/lib/authErrors.ts
+index b2d1455..c8ce41b 100644
+--- a/client/src/lib/authErrors.ts
++++ b/client/src/lib/authErrors.ts
+@@ -16,7 +16,8 @@ export function guardianAuthErrorMessage(error: unknown): string {
+       return "Confirme sua identidade novamente. Saia da conta, entre e repita a ação.";
+     case "auth/invalid-credential":
+     case "auth/wrong-password":
+-      return "Não foi possível confirmar suas credenciais. Confira a senha e tente novamente.";
++    case "auth/user-not-found":
++      return "Não foi possível confirmar suas credenciais. Confira o e-mail e a senha e tente novamente.";
+     case "auth/operation-not-allowed":
+       return "Este método de acesso está desativado no Firebase. O responsável pelo projeto precisa habilitar Google ou E-mail/senha nas configurações de Authentication.";
+     case "auth/unauthorized-domain":
+diff --git a/client/src/lib/lendariosNews.ts b/client/src/lib/lendariosNews.ts
+index 5177e35..51f9429 100644
+--- a/client/src/lib/lendariosNews.ts
++++ b/client/src/lib/lendariosNews.ts
+@@ -1,5 +1,6 @@
+ /** Public player-facing release notes. Add verified published changes here. */
+ export const LENDARIOS_NEWS=[
++ {id:"arena-fluidez-278",version:"1.0.278",date:"2026-12-17",category:"Arena PvE",title:"Arena PvE com desenho mais leve",summary:"A Arena adapta a resolução do cenário à carga do aparelho durante as lutas em grupo. A iluminação foi otimizada, preservando as sombras e o tema do cenário.",details:["Os controles continuam em alta definição e as regras de combate permanecem as mesmas.","Na Exploração, corrigimos posições inacessíveis da fauna e dos recursos na margem do lago, além da exibição da guarda da vila."],link:"/jogar/",linkLabel:"Jogar"},
+  {id:"luz-277",version:"1.0.277",date:"2026-12-17",category:"Exploração",title:"Lendários em movimento e luz nas salas",summary:"Os nove Lendários ganharam mais definição em pé e durante a caminhada. A luz acompanha o horário da sala desde a entrada.",details:["O rosto e os acessórios mantêm os detalhes quando o personagem se levanta e começa a andar.","A iluminação de fim de tarde volta a aparecer nas salas externas durante o dia, respeitando a noite e sua preferência nas configurações."],link:"/jogar/",linkLabel:"Jogar"},
+  {id:"controles-276",version:"1.0.276",date:"2026-12-17",category:"Exploração",title:"Controles no seu lugar",summary:"Arraste cada poder na vila ou na Exploração. A Arena PvE usa as mesmas posições no modo solo e em grupo.",details:["Mova o retrato do pet ou leve os atalhos da vila juntos até uma lateral para formar uma coluna. Perto do topo ou da base eles ficam em fileira.","Para mover a poção, segure até aparecer o contorno e arraste. Arrastar direto até o pet continua sendo o gesto de captura.","O aparelho guarda uma organização para cada orientação da tela. Para voltar ao padrão, abra Organizar controles em Configurações."],link:"/jogar/",linkLabel:"Jogar"},
+  {id:"vinheta-275",version:"1.0.275",date:"2026-12-17",category:"Exploração",title:"Atalhos da vila e perfil do jogador",summary:"Com a tela deitada, uma linha de luz separa os atalhos da vila dos itens. Com a tela em pé, os atalhos ficam em coluna à direita.",details:["As barras de HP e energia ficam dentro da moldura do perfil, mesmo cheias. O retrato do pet e a poção ficam acima dos poderes na horizontal.","Toque na poção de captura para escolher outra ou arraste o frasco até o pet.","Os nove Lendários ganharam poses sentadas mais nítidas. A vinheta do fim de tarde fica só na partida."],link:"/jogar/",linkLabel:"Jogar"},
+diff --git a/package.json b/package.json
+index 3372025..ba94c59 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "lendarios-do-rei",
+-  "version": "1.0.277",
++  "version": "1.0.278",
+   "type": "module",
+   "license": "MIT",
+   "scripts": {
