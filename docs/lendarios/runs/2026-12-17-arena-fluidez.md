@@ -48,7 +48,14 @@ Playtest local isolado por interação no navegador, sem servidor/conta: dupla r
 
 Typecheck passou após gerar o catálogo pelo build oficial. Build de cliente, Worker e migrações D1 isoladas passou; 829 arquivos preservados conferidos byte por byte, 51 WebP de carregamento verificados estruturalmente. Sem nova arte de carregamento nesta correção de desempenho.
 
-Verificação final direcionada: 659/659 testes em 43 arquivos (50,36 s), incluindo os módulos anteriores, Arena e iluminação. Typecheck final sem erros. Prévia do Worker exibiu 1.0.278, notícia e abertura de /jogar/, seguida pelo formulário de login, sem efetuar login. A suíte geral foi iniciada antes da atualização final dos testes de duelo; resultado ainda pendente neste ponto. Status: candidata validada no escopo e preparada para publicação; a confirmação efetiva será registrada no ramo de colaboração. Próxima ação: medir Android e latência de snapshots em partida isolada online, verificar pausas de renderização restantes, manter restauração Sites 287.
+Verificação final direcionada: 659/659 testes em 43 arquivos (50,36 s), incluindo os módulos anteriores, Arena e iluminação. Typecheck final sem erros. Prévia do Worker exibiu 1.0.278, notícia e abertura de /jogar/, seguida pelo formulário de login, sem efetuar login. A suíte geral iniciada antes da atualização final dos testes de duelo permaneceu sem relatório por cerca de 11 minutos e foi interrompida (código 130). Não há aprovação global; a publicação foi condicionada à validação direcionada e visual acima, concluída com sucesso. Status: publicação confirmada abaixo. Próxima ação: medir Android e latência de snapshots em partida isolada online, verificar pausas de renderização restantes, manter restauração Sites 287.
 
 
 Fonte Sites salva: `d1c25e5a25ba0b77d3b2d70bd789adec3c1e78f7` (descendente de 3bbaae9). O ramo GitHub ainda usa package 1.0.9 e não contém os módulos atuais; para preservar colaboradores, a mudança completa para aplicação sobre a fonte canônica foi registrada em [arena-fluidez-278.patch](../reviews/2026-12-17/arena-fluidez-278.patch). Não substituir o ramo pelo checkout do Sites.
+
+
+## Publicação confirmada
+
+- Produto **1.0.278**; Sites **288**; fonte `d1c25e5a25ba0b77d3b2d70bd789adec3c1e78f7`; versão `appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_4adf50c563688191bd58929354931c88`.
+- Deployment `appgdep_6b247c9def80819182174fdee304ad79`, status Sites **succeeded**, confirmado em 17/12/2026 às 21:22 (America/Sao_Paulo). Acesso público, domínio https://lendariosdorei.com.br preservado; link Sites https://lendarios-do-rei.aquimeusite.chatgpt.site.
+- Navegador confirmou no domínio público a notícia “Arena PvE com desenho mais leve” e rodapé “Ver. 1.0.278”. Nenhuma conta real usada. Rollback disponível em Sites 287. Uma revisão publicada neste ciclo.
