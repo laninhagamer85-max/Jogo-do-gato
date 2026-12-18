@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Meu Pet Virtual",
-  "updated_date": "2026-12-17",
+  "updated_date": "2026-12-18",
   "timezone": "America/Sao_Paulo",
   "status": "published_1.52.3",
   "active_run": "2026-10-29",
@@ -324,22 +324,22 @@
     "project_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7",
     "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
     "branch": "feat/lendarios-do-rei-site-20261028",
-    "current_release": "1.0.271",
-    "site_version": 281,
-    "source_commit": "480bae0ebdc6ed5aa245eb85985cfb60e645ae39",
+    "current_release": "1.0.281",
+    "site_version": 291,
+    "source_commit": "5155b28e904b1ca3d66e9c43beac6bbda0161468",
     "publication": {
-      "product_version": "1.0.271",
-      "site_version": 281,
-      "source_commit": "480bae0ebdc6ed5aa245eb85985cfb60e645ae39",
-      "id": "appgdep_6b24021103948191ae87b0795dc9af43",
-      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_437248f8bdb48191970adde1f1e6517f",
+      "product_version": "1.0.281",
+      "site_version": 291,
+      "source_commit": "5155b28e904b1ca3d66e9c43beac6bbda0161468",
+      "id": "appgdep_6b2519290f5881918632509399c2c1dd",
+      "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_c00dd4c094f48191959cdf29c4c26a53",
       "status": "succeeded",
       "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
       "live_url": "https://lendariosdorei.com.br",
-      "confirmed_at": "2026-12-17T15:39:14.652189+00:00",
-      "observed_on": "2026-12-17"
+      "confirmed_at": "2026-12-18T11:29:54.570641+00:00",
+      "observed_on": "2026-12-18"
     },
-    "report": "https://github.com/laninhagamer85-max/Jogo-do-gato/blob/155d7273eb2379a6c200af2c01db099e646d6ba1/docs/lendarios/runs/2026-12-17-sol.md"
+    "report": "https://github.com/laninhagamer85-max/Jogo-do-gato/blob/70a9ff7d0bf9b87abb3c2fd42f631bf729df18ed/docs/lendarios/runs/2026-12-18-flor.md"
   },
   "last_documentation_review": {
     "date": "2026-11-29",
@@ -389,5 +389,28 @@
     "stage_playtest": false,
     "report": "runs/2026-12-07-loading-art-preflight.md",
     "canonical_docs_commit": "729612226e9da56e368dd3490f5fce5501abfca5"
+  },
+  "flower_lumidrop_review": {
+    "release": "1.0.281",
+    "run": "docs/lendarios/runs/2026-12-18-flor.md",
+    "patch_commit": "bb51979bc57d9a999cf6d7ae5ab34855ea173f1f",
+    "eligible_rooms": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "webp_bytes": 178908,
+    "vitest": 180,
+    "node_tests": 5,
+    "isolated_preview": true,
+    "online_playtest": false,
+    "report": "https://github.com/laninhagamer85-max/Jogo-do-gato/blob/70a9ff7d0bf9b87abb3c2fd42f631bf729df18ed/docs/lendarios/runs/2026-12-18-flor.md"
   }
 }
