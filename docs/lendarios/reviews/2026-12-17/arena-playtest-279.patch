@@ -1,0 +1,416 @@
+diff --git a/client/src/components/ArenaBattleResult.css b/client/src/components/ArenaBattleResult.css
+index b831246..83b19be 100644
+--- a/client/src/components/ArenaBattleResult.css
++++ b/client/src/components/ArenaBattleResult.css
+@@ -142,10 +142,12 @@
+ }
+ .arena-reward-art {
+   position: relative;
+-  display: grid;
+-  place-items: center;
++  --arena-art-size: clamp(38px, 12dvh, 96px);
++  display: flex;
++  align-items: center;
++  justify-content: center;
+   width: 100%;
+-  height: clamp(38px, 12dvh, 96px);
++  height: var(--arena-art-size);
+   overflow: hidden;
+   color: var(--result-accent);
+   font-size: 26px;
+@@ -157,21 +159,29 @@
+   height: 100%;
+   object-fit: contain;
+ }
+-.arena-reward-art > span,.arena-reel-icon > span {
++/* Atlas icons must remain square inside the available artwork area.
++   A fixed 96px sprite overflowing an implicit grid row cut off its base. */
++.arena-reward-art > span:not(.arena-reel-icon,.arena-sealed),.arena-reel-icon > span {
++  width: min(100%, var(--arena-art-size)) !important;
++  height: auto !important;
++  aspect-ratio: 1;
++  flex: 0 0 auto;
+   max-width: 100%;
+   max-height: 100%;
+-  object-fit: contain;
++  background-repeat: no-repeat;
+ }
++.arena-trimmed-art > span { width: 100% !important; height: 100% !important; background-repeat: no-repeat; }
+ .arena-reel-icon {
+   position: absolute;
+   inset: 0;
+-  display: grid;
+-  place-items: center;
++  display: flex;
++  align-items: center;
++  justify-content: center;
+   animation: arena-reel-step .11s ease-out both;
+ }
+ @keyframes arena-reel-step {
+-  from { transform: translateY(-23%); opacity: .58; }
+-  to { transform: translateY(0); opacity: 1; }
++  from { transform: scale(.86); opacity: .58; }
++  to { transform: scale(1); opacity: 1; }
+ }
+ .survival-arena .arena-reward-roll {
+   min-width: 0;
+@@ -214,7 +224,7 @@
+   .arena-reward-list li:nth-child(7):last-child { grid-column: 2; }
+   .arena-reward-card,
+   .survival-arena .arena-reward-roll { font-size: clamp(12px, 3.1vw, 15px); }
+-  .arena-reward-art { height: clamp(36px, 10dvh, 68px); }
++  .arena-reward-art { --arena-art-size: clamp(36px, 10dvh, 68px); }
+   .survival-arena .arena-result-continue { min-height: 44px; }
+ }
+ @media (prefers-reduced-motion: reduce) {
+@@ -329,7 +339,7 @@
+   .is-victory .arena-result-panel:not(.arena-result-party) { gap: 5px; }
+   .arena-result-panel .arena-reward-list:has(li:nth-child(5)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+   .arena-reward-list:has(li:nth-child(5)) li:last-child:nth-child(odd) { grid-column: auto; }
+-  .arena-reward-list:has(li:nth-child(5)) .arena-reward-art { height: 7dvh; }
++  .arena-reward-list:has(li:nth-child(5)) .arena-reward-art { --arena-art-size: 7dvh; }
+ }
+ 
+ .arena-reward-card.is-revealed .arena-reward-art{pointer-events:none}
+diff --git a/client/src/components/ArenaBattleResult.tsx b/client/src/components/ArenaBattleResult.tsx
+index c1c34d5..5e947e8 100644
+--- a/client/src/components/ArenaBattleResult.tsx
++++ b/client/src/components/ArenaBattleResult.tsx
+@@ -16,6 +16,10 @@ const ARENA_REVEAL_MS=2300;
+ 
+ export function ArenaRewardArt({id}:{id:string}){
+  if(id==='coins'||id==='xp')return <img src={`/forest-adventure/arena/reward-${id}.webp`} alt=""/>;
++ // These atlas cells contain a small sliver of the next row below the
++ // intended artwork. Clip within the transparent gap, preserving the item.
++ const trim=id==='silk'||id==='perola'?'9.5%':id==='roots'?'8%':null;
++ if(trim)return <span className="arena-trimmed-art" aria-hidden="true" style={{display:'inline-grid',width:96,height:96,clipPath:`inset(0 0 ${trim} 0)`}}><WorkshopItemArt item={id} size={96}/></span>;
+  return <WorkshopItemArt item={id} size={96}/>;
+ }
+ 
+@@ -111,7 +115,7 @@ export default function ArenaBattleResult({run,team,recipient,onStay,onContinue,
+  const rewards=arenaRewards(team?{status:run.status}:run);
+  const spinning=revealed<rewards.length;
+  const frames=useMemo(()=>arenaReelFrames(run.rewardReel),[run.rewardReel,revealed]);
+- const previewIds=new Set([...(run.rewardReel?.potion??[]),...(run.rewardReel?.rare??[]),...rewards.map(reward=>reward.id)]);
++ const previewIds=new Set([...(run.rewardReel?.potion??[]),...(run.rewardReel?.material??[]),...(run.rewardReel?.rare??[]),...rewards.map(reward=>reward.id)]);
+  const reduced=typeof window!=='undefined'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ 
+  useEffect(()=>{
+diff --git a/client/src/components/ExplorationSurvivalArena.css b/client/src/components/ExplorationSurvivalArena.css
+index fa17e95..01eab93 100644
+--- a/client/src/components/ExplorationSurvivalArena.css
++++ b/client/src/components/ExplorationSurvivalArena.css
+@@ -92,7 +92,7 @@
+   .survival-arena .arena-automatic button{width:44px;padding:0}
+   .survival-arena .arena-automatic b{display:none}
+   .survival-arena .arena-automatic button[aria-pressed=true]{box-shadow:0 0 0 2px #ffdb85}
+-  .survival-arena .arena-automatic span{position:absolute;left:50px;bottom:0;width:max-content;pointer-events:none}
++  .survival-arena .arena-automatic span{position:absolute;left:0;bottom:calc(100% + 76px);width:max-content;max-width:min(225px,calc(100vw - 20px));pointer-events:none}
+ }
+ /* A short, dismissible spell instruction; field aiming does not cover the controls. */
+ .survival-arena .arena-spell-aim{
+diff --git a/client/src/game/arenaReel.ts b/client/src/game/arenaReel.ts
+index 4bb50f1..fc6de6c 100644
+--- a/client/src/game/arenaReel.ts
++++ b/client/src/game/arenaReel.ts
+@@ -5,7 +5,7 @@ export function arenaReelFrames(
+   pool: ArenaRewardReel | undefined,
+   random = Math.random,
+ ) {
+-  const ids = [...new Set([...(pool?.potion ?? []), ...(pool?.rare ?? [])])];
++  const ids = [...new Set([...(pool?.potion ?? []), ...(pool?.material ?? []), ...(pool?.rare ?? [])])];
+   if (ids.length < 2) return ids;
+   const frames: string[] = [];
+   while (frames.length < 24) {
+diff --git a/client/src/game/explorationArenaLumigotas.test.ts b/client/src/game/explorationArenaLumigotas.test.ts
+index 50b9b72..d2d1ab1 100644
+--- a/client/src/game/explorationArenaLumigotas.test.ts
++++ b/client/src/game/explorationArenaLumigotas.test.ts
+@@ -18,7 +18,7 @@ it.each([0,1,2,3,4])('desenha a dupla correta de Lumigotas e preserva a toca no
+  fight.player={x:0,y:0};
+  fight.enemies=fight.enemies.filter(e=>e.def.hopperStyle!==undefined);
+  fight.enemies.forEach((e,i)=>Object.assign(e,{x:i,y:0}));
+- const ctx=new Proxy({},{get:()=>()=>{}}) as CanvasRenderingContext2D;
++ const ctx=new Proxy({measureText:()=>({width:150})},{get:(obj,key)=>Reflect.get(obj,key)??(()=>{})}) as CanvasRenderingContext2D;
+  vi.mocked(drawLumigota).mockClear();
+  drawArena(ctx,720,480,next,fight,false,1,true);
+  const calls=vi.mocked(drawLumigota).mock.calls;
+diff --git a/client/src/game/explorationArenaRendering.test.ts b/client/src/game/explorationArenaRendering.test.ts
+index db1d603..32dfdd5 100644
+--- a/client/src/game/explorationArenaRendering.test.ts
++++ b/client/src/game/explorationArenaRendering.test.ts
+@@ -16,7 +16,7 @@ function scene(size:2|3) {
+     ({name, game, run:{...run,player:{x:run.player.x,y:i+1}}})) };
+   const pattern = {setTransform:vi.fn()};
+   const createPattern = vi.fn(():typeof pattern|null => pattern);
+-  const drawImage = vi.fn(), fillRect = vi.fn(), fillText = vi.fn(), measureText = vi.fn(() => ({width:40}));
++  const drawImage = vi.fn(), fillRect = vi.fn(), fillText = vi.fn(), measureText = vi.fn((_text:string) => ({width:40}));
+   const ctx = new Proxy({createRadialGradient:()=>({addColorStop(){}}),createPattern,drawImage,fillRect,fillText,measureText}, {
+     get:(obj,key) => Reflect.get(obj,key) ?? (()=>{}),
+   }) as unknown as CanvasRenderingContext2D;
+@@ -35,7 +35,8 @@ it.each([[390,786,1,2],[390,786,.25,3],[568,320,1,3],[568,320,.25,2]] as const)(
+     expect(createPattern).toHaveBeenCalledTimes(1);
+     expect(tiles).toBe(0);
+     expect(fillRect).toHaveBeenCalledTimes(60);
+-    expect(measureText).toHaveBeenCalledTimes(size);
++    expect(measureText.mock.calls.filter(([name])=>name==='Eldrin'||name==='Kael'||name==='Lyra')).toHaveLength(size);
++    expect(measureText.mock.calls.filter(([name])=>name==='DERROTE TODOS PARA SAIR').length).toBeLessThanOrEqual(1);
+     const {left,top,tile}=arenaCamera(w,h,run,zoom);
+     const span=Math.max(80,tile*5);
+     expect(pattern.setTransform).toHaveBeenLastCalledWith({a:span/1254,d:span/1254,e:left%span,f:top%span});
+diff --git a/client/src/game/explorationArenaRewards.ts b/client/src/game/explorationArenaRewards.ts
+index dc0dc9f..2963f51 100644
+--- a/client/src/game/explorationArenaRewards.ts
++++ b/client/src/game/explorationArenaRewards.ts
+@@ -8,6 +8,14 @@ import type {ArenaRun} from './explorationArena';
+ const ARENA_STACK_CAP=9999;
+ const ARENA_XP_PER_LEVEL=25;
+ const GENERAL_POTIONS=['winterHeal','winterGreaterHeal','winterMagic','seaHeal','petCapturePotion'] as const;
++// Available crafting/consumable items, not quest keys, equipment or rare drops.
++const CHAPTER_MATERIALS=[
++ ['orange','charcoal','blueBerry','resin','silk','copperOre','copperBar'],
++ ['orange','blueBerry','resin','silk','charcoal','copperBar','ironOre','ironBar'],
++ ['orange','blueBerry','charcoal','resin','silk','copperBar','ironOre','ironBar'],
++ ['orange','blueBerry','charcoal','resin','silk','copperBar','ironOre','ironBar'],
++ ['snowFruit','orange','blueBerry','charcoal','resin','silk','ironOre','ironBar'],
++] as const satisfies readonly (readonly Material[])[];
+ const CHAPTER_PRIZES=[
+  {potions:['winterHeal','winterMagic','petCapturePotion'],rare:['seiva','cristal','roots']},
+  {potions:['seaHeal','winterMagic','seaCapture'],rare:['perola','escama','tide']},
+@@ -23,7 +31,7 @@ type ItemPrize =
+  | {kind:'ring';id:'arenaRing'};
+ type NumericPrize={kind:'coins'|'xp';id:'coins'|'xp';range:readonly [number,number]};
+ export type ArenaReward=(ItemPrize|NumericPrize)&{name:string;quantity:number};
+-export type ArenaRewardReel={potion:readonly ItemPrize['id'][];rare:readonly ItemPrize['id'][]};
++export type ArenaRewardReel={potion:readonly ItemPrize['id'][];rare:readonly ItemPrize['id'][];material?:readonly Material[]};
+ export type ArenaRewardCue='coins'|'xp'|'potion'|'rare'|'complete';
+ 
+ export const arenaRewardCue=(reward:ArenaReward):ArenaRewardCue=>
+@@ -97,13 +105,29 @@ export function rollArenaRewards(run:Pick<ArenaRun,'originRoom'|'enemies'|'xp'|'
+   const regional=(table.potions as readonly Material[]).includes(id);
+   return [{prize,weight:(stock<3?3:1)+Number(preferred)+Number(regional)}];
+  });
+- const rewardReel={potion:potions.map(({prize})=>prize.id),rare:availableRare.map(prize=>prize.id)};
+- const potionCount=Math.min(potions.length,itemCount-Number(Boolean(rare)));
+- for(let index=0;index<potionCount;index++){
+-  const weighted=potions.flatMap(({prize,weight})=>Array<ItemPrize>(weight).fill(prize));
++ const materials=CHAPTER_MATERIALS[Math.floor(room/10)].flatMap(id=>{
++  const prize:ItemPrize & {kind:'material'}={kind:'material',id};
++  if(itemQuality(id).level>level||!itemRoom(prize,s))return [];
++  const stock=(s.workshop?.materials[id]??0)+(s.workshop?.storage[id]??0);
++  return [{prize,weight:stock<3?3:1}];
++ });
++ const rewardReel={potion:potions.map(({prize})=>prize.id),rare:availableRare.map(prize=>prize.id),material:materials.map(({prize})=>prize.id)};
++ // Guarantee useful variety when both pools have space. Keep the scarce drop
++ // chance independent, and never duplicate an item within a victory.
++ const regularSlots=itemCount-Number(Boolean(rare));
++ const draw=(pool:{prize:ItemPrize;weight:number}[],limit:number)=>{
++  const weighted=pool.flatMap(({prize,weight})=>Array<ItemPrize>(weight).fill(prize));
++  if(!weighted.length)return false;
+   const prize=weighted[randomWhole(0,weighted.length-1,random)];
+-  potions.splice(potions.findIndex(candidate=>candidate.prize===prize),1);
+-  rewards.push({...prize,name:prizeName(prize),quantity:randomWhole(1,Math.min(5,itemRoom(prize,s)),random)});
++  pool.splice(pool.findIndex(candidate=>candidate.prize===prize),1);
++  rewards.push({...prize,name:prizeName(prize),quantity:randomWhole(1,Math.min(limit,itemRoom(prize,s)),random)});
++  return true;
++ };
++ for(let index=0;index<regularSlots;index++){
++  // Alternate the two pools, preferring potions if only one slot remains.
++  const preferMaterial=index%2===1;
++  if(preferMaterial){if(!draw(materials,3)&&!draw(potions,5))break;}
++  else if(!draw(potions,5)&&!draw(materials,3))break;
+  }
+  if(rare)rewards.push(rare);
+  return {rewards,rewardReel};
+diff --git a/client/src/game/explorationArenaView.ts b/client/src/game/explorationArenaView.ts
+index dff1251..a0e7d95 100644
+--- a/client/src/game/explorationArenaView.ts
++++ b/client/src/game/explorationArenaView.ts
+@@ -217,17 +217,18 @@ function drawGround(ctx:CanvasRenderingContext2D,w:number,h:number,cx:number,cy:
+  }
+ }
+ 
+-// Only for the fixed 600 12px sans-serif party labels. Bound memory even
++// Cache the fixed-font party and exit labels. Bound memory even
+ // if the same canvas remains mounted while the roster changes.
+ const labelWidths=new WeakMap<CanvasRenderingContext2D,Map<string,number>>();
+ function partyLabelHalf(ctx:CanvasRenderingContext2D,name:string){
+  let cache=labelWidths.get(ctx);
+  if(!cache){cache=new Map();labelWidths.set(ctx,cache);}
+- let half=cache.get(name);
++ const key=ctx.font+":"+name;
++ let half=cache.get(key);
+  if(half===undefined){
+   if(cache.size>=12)cache.clear();
+   half=ctx.measureText(name).width/2+4;
+-  cache.set(name,half);
++  cache.set(key,half);
+  }
+  return half;
+ }
+@@ -446,7 +447,11 @@ export function drawArena(ctx:CanvasRenderingContext2D,w:number,h:number,s:Comba
+  const exit=at(12*ARENA_SCALE,0);
+  if(outside(exit,Math.max(160,1.5*t+20)))return;
+  const unlocked=arenaExitUnlocked(run);
+- ctx.fillStyle=unlocked?'#f8d876':'#bad6c2';ctx.font='600 13px sans-serif';ctx.textAlign='center';ctx.fillText(unlocked?'PASSAGEM LIBERADA':'DERROTE TODOS PARA SAIR',exit.x,exit.y-t*1.1);
++ ctx.save();ctx.fillStyle=unlocked?'#f8d876':'#bad6c2';ctx.font='600 13px sans-serif';ctx.textAlign='center';
++ const label=unlocked?'PASSAGEM LIBERADA':'DERROTE TODOS PARA SAIR',half=Math.min(w/2-8,partyLabelHalf(ctx,label)+1);
++ ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='#17382c';
++ const labelX=Math.max(half,Math.min(w-half,exit.x)),labelY=Math.max(16,Math.min(h-12,exit.y-t*1.1));
++ ctx.strokeText(label,labelX,labelY,w-16);ctx.fillText(label,labelX,labelY,w-16);ctx.restore();
+ }
+ 
+ export function drawArenaLens(ctx:CanvasRenderingContext2D,size:number,run:ArenaRun){ctx.fillStyle='#365b32';ctx.fillRect(0,0,size,size);const t=size/(37*ARENA_SCALE),cx=size/2,cy=size/2,im=asset(ARENA_ART);if(im?.complete&&im.naturalWidth){const [x,y,sw,sh]=ARENA_RECTS.lake,width=size*28/37;ctx.drawImage(im,x,y,sw,sh,cx-width/2,cy-355/1032*width,width,sh/sw*width);}for(const e of run.enemies.filter(e=>e.hp>0)){ctx.fillStyle=e.aggro?'#fb8b68':'#ecbb66';ctx.beginPath();ctx.arc(cx+e.x*t,cy+e.y*t,2.6,0,Math.PI*2);ctx.fill();}ctx.fillStyle='#ff5f70';ctx.strokeStyle='#fff6d5';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx+run.player.x*t,cy+run.player.y*t,4,0,Math.PI*2);ctx.fill();ctx.stroke();}
+diff --git a/client/src/game/explorationSurvival.test.ts b/client/src/game/explorationSurvival.test.ts
+index fe2fc41..02a4bda 100644
+--- a/client/src/game/explorationSurvival.test.ts
++++ b/client/src/game/explorationSurvival.test.ts
+@@ -30,7 +30,7 @@ describe('harvest and survival release',()=>{
+   expect(won.status).toBe('won');
+   expect(stepArena(won,state,{dx:0,dy:0},50)).toBe(won);
+   expect(JSON.stringify(combatSnapshot(state))).toBe(before);
+-  expect(arenaRewards(won).map(({id,quantity})=>[id,quantity])).toEqual([['coins',20],['xp',20],['winterHeal',1],['winterGreaterHeal',1],['winterMagic',1]]);
++  expect(arenaRewards(won).map(({id,quantity})=>[id,quantity])).toEqual([['coins',20],['xp',20],['winterHeal',1],['orange',1],['winterGreaterHeal',1]]);
+   const paid=settleArena(state,won);
+   expect(paid.xp-state.xp).toBe(20);
+   expect(paid.village!.coins-state.village!.coins).toBe(20);
+@@ -63,15 +63,15 @@ function rngForRare(roll:number,selection=.99){
+ }
+ 
+ it('awards three to five distinct item types across the fifty arenas, in addition to currencies',()=>{
+- const capture=['petCapturePotion','seaCapture','petCapturePotion','petCapturePotion','winterCapture'];
+  for(let room=0;room<50;room++){
+   const {run,state}=prizeRun(room);
+   const {rewards:prizes}=rollArenaRewards(run,state,()=>.999);
+   expect(prizes[0]).toMatchObject({id:'coins',quantity:(room+1)*25});
+   expect(prizes[1]).toMatchObject({id:'xp',quantity:(room+1)*25});
+   expect(prizes.slice(2)).toHaveLength(5);
+-  expect(prizes.slice(2).map(p=>p.id)).toContain(capture[Math.floor(room/10)]);
+-  expect(prizes.slice(2).every(p=>p.kind==='potion'&&p.quantity===5)).toBe(true);
++  expect(prizes.slice(2).filter(p=>p.kind==='potion')).toHaveLength(3);
++  expect(prizes.slice(2).filter(p=>p.kind==='material')).toHaveLength(2);
++  expect(prizes.slice(2).every(p=>p.quantity===(p.kind==='potion'?5:3))).toBe(true);
+   for(const fraction of [0,.5,.999]){
+    const draws=[.5,.5,fraction,.999];
+    const {rewards}=rollArenaRewards(run,state,()=>draws.shift()??.5);
+@@ -94,8 +94,8 @@ it.each([[.74,.10],[.75,.10],[.76,.075],[1,.075],[1.01,.05]])('applies the rare
+  const {rewards:regular}=rollArenaRewards(run,state,rngForRare(probability));
+  expect(lucky).toHaveLength(5);
+  expect(regular).toHaveLength(5);
+- expect(lucky.slice(2).filter(p=>p.kind!=='potion')).toHaveLength(1);
+- expect(regular.slice(2).every(p=>p.kind==='potion')).toBe(true);
++ expect(lucky.at(-1)?.id).toBe('arenaRing');
++ expect(regular.slice(2).map(p=>p.kind)).toEqual(['potion','material','potion']);
+ });
+ 
+ it('respects the ring requirement, card ownership, level, and the winter uniques in the chest',()=>{
+@@ -107,7 +107,9 @@ it('respects the ring requirement, card ownership, level, and the winter uniques
+  expect(rollArenaRewards(run,state,rngForRare(0)).rewards.at(-1)?.id).toBe('escama');
+  state.xp=0;
+  run.xp=499;
+- expect(rollArenaRewards(run,state,rngForRare(0)).rewards.slice(2).every(p=>p.kind==='potion')).toBe(true);
++ const beginner=rollArenaRewards(run,state,rngForRare(0));
++ expect(beginner.rewardReel.rare).toEqual([]);
++ expect(beginner.rewardReel.material).toEqual(['orange','charcoal']);
+  const winter=prizeRun(40);
+  winter.state.arenaRing='equipped';
+  winter.state.workshop!.storage.snowAlpha=1;
+@@ -125,16 +127,19 @@ it('shows and credits the same available capacity for currencies, potions and ma
+  state.workshop!.materials.winterMagic=9999;
+  state.workshop!.materials.petCapturePotion=9999;
+  state.workshop!.materials.diamond=9998;
++ for(const id of rollArenaRewards(run,state,()=>.999).rewardReel.material??[])state.workshop!.materials[id]=9999;
++ state.workshop!.materials.charcoal=9998;
+  state.arenaRing='equipped';
+  state.arenaEntry={id:run.id,room:run.originRoom,paid:25};
+  run.status='won';
+  run.rewards=rollArenaRewards(run,state,rngForRare(0)).rewards;
+- expect(run.rewards.map(r=>[r.id,r.quantity])).toEqual([['coins',3],['xp',2],['winterGreaterHeal',1],['diamond',1]]);
++ expect(run.rewards.map(r=>[r.id,r.quantity])).toEqual([['coins',3],['xp',2],['winterGreaterHeal',1],['charcoal',1],['diamond',1]]);
+  const paid=settleArena(state,run);
+  expect(paid.village!.coins).toBe(MAX_COINS);
+  expect(paid.xp).toBe(MAX_COMBAT_XP);
+  expect(paid.workshop!.materials.winterGreaterHeal).toBe(9999);
+  expect(paid.workshop!.materials.diamond).toBe(9999);
++ expect(paid.workshop!.materials.charcoal).toBe(9999);
+  const {rewards:full}=rollArenaRewards(run,paid,rngForRare(0));
+  expect(full.filter(r=>r.kind==='coins'||r.kind==='xp').map(r=>r.quantity)).toEqual([0,0]);
+  expect(full.some(r=>r.kind==='potion')).toBe(false);
+@@ -154,15 +159,17 @@ it('lets early chapter players use the arena healing and magic potions',()=>{
+ });
+ 
+ 
+-it('credits each of the seven potion types identified by the roulette and preserved by the backpack',()=>{
++it('credits all seven potion types and ordinary materials from the complete chapter catalogue',()=>{
+  const credited=new Set<string>();
+  for(const room of [0,10,20,30,40]){
+   const {run,state}=prizeRun(room);
+   state.completedRooms=Array.from({length:room},(_,index)=>index);
+   state.arenaEntry={id:run.id,room,paid:25};
+   run.status='won';
+-  run.rewards=rollArenaRewards(run,state,()=>.999).rewards;
+-  const potions=arenaRewards(run).filter(reward=>reward.kind==='potion');
++  for(const fraction of [0,.2,.4,.6,.8,.999]){
++  let i=0;const samples=[.5,.5,.999,.999,fraction,.7,1-fraction,.7,.999-fraction,.7,fraction,.7,(fraction+.4)%1,.7];
++  run.rewards=rollArenaRewards(run,state,()=>samples[i++]??.5).rewards;
++  const potions=arenaRewards(run).filter(reward=>reward.kind==='potion'||reward.kind==='material');
+   for(const {id} of potions)state.workshop!.materials[id as keyof typeof MATERIALS]=4;
+   const paid=settleArena(state,run);
+   const loaded=readCombatState(JSON.parse(JSON.stringify(combatSnapshot(paid))));
+@@ -173,9 +180,10 @@ it('credits each of the seven potion types identified by the roulette and preser
+    expect(name).toBe(MATERIALS[id as keyof typeof MATERIALS]);
+    expect(workshopStock(paid,id)).toBe(4+quantity);
+    expect(workshopStock(loaded.state,id)).toBe(4+quantity);
+-   credited.add(id);
++   if(potions.some(p=>p.id===id&&p.kind==='potion'))credited.add(id);
+   }
+   expect(settleArena(loaded.state,run)).toBe(loaded.state);
++  }
+  }
+  expect([...credited].sort()).toEqual(['petCapturePotion','seaCapture','seaHeal','winterCapture','winterGreaterHeal','winterHeal','winterMagic']);
+ });
+@@ -190,7 +198,7 @@ it('uses eligible rewards as the illustrated reel before fixing the winning amou
+  expect(rewardReel.potion).not.toContain('seaHeal');
+  expect(rewardReel.rare).toEqual(['perola','escama']);
+  for(const reward of rewards.slice(2)){
+-  expect(rewardReel[reward.kind==='potion'?'potion':'rare']).toContain(reward.id);
++  expect([...rewardReel.potion,...rewardReel.material,...rewardReel.rare]).toContain(reward.id);
+  }
+  const firstRoom=prizeRun(10);
+  firstRoom.state.xp=0;
+diff --git a/client/src/lib/lendariosNews.ts b/client/src/lib/lendariosNews.ts
+index 51f9429..e2538ae 100644
+--- a/client/src/lib/lendariosNews.ts
++++ b/client/src/lib/lendariosNews.ts
+@@ -1,5 +1,6 @@
+ /** Public player-facing release notes. Add verified published changes here. */
+ export const LENDARIOS_NEWS=[
++ {id:"arena-variedade-279",version:"1.0.279",date:"2026-12-17",category:"Arena PvE",title:"Novos sorteios na Arena",summary:"As vitórias agora sorteiam também alimentos e materiais de fabricação adequados ao capítulo e nível do jogador, além das poções e prêmios raros.",details:["Cada tipo de item aparece no máximo uma vez em um resultado. O sorteio respeita o espaço disponível na mochila. Os ícones do baú se ajustam à tela sem cortar a arte.","A indicação da saída cabe na tela em pé e os avisos do modo automático ficam acima dos atalhos de itens."],link:"/jogar/",linkLabel:"Jogar"},
+  {id:"arena-fluidez-278",version:"1.0.278",date:"2026-12-17",category:"Arena PvE",title:"Arena PvE com desenho mais leve",summary:"A Arena adapta a resolução do cenário à carga do aparelho durante as lutas em grupo. A iluminação foi otimizada, preservando as sombras e o tema do cenário.",details:["Os controles continuam em alta definição e as regras de combate permanecem as mesmas.","Na Exploração, corrigimos posições inacessíveis da fauna e dos recursos na margem do lago, além da exibição da guarda da vila."],link:"/jogar/",linkLabel:"Jogar"},
+  {id:"luz-277",version:"1.0.277",date:"2026-12-17",category:"Exploração",title:"Lendários em movimento e luz nas salas",summary:"Os nove Lendários ganharam mais definição em pé e durante a caminhada. A luz acompanha o horário da sala desde a entrada.",details:["O rosto e os acessórios mantêm os detalhes quando o personagem se levanta e começa a andar.","A iluminação de fim de tarde volta a aparecer nas salas externas durante o dia, respeitando a noite e sua preferência nas configurações."],link:"/jogar/",linkLabel:"Jogar"},
+  {id:"controles-276",version:"1.0.276",date:"2026-12-17",category:"Exploração",title:"Controles no seu lugar",summary:"Arraste cada poder na vila ou na Exploração. A Arena PvE usa as mesmas posições no modo solo e em grupo.",details:["Mova o retrato do pet ou leve os atalhos da vila juntos até uma lateral para formar uma coluna. Perto do topo ou da base eles ficam em fileira.","Para mover a poção, segure até aparecer o contorno e arraste. Arrastar direto até o pet continua sendo o gesto de captura.","O aparelho guarda uma organização para cada orientação da tela. Para voltar ao padrão, abra Organizar controles em Configurações."],link:"/jogar/",linkLabel:"Jogar"},
+diff --git a/package.json b/package.json
+index ba94c59..dbb33f9 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "lendarios-do-rei",
+-  "version": "1.0.278",
++  "version": "1.0.279",
+   "type": "module",
+   "license": "MIT",
+   "scripts": {
+diff --git a/server/arena-party.test.ts b/server/arena-party.test.ts
+index d067b8a..50b647f 100644
+--- a/server/arena-party.test.ts
++++ b/server/arena-party.test.ts
+@@ -264,7 +264,7 @@ describe('Arena PvE em grupo', () => {
+     expect(result.rewardReel).toBeUndefined();
+     for(const reward of first.rewards??[]){
+       if(reward.kind==='coins'||reward.kind==='xp')continue;
+-      expect(first.rewardReel?.[reward.kind==='potion'?'potion':'rare']).toContain(reward.id);
++      expect([...(first.rewardReel?.potion??[]),...(first.rewardReel?.material??[]),...(first.rewardReel?.rare??[])]).toContain(reward.id);
+     }
+     expect(first.marketEpoch).toBe(2);
+     expect(second.marketEpoch).toBe(2);
