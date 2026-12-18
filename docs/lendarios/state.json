@@ -1,18 +1,18 @@
 {
   "project": "Lendários do Rei",
-  "date": "2026-12-17",
-  "status": "published_targeted_arena_qa_passed",
-  "release": "1.0.279",
-  "run": "docs/lendarios/runs/2026-12-17-arena-playtest.md",
+  "date": "2026-12-18",
+  "status": "published_loading_art_qa_passed",
+  "release": "1.0.281",
+  "run": "docs/lendarios/runs/2026-12-18-flor.md",
   "site_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7",
-  "rollback_version": 288,
+  "rollback_version": 290,
   "canonical_exploration": {
-    "current_release": "1.0.279",
-    "site_version": 289,
-    "source_commit": "307849f493bc8e273315e90ecd55c612210b79f0"
+    "current_release": "1.0.281",
+    "site_version": 291,
+    "source_commit": "5155b28e904b1ca3d66e9c43beac6bbda0161468"
   },
   "inherited_engine": "1.52.3",
-  "retained_identical_assets": 829,
+  "retained_identical_assets": 841,
   "former_site_id": "appgprj_6ac40994d8d881919d46203a60801e46",
   "pending": [
     "Reserva global de nomes únicos por API autenticada e banco central",
@@ -34,16 +34,16 @@
     "sharedNpcs": "pending-authoritative-room-simulation"
   },
   "publication": {
-    "product_version": "1.0.279",
-    "site_version": 289,
-    "source_commit": "307849f493bc8e273315e90ecd55c612210b79f0",
-    "id": "appgdep_6b2482f1657c819185d79d4c9d901dc7",
-    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_383f7ecf98708191a2bb363d6155d0c3",
+    "product_version": "1.0.281",
+    "site_version": 291,
+    "source_commit": "5155b28e904b1ca3d66e9c43beac6bbda0161468",
+    "id": "appgdep_6b2519290f5881918632509399c2c1dd",
+    "version_id": "appgprj_6ae2a66e7f4c8191860c2d39db928ac7~appgver_c00dd4c094f48191959cdf29c4c26a53",
     "status": "succeeded",
     "url": "https://lendarios-do-rei.aquimeusite.chatgpt.site",
     "live_url": "https://lendariosdorei.com.br",
-    "confirmed_at": "2026-12-18T00:49:06.686422+00:00",
-    "observed_on": "2026-12-17"
+    "confirmed_at": "2026-12-18T11:29:54.570641+00:00",
+    "observed_on": "2026-12-18"
   },
   "contract_review": {
     "date": "2026-11-04",
@@ -1123,5 +1123,27 @@
     "build": "passed; 829 retained files verified",
     "full_suite": "not rerun",
     "next": "QA profiles in online group; Android GPU and snapshot latency; retain original arena until evidence supports replacement."
+  },
+  "flower_lumidrop_review": {
+    "release": "1.0.281",
+    "run": "docs/lendarios/runs/2026-12-18-flor.md",
+    "patch_commit": "bb51979bc57d9a999cf6d7ae5ab34855ea173f1f",
+    "eligible_rooms": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "webp_bytes": 178908,
+    "vitest": 180,
+    "node_tests": 5,
+    "isolated_preview": true,
+    "online_playtest": false
   }
 }
